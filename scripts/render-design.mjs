@@ -54,10 +54,19 @@ for (const p of PAGES) {
 }
 const styleCls = new Map(); // css body → class
 const hoverCls = new Map(); // pseudo|body → class
+const narrowCls = new Map(); // phone override body → class (DESIGN_SYSTEM §8: n ? phone : desktop)
 const name36 = (pre, n) => pre + n.toString(36);
+// phone override = the phone declarations + `unset` for desktop-only properties (inline style semantics)
+const propsOf = st => new Set(cssBody(st || '').split(';').filter(Boolean).map(x => x.slice(0, x.indexOf(':')).trim()));
+function narrowBody({ w, n }) {
+  const nb = cssBody(n || ''), np = propsOf(n);
+  const gone = [...propsOf(w)].filter(k => !np.has(k)).map(k => `${k}:unset`);
+  return [nb, ...gone].filter(Boolean).join(';');
+}
 for (const p of PAGES) {
   const d = data.get(p.key);
   for (const st of d.styles) { const b = cssBody(st); if (!styleCls.has(b)) styleCls.set(b, name36('s', styleCls.size)); }
+  for (const ns of d.nstyles || []) { const b = narrowBody(ns); if (!narrowCls.has(b)) narrowCls.set(b, name36('n', narrowCls.size)); }
   for (const h of Object.values(d.hov)) { const k = h.pseudo + '|' + cssBody(h.body); if (!hoverCls.has(k)) hoverCls.set(k, name36('h', hoverCls.size)); }
 }
 
@@ -91,9 +100,11 @@ if (!fs.existsSync(dir3d)) {
 }
 // GLB stays on Cloudinary (3.8 MB > the repo's 800 KB pre-commit limit); <link rel=preconnect> is emitted on pages with 3D
 const glb = 'https://res.cloudinary.com/etdq5y69/raw/upload/v1783282631/snake3d.glb';
+// phone copy of the same scene with 1024 px textures (1.3 MB instead of 3.9 MB) — set once it is uploaded to Cloudinary
+const glbMobile = glb;
 
 // motion.js (all page animations + forms) — hashed, minified
-let motionSrc = read('src/js/motion.js').replace('__3D_BASE__', `/${dir3d}/`).replace('__GLB__', glb);
+let motionSrc = read('src/js/motion.js').replace('__3D_BASE__', `/${dir3d}/`).replace('__GLB__', glb).replace('__GLB_M__', glbMobile);
 const motion = (await minify(motionSrc, { module: true, compress: { passes: 2 }, mangle: true })).code + '\n';
 const motionName = `motion.${hash(motion)}.js`;
 fs.writeFileSync(path.join('assets/js', motionName), motion);
@@ -140,11 +151,12 @@ for (const p of PAGES) {
   if (only.length && !only.includes(p.key)) continue;
   const d = data.get(p.key);
   const t = T[p.lang] || T.uk;
-  const used = new Set();
+  const used = new Set(), usedN = new Set();
   let html = d.html
     .replace(/class="([^"]+)"/g, (m, c) => `class="${c.split(' ').map(x => {
       if (x.startsWith('__S')) { const cl = styleCls.get(cssBody(d.styles[+x.slice(3)])); used.add(cl); return cl; }
       if (x.startsWith('__H')) { const h = d.hov[x.slice(3)]; return hoverCls.get(h.pseudo + '|' + cssBody(h.body)); }
+      if (x.startsWith('__N')) { const cl = narrowCls.get(narrowBody(d.nstyles[+x.slice(3)])); usedN.add(cl); return cl; }
       return x;
     }).join(' ')}"`)
     .replace(/href="([^"]*)"/g, (m, h) => `href="${hrefOf(h.replace(/&amp;/g, '&')).replace(/&/g, '&amp;')}"`);
@@ -212,8 +224,21 @@ for (const p of PAGES) {
   const snakeC = $('#snake-canvas') || $('#c404');
   if (snakeC) {
     const name = p.key === '404' ? 'snake-404' : 'snake';
-    snakeC.insertAdjacentHTML('beforebegin', `<picture>${p.key === '404' ? '' : '<source type="image/avif" media="(max-width: 819.98px)" srcset="/assets/img/3d/snake-m.avif 1x, /assets/img/3d/snake-m@2x.avif 2x"><source media="(max-width: 819.98px)" srcset="/assets/img/3d/snake-m.webp 1x, /assets/img/3d/snake-m@2x.webp 2x">'}<source type="image/avif" srcset="/assets/img/3d/${name}.avif"><img class="iu-still" data-still src="/assets/img/3d/${name}.webp" alt="" width="1440" height="900" decoding="async" fetchpriority="high"></picture>`);
+    // phones get their own frame (snake in the upper zone, DESIGN_SYSTEM §8.2), 1x/2x
+    const m = `/assets/img/3d/${name}-m`;
+    snakeC.insertAdjacentHTML('beforebegin', `<picture><source type="image/avif" media="(max-width: 819.98px)" srcset="${m}.avif 1x, ${m}@2x.avif 2x"><source media="(max-width: 819.98px)" srcset="${m}.webp 1x, ${m}@2x.webp 2x"><source type="image/avif" srcset="/assets/img/3d/${name}.avif"><img class="iu-still" data-still src="/assets/img/3d/${name}.webp" alt="" width="1440" height="900" decoding="async" fetchpriority="high"></picture>`);
   }
+  // text alternative for the 3D scenes: the visual layers stay aria-hidden, a labelled role=img sits next to them
+  for (const c of [snakeC, $('#glyph-canvas')].filter(Boolean)) {
+    let host = c; while (host.parentNode && host.parentNode.getAttribute && !host.getAttribute('aria-hidden')) host = host.parentNode;
+    if (!host.getAttribute || !host.getAttribute('aria-hidden')) host = c;
+    const label = c.getAttribute('id') === 'glyph-canvas'
+      ? (p.lang === 'en' ? `3D symbol of the “${p.name}” section` : `3D-символ розділу «${p.name}»`)
+      : (p.lang === 'en' ? '3D mark of Infinite Union: a snake shaped as the infinity sign' : '3D-знак Infinite Union: змія у формі знака нескінченності');
+    host.insertAdjacentHTML('beforebegin', `<span class="iu-sr" role="img" aria-label="${esc(label)}"></span>`);
+  }
+  // pipeline / tracker bars: the static height lives in markup, motion.js only breathes it with scaleY
+  for (const b of $$('[data-bar]')) { const h = parseFloat(b.getAttribute('data-bar')); if (h >= 0) b.setAttribute('style', `height:${h}%`); }
   const glyphC = $('#glyph-canvas');
   const glyphStill = glyphC ? `/assets/img/3d/glyph-${glyphKind(p.path)}` : '';
   if (glyphC) glyphC.insertAdjacentHTML('beforebegin', `<picture><source type="image/avif" srcset="${glyphStill}.avif"><img class="${glyphC.getAttribute('class')} iu-still-g" data-still src="${glyphStill}.webp" alt="" width="720" height="680" decoding="async" fetchpriority="high"></picture>`);
@@ -240,13 +265,18 @@ for (const p of PAGES) {
   const faq = $$('main details').map(dt => {
     const sum = dt.querySelector('summary');
     const q = (sum?.querySelector('h3')?.text || sum?.text || '').replace(/\s+/g, ' ').replace(/\s*[+×]\s*$/, '').trim();
-    const a = dt.childNodes.filter(n => n !== sum).map(n => n.text).join(' ').replace(/\s+/g, ' ').trim();
+    // tables exist twice (desktop grid + phone cards, one hidden by CSS) — the answer text uses the desktop one only
+    const body = parse(dt.childNodes.filter(n => n !== sum).map(n => n.toString()).join(''));
+    body.querySelectorAll('[data-narrow]').forEach(x => x.remove());
+    const a = body.text.replace(/\s+/g, ' ').trim();
     return { q, a };
   }).filter(f => f.q && f.a);
   const items = p.type === 'portfolio' ? $$('#projects article').map(a => ({ name: a.querySelector('h2')?.text.trim(), url: a.querySelector('a[target="_blank"]')?.getAttribute('href') })).filter(i => i.name) : [];
 
   // CSS: tokens + fonts + prototype base + additions + this page's classes
-  const pageCss = [...styleCls].filter(([, c]) => used.has(c)).map(([b, c]) => `.${c}{${b}}`).join('');
+  // phone overrides come after the base classes: same specificity, so source order wins (:hover rules stay above)
+  const nCss = [...narrowCls].filter(([, c]) => usedN.has(c)).map(([b, c]) => `.${c}{${b}}`).join('');
+  const pageCss = [...styleCls].filter(([, c]) => used.has(c)).map(([b, c]) => `.${c}{${b}}`).join('') + (nCss ? `@media (max-width:819.98px){${nCss}}` : '');
   const protoBase = d.base.replace(/'Space Grotesk',sans-serif/g, "'Space Grotesk','SG Fallback',sans-serif");
   const critical = minCss(fontsCss) + minCss(protoBase) + minCss(baseCss) + pageCss;
 
@@ -258,12 +288,12 @@ for (const p of PAGES) {
 <html lang="${lang}">
 <head>
 <meta charset="UTF-8">
-${p.key === 'home' ? '<meta name="facebook-domain-verification" content="d9jze8k10onpkr9cacq054iokfceic" />\n' : ''}<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+${p.key === 'home' ? '<meta name="facebook-domain-verification" content="d9jze8k10onpkr9cacq054iokfceic">\n' : ''}<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="${csp(scripts.map(sha256))}">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 ${seoHead(p, { faq, items, ogImage: `/assets/img/og/${p.lang === 'en' ? 'en' : ({ home: 'home', '404': 'home', pricing: 'pricing', portfolio: 'portfolio', blog: 'blog', post: 'blog' })[p.type] || 'service'}.jpg` })}
 <script>${BOOT}</script>
-${glyphStill ? `<link rel="preload" as="image" type="image/avif" href="${glyphStill}.avif" fetchpriority="high">\n` : ''}${p.key === 'home' ? '<link rel="preload" as="image" type="image/avif" href="/assets/img/3d/snake-m.avif" imagesrcset="/assets/img/3d/snake-m.avif 1x, /assets/img/3d/snake-m@2x.avif 2x" media="(max-width: 819.98px)" fetchpriority="high">\n<link rel="preload" as="image" type="image/avif" href="/assets/img/3d/snake.avif" media="(min-width: 820px)" fetchpriority="high">\n' : p.key === '404' ? '<link rel="preload" as="image" type="image/avif" href="/assets/img/3d/snake-404.avif" fetchpriority="high">\n' : ''}${preFonts.map(f => `<link rel="preload" href="${f}" as="font" type="font/woff2" crossorigin>`).join('\n')}
+${glyphStill ? `<link rel="preload" as="image" type="image/avif" href="${glyphStill}.avif" fetchpriority="high">\n` : ''}${p.key === 'home' ? '<link rel="preload" as="image" type="image/avif" href="/assets/img/3d/snake-m.avif" imagesrcset="/assets/img/3d/snake-m.avif 1x, /assets/img/3d/snake-m@2x.avif 2x" media="(max-width: 819.98px)" fetchpriority="high">\n<link rel="preload" as="image" type="image/avif" href="/assets/img/3d/snake.avif" media="(min-width: 820px)" fetchpriority="high">\n' : p.key === '404' ? '<link rel="preload" as="image" type="image/avif" href="/assets/img/3d/snake-404-m.avif" imagesrcset="/assets/img/3d/snake-404-m.avif 1x, /assets/img/3d/snake-404-m@2x.avif 2x" media="(max-width: 819.98px)" fetchpriority="high">\n<link rel="preload" as="image" type="image/avif" href="/assets/img/3d/snake-404.avif" media="(min-width: 820px)" fetchpriority="high">\n' : ''}${preFonts.map(f => `<link rel="preload" href="${f}" as="font" type="font/woff2" crossorigin>`).join('\n')}
 <link rel="preload" href="/assets/css/${siteCssName}" as="style" data-iu-css>
 <noscript><link rel="stylesheet" href="/assets/css/${siteCssName}"></noscript>
 ${p.key === 'home' || p.key === '404' ? '<link rel="preconnect" href="https://res.cloudinary.com" crossorigin>\n' : ''}<style>${critical}</style>
@@ -287,4 +317,4 @@ ${out.trim()}
 // service worker: cache name tied to the asset set, so every deploy with new assets drops old caches
 fs.writeFileSync('sw.js', read('src/sw.js').replace('__VERSION__', 'r2026-' + hash(siteCssName + motionName + dir3d)));
 for (const r of report) console.warn('warn', r);
-console.log(`classes: ${styleCls.size} style, ${hoverCls.size} hover · ${siteCssName} · ${motionName} · 3D ${dir3d}`);
+console.log(`classes: ${styleCls.size} style, ${narrowCls.size} phone, ${hoverCls.size} hover · ${siteCssName} · ${motionName} · 3D ${dir3d}`);

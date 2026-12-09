@@ -48,6 +48,25 @@ export function transformTemplate(name, src, mode) {
   }
   if (mode !== 'ssg') return s;
 
+  // ---- mobile values that the prototype computes in px from innerHeight/innerWidth at load (DESIGN_SYSTEM §8.1) ----
+  // Static HTML can't know the device's height, so they become CSS expressions on --vh0 (= innerHeight/100 in px,
+  // set in <head> before first paint and only updated when the WIDTH changes — same rule as state.vh).
+  const must = (from, to) => { if (!s.includes(from)) throw new Error(`design-server: pattern not found in ${name}: ${from}`); s = s.split(from).join(to); };
+  // Page: the back link is desktop-only (hasBack = !!back && !n) — keep it in both captures, data-wide hides it
+  if (/Page/.test(name)) must('hasBack: !!back && !n', 'hasBack: !!back');
+  if (/Home/.test(name)) {
+    must("heroH: n ? Math.round(vh * 1.38) + 'px'", "heroH: n ? 'calc(var(--vh0) * 138)'");
+    must("vh100: n ? vh + 'px'", "vh100: n ? 'calc(var(--vh0) * 100)'");
+    must("pfH: n ? Math.round(vh * (this.state.pfN * .74 + .6)) + 'px'", "pfH: n ? 'calc(var(--vh0) * ' + Math.round((this.state.pfN * .74 + .6) * 100) + ')'");
+    // stH = (vh − 100 − 2vh)·1.2/2.2 → site card = min(86vw, stH·.9·16/11), bot phone = min(56vw, stH·.92·9/15)
+    must("pfSiteW: n ? Math.round(Math.min(vw * .86, stH * .9 * 16 / 11)) + 'px'", "pfSiteW: n ? 'min(86vw, calc((var(--vh0) * 98 - 100px) * .71405))'");
+    must("pfBotW: n ? Math.round(Math.min(vw * .56, stH * .92 * 9 / 15)) + 'px'", "pfBotW: n ? 'min(56vw, calc((var(--vh0) * 98 - 100px) * .30109))'");
+    // ambient FX (cursor glow + grain) are desktop-only → keep in markup, hidden < 820px
+    must('<sc-if value="{{ fxDesk }}" hint-placeholder-val="{{ true }}">', '<sc-if value="{{ true }}" hint-placeholder-val="{{ true }}">');
+    must('<div id="spot" style=', '<div id="spot" data-wide style=');
+    must('<div id="grain" style=', '<div id="grain" data-wide style=');
+  }
+
   // ---- width-independent markup ----
   // <sc-if value="{{ wide }}"><tag …>  →  always rendered, tag marked data-wide (hidden < 820px by CSS)
   s = s.replace(/<sc-if value="\{\{ (wide|narrow) \}\}" hint-placeholder-val="\{\{ (?:true|false) \}\}">(\s*)<(\w+)/g,

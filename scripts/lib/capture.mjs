@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { chromium } from '@playwright/test';
+import { parse } from 'node-html-parser';
 import { startServer, transformTemplate } from './design-server.mjs';
 
 export const DESIGN = path.resolve('design');
@@ -53,14 +54,28 @@ export async function capture(keys, { concurrency = 4, log = console.log } = {})
   fs.mkdirSync(CACHE, { recursive: true });
   const srv = await startServer(DESIGN, { transform: (name, src) => transformTemplate(name, src, 'ssg') });
   const browser = await chromium.launch();
-  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
-  await ctx.addInitScript(() => { window.__SSG = true; });
-  // never hit third parties while capturing (fonts, mShots, Cloudinary)
-  await ctx.route(/fonts\.(googleapis|gstatic)\.com|s0\.wp\.com|res\.cloudinary\.com|truebar\.com\.ua/, r => r.abort());
+  // every prototype is rendered twice: desktop (1440) and phone (390 — DESIGN_SYSTEM §8, `narrow` < 820px).
+  // The DOM is identical in both (narrow/wide variants are forced into the markup by transformTemplate);
+  // only the inline style values differ, and those become @media (max-width: 819.98px) overrides.
+  const mkCtx = async (width, height) => {
+    const c = await browser.newContext({ viewport: { width, height } });
+    await c.addInitScript(() => { window.__SSG = true; });
+    // never hit third parties while capturing (fonts, mShots, Cloudinary)
+    await c.route(/fonts\.(googleapis|gstatic)\.com|s0\.wp\.com|res\.cloudinary\.com|truebar\.com\.ua/, r => r.abort());
+    return c;
+  };
+  const wideCtx = await mkCtx(1440, 900), narrowCtx = await mkCtx(390, 844);
   const queue = [...keys];
   const worker = async () => {
     while (queue.length) {
       const key = queue.shift();
+      const wide = await grab(wideCtx, key), nar = await grab(narrowCtx, key);
+      const data = merge(key, wide, nar);
+      fs.writeFileSync(path.join(CACHE, key + '.json'), JSON.stringify(data));
+      log(`captured ${key}: ${data.styles.length} styles, ${data.nstyles.length} mobile overrides, ${Object.keys(data.hov).length} hover, ${(data.html.length / 1024).toFixed(0)} KB${data.errors.length ? ' ERR ' + data.errors.join(' | ') : ''}${data.textDiff.length ? ' · text differs on mobile: ' + data.textDiff.length : ''}`);
+    }
+  };
+  const grab = async (ctx, key) => {
       const page = await ctx.newPage();
       const errs = [];
       page.on('pageerror', e => errs.push(String(e)));
@@ -74,12 +89,37 @@ export async function capture(keys, { concurrency = 4, log = console.log } = {})
       await page.waitForTimeout(300);
       const data = await page.evaluate(extract);
       data.errors = errs;
-      fs.writeFileSync(path.join(CACHE, key + '.json'), JSON.stringify(data));
-      log(`captured ${key}: ${data.styles.length} styles, ${Object.keys(data.hov).length} hover, ${(data.html.length / 1024).toFixed(0)} KB${errs.length ? ' ERR ' + errs.join(' | ') : ''}`);
       await page.close();
-    }
+      return data;
   };
   await Promise.all(Array.from({ length: concurrency }, worker));
   await browser.close();
   srv.close();
+}
+
+// Aligns the desktop and phone captures element by element. Elements whose inline style differs get an extra
+// class __N<k>; nstyles[k] = { w, n } (desktop / phone declarations) — render-design turns it into a media rule.
+function merge(key, wide, nar) {
+  const rw = parse(wide.html, { comment: false, blockTextElements: { script: true, style: true } });
+  const rn = parse(nar.html, { comment: false, blockTextElements: { script: true, style: true } });
+  const ew = rw.querySelectorAll('*'), en = rn.querySelectorAll('*');
+  const sig = els => els.map(e => e.tagName).join(',');
+  if (sig(ew) !== sig(en)) {
+    const i = ew.findIndex((e, k) => !en[k] || en[k].tagName !== e.tagName);
+    throw new Error(`capture ${key}: desktop/phone DOM differ at element #${i} <${ew[i]?.tagName}> vs <${en[i]?.tagName}> (${ew[i]?.toString().slice(0, 160)})`);
+  }
+  const styleOf = (d, el) => { const c = (el.getAttribute('class') || '').split(' ').find(x => x.startsWith('__S')); return c ? d.styles[+c.slice(3)] : ''; };
+  const nstyles = [], nidx = new Map(), textDiff = [];
+  ew.forEach((a, i) => {
+    const b = en[i], sw = styleOf(wide, a), sn = styleOf(nar, b);
+    if (sw !== sn) {
+      const k = sw + '\u0000' + sn;
+      let j = nidx.get(k);
+      if (j === undefined) { j = nstyles.length; nstyles.push({ w: sw, n: sn }); nidx.set(k, j); }
+      a.setAttribute('class', ((a.getAttribute('class') || '') + ' __N' + j).trim());
+    }
+    // text inside data-wide / data-narrow variants legitimately differs (e.g. nav CTA text ↔ arrow)
+    if (!a.childNodes.some(c => c.nodeType === 1) && a.text.trim() !== b.text.trim() && !a.closest('[data-wide],[data-narrow]')) textDiff.push(`${a.tagName}: "${a.text.trim().slice(0, 40)}" / "${b.text.trim().slice(0, 40)}"`);
+  });
+  return { ...wide, html: rw.toString(), nstyles, textDiff, errors: [...wide.errors, ...nar.errors.map(e => 'phone: ' + e)] };
 }

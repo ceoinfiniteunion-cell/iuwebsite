@@ -3,6 +3,7 @@
 // One rAF per page; each frame does all layout reads first, then writes; styles are written only when changed.
 const BASE_3D = '__3D_BASE__';
 const GLB = '__GLB__';
+const GLB_M = '__GLB_M__'; // phone copy with lighter textures (same scene); equals GLB until a mobile copy is hosted
 
 const d = document, de = d.documentElement, $ = s => d.querySelector(s), $$ = s => [...d.querySelectorAll(s)], byId = id => d.getElementById(id);
 const STATIC = de.classList.contains('static');
@@ -20,10 +21,22 @@ const WEAK = (() => {
   const n = navigator, c = n.connection;
   return (n.deviceMemory && n.deviceMemory <= 4) || (n.hardwareConcurrency && n.hardwareConcurrency <= 4) || (c && c.saveData);
 })();
+if (WEAK) de.classList.add('weak'); // CSS drops backdrop blur / heavy shadows on weak devices
 const idle = (fn, timeout = 2500) => ('requestIdleCallback' in window ? requestIdleCallback(fn, { timeout }) : setTimeout(fn, 200));
 
 /* ------------------------------------------------------------------ interaction stylesheet (hover/focus), non-blocking */
 { const pre = $('link[data-iu-css]'); if (pre) { const l = d.createElement('link'); l.rel = 'stylesheet'; l.href = pre.href; d.head.appendChild(l); } }
+
+/* ------------------------------------------------------------------ --vh0: 1% of the viewport height in px (DESIGN_SYSTEM §8.1)
+   Set in <head> at load; refreshed only when the WIDTH changes (rotation), never when the iOS/Android toolbar hides —
+   otherwise the sticky scenes (hero, portfolio) would jump while scrolling. */
+{
+  let w0 = innerWidth;
+  const upd = force => { if (!innerHeight || !innerWidth) return; if (force === true || Math.abs(innerWidth - w0) > 30 || !de.style.getPropertyValue('--vh0')) { w0 = innerWidth; de.style.setProperty('--vh0', innerHeight / 100 + 'px'); } };
+  upd();
+  addEventListener('resize', upd, { passive: true });
+  addEventListener('orientationchange', () => setTimeout(() => upd(true), 300));
+}
 
 /* ------------------------------------------------------------------ always-on UI (also in ?static=1) */
 initMenu();
@@ -46,18 +59,43 @@ function initMenu() {
   const menu = $('[data-menu]'), btn = $('[data-menu-toggle]'), close = $('[data-menu-close]');
   if (!menu || !btn) return;
   let open = false;
-  const setOpen = v => {
+  menu.setAttribute('role', 'dialog'); menu.setAttribute('aria-modal', 'true'); menu.setAttribute('aria-label', LANG === 'en' ? 'Menu' : 'Меню');
+  // while open, everything outside the menu and the burger's bar is inert (no tab stops, no clicks behind the sheet)
+  const outside = (root = d.body, acc = []) => {
+    for (const el of root.children) {
+      // #mbar manages its own inert state (hidden while the menu is open, see frame())
+      if (el === menu || el === btn || el.id === 'mbar' || /^(SCRIPT|NOSCRIPT|STYLE)$/.test(el.tagName)) continue;
+      if (el.contains(menu) || el.contains(btn)) outside(el, acc); else acc.push(el);
+    }
+    return acc;
+  };
+  const setOpen = (v, refocus = true) => {
+    if (open === v) return;
     open = v;
     menu.style.transform = v ? 'translateY(0)' : 'translateY(-101%)';
     menu.style.visibility = v ? 'visible' : 'hidden';
     btn.setAttribute('aria-expanded', String(v));
-    de.classList.toggle('iu-lock', v);
-    if (v) setTimeout(() => close && close.focus(), 50); else btn.focus({ preventScroll: true });
+    de.classList.toggle('iu-lock', v); // scroll lock (html + body overflow hidden, see base.css)
+    outside().forEach(el => el.toggleAttribute('inert', v));
+    if (v) setTimeout(() => (close || menu.querySelector('a[href],button')).focus(), 50); else if (refocus) btn.focus({ preventScroll: true });
   };
   btn.addEventListener('click', () => setOpen(!open));
   close && close.addEventListener('click', () => setOpen(false));
-  $$('[data-menu] a').forEach(a => a.addEventListener('click', () => { if (open) { open = false; menu.style.transform = 'translateY(-101%)'; menu.style.visibility = 'hidden'; btn.setAttribute('aria-expanded', 'false'); de.classList.remove('iu-lock'); } }));
-  addEventListener('keydown', e => { if (e.key === 'Escape' && open) setOpen(false); });
+  $$('[data-menu] a').forEach(a => a.addEventListener('click', () => setOpen(false, false)));
+  // a tap on the sheet itself (outside its links/buttons) closes it
+  menu.addEventListener('click', e => { if (open && !e.target.closest('a[href],button')) setOpen(false); });
+  addEventListener('keydown', e => {
+    if (!open) return;
+    if (e.key === 'Escape') { e.preventDefault(); setOpen(false); return; }
+    if (e.key !== 'Tab') return;
+    // focus trap: Tab / Shift+Tab cycle inside the menu
+    const f = [...menu.querySelectorAll('a[href],button:not([disabled])')].filter(x => x.getClientRects().length);
+    if (!f.length) return;
+    // focus is moved explicitly on every Tab: Safari's default Tab order skips links, which let focus escape the sheet
+    e.preventDefault();
+    const i = f.indexOf(d.activeElement);
+    f[i < 0 ? 0 : (i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+  });
   addEventListener('resize', () => { if (open && !narrow()) setOpen(false); });
 }
 
@@ -101,7 +139,7 @@ function initLoader() {
   const tick = () => {
     if (d.hidden) { el.remove(); d.dispatchEvent(new Event('iu:loader-done')); return; }
     const p = Math.round(clamp((performance.now() - t0) / DUR) * 100);
-    set(fill, 'clipPath', `inset(0 ${100 - p}% 0 0)`); set(bar, 'width', p + '%');
+    set(fill, 'clipPath', `inset(0 ${100 - p}% 0 0)`); set(bar, 'transform', `scaleX(${p / 100})`);
     if (lat) lat.textContent = (49.98 * p / 100).toFixed(2);
     if (lon) lon.textContent = (36.23 * p / 100).toFixed(2);
     if (pc) pc.textContent = String(p);
@@ -190,8 +228,21 @@ function start() {
   const nav = byId('nav'), prog = byId('progress'), spot = byId('spot');
   const hero = byId('hero'), hTitle = byId('h-title'), hWord = byId('h-word'), hHalo = byId('h-halo'), hR1 = byId('h-ring1'), hR2 = byId('h-ring2'), hStreak = byId('h-streak');
   const heroWord = byId('hero-word'), ringA = byId('ring-a'), ringB = byId('ring-b'), gR1 = byId('glyph-ring1'), gR2 = byId('glyph-ring2'), gHalo = byId('glyph-halo');
-  const pk = byId('pk'), ai = byId('ai-type'), aiBar = byId('ai-bar'), aiPct = byId('ai-pct'), aiL = ['ai-l1', 'ai-l2', 'ai-l3'].map(byId);
+  const mbar = byId('mbar'), contact = byId('contact'), heroVis = byId('hero-vis');
+  if (mbar) mbar.setAttribute('inert', '');
+  // pipeline "Що під капотом": horizontal on desktop (#pk), vertical on phones (#pkv); each has its own 5 nodes
+  const pipes = [byId('pk'), byId('pkv')].filter(Boolean).map(el => ({ el, v: el.id === 'pkv', box: el.closest('[data-wide],[data-narrow]') || el.parentElement }))
+    .map(p => ({ ...p, nodes: [...p.box.querySelectorAll('[data-node]')] }));
+  const pk = pipes.length ? pipes[0].el : null, ai = byId('ai-type'), aiBar = byId('ai-bar'), aiPct = byId('ai-pct'), aiL = ['ai-l1', 'ai-l2', 'ai-l3'].map(byId);
   const aiFull = ai ? ai.textContent : '';
+  // the typing line wraps to 2 lines on phones as it grows and collapses when the 9 s cycle restarts — that moved every
+  // section below it (CLS). Reserve the height of the full text; re-measured only when the width changes.
+  if (ai) {
+    let w0 = -1;
+    const box = ai.parentElement; // #ai-type is an inline <span>: the block around it gets the reserved height
+    const fit = () => { if (innerWidth === w0) return; w0 = innerWidth; const cur = ai.textContent; box.style.minHeight = ''; ai.textContent = aiFull; box.style.minHeight = box.offsetHeight + 'px'; ai.textContent = cur; };
+    fit(); addEventListener('resize', fit, { passive: true }); d.fonts && d.fonts.ready.then(() => { w0 = -1; fit(); });
+  }
   const innerHero = $('main header');
   const scene3d = { snake: null, glyph: null };
   const stillImg = $('[data-still]');
@@ -229,16 +280,20 @@ function start() {
     const pfR = pf ? pf.getBoundingClientRect() : null, pfH = pf ? pf.offsetHeight : 0;
     const sw = stage ? stage.clientWidth : 0, sh = stage ? stage.clientHeight : 0;
     const innerOv = pfS.map(s => (s.inner ? Math.max(0, s.inner.scrollHeight - s.inner.parentElement.clientHeight) : 0));
+    const n = narrow();
+    const visR = n && heroVis ? heroVis.getBoundingClientRect() : null;
+    const ctTop = mbar && contact ? contact.getBoundingClientRect().top : null;
+    const pipeL = pipes.map(p => (p.v ? p.el.parentElement.clientHeight : p.el.parentElement.clientWidth));
     void H;
-    return { docH, hh, ihH, pendTops, countTops, curtR, lineTops, rowR, procR, wordR, pfR, pfH, sw, sh, innerOv };
+    return { docH, hh, ihH, pendTops, countTops, curtR, lineTops, rowR, procR, wordR, pfR, pfH, sw, sh, innerOv, visR, ctTop, pipeL };
   }
   function write(t, H, y, n, g) {
     const { docH, hh, ihH, countTops, curtR, lineTops, rowR, procR, wordR, pfR, pfH, sw, sh, innerOv } = g;
     const pendTops = g.pendTops;
     // ---------------- WRITE phase
     vel = lerp(vel, y - lastY, .15); lastY = y;
-    if (nav) { const sc = y > (home ? 40 : 30); if (sc !== nav._sc) { nav._sc = sc; nav.style.background = sc ? (home ? 'rgba(10,7,6,.72)' : 'rgba(10,7,6,.74)') : 'transparent'; nav.style.backdropFilter = nav.style.webkitBackdropFilter = sc ? 'blur(14px)' : 'none'; nav.style.borderBottomColor = sc ? 'rgba(237,232,229,.08)' : 'transparent'; } }
-    if (prog) { const max = docH - H; set(prog, 'width', (max > 0 ? y / max * 100 : 0).toFixed(2) + '%'); }
+    if (nav) { const sc = y > (home ? 40 : 30); if (sc !== nav._sc) { nav._sc = sc; nav.style.background = sc ? (WEAK ? 'rgba(10,7,6,.94)' : home ? 'rgba(10,7,6,.72)' : 'rgba(10,7,6,.74)') : 'transparent'; nav.style.backdropFilter = nav.style.webkitBackdropFilter = sc && !WEAK ? 'blur(14px)' : 'none'; nav.style.borderBottomColor = sc ? 'rgba(237,232,229,.08)' : 'transparent'; } }
+    if (prog) { const max = docH - H; set(prog, 'transform', `scaleX(${(max > 0 ? clamp(y / max) : 0).toFixed(4)})`); }
     if (spot && !TOUCH) { mouse.sx = lerp(mouse.sx, mouse.x, .1); mouse.sy = lerp(mouse.sy, mouse.y, .1); spot.style.transform = `translate3d(${(mouse.sx - 400).toFixed(1)}px,${(mouse.sy - 400).toFixed(1)}px,0)`; set(spot, 'opacity', mouse.on ? '1' : '0'); }
 
     // home hero
@@ -246,16 +301,18 @@ function start() {
       const hp = clamp(y / Math.max(1, hh - H)), e = ss(hp);
       if (scene3d.snake) {
         const yaw = -80 * Math.PI / 180;
+        // phone: snake in the upper zone, text over the scrim below (DESIGN_SYSTEM §8.2)
         scene3d.snake.setPose(n
-          ? { x: 0, y: lerp(.62, 1.1, e), z: 0, rx: lerp(0, .3, e), ry: yaw + lerp(0, Math.PI * 1.3, e), rz: 0, s: lerp(.66, .5, e), o: clamp(1 - hp * 1.2) }
+          ? { x: 0, y: lerp(.68, .86, e), z: 0, rx: lerp(0, .3, e), ry: yaw + lerp(0, Math.PI * 1.3, e), rz: 0, s: lerp(.48, .44, e), o: clamp(1 - hp * .5) }
           : { x: lerp(1.05, .55, e), y: lerp(.05, .3, e), z: 0, rx: lerp(0, .35, e), ry: yaw + lerp(0, Math.PI * 1.4, e), rz: lerp(0, -.15, e), s: lerp(.98, .7, e), o: clamp(1 - hp * 1.15) });
         if (!scene3d.snapped) { scene3d.snapped = true; scene3d.snake.snap(); }
         scene3d.snake.setPaused(y > hh);
       }
       if (y < hh + 50) {
-        if (hTitle) { set(hTitle, 'transform', `translateY(${(-hp * 16).toFixed(3)}vh)`); set(hTitle, 'opacity', String(clamp(1 - hp * 1.3))); }
+        // phone: the title does not fade — the scene simply scrolls away
+        if (hTitle) { set(hTitle, 'transform', `translateY(${(-hp * (n ? 4 : 16)).toFixed(3)}vh)`); set(hTitle, 'opacity', n ? '1' : String(clamp(1 - hp * 1.3))); }
         if (hWord) { set(hWord, 'transform', `translateY(-50%) scale(${(1 + hp * .4).toFixed(4)})`); set(hWord, 'opacity', String(clamp(1 - hp * 1.5))); }
-        const cx = n ? '50%' : '66%', cy = n ? '34%' : '47%';
+        const cx = n ? '50%' : '66%', cy = n ? '28%' : '47%';
         if (!RM) {
           if (hHalo) { set(hHalo, 'left', cx); set(hHalo, 'top', cy); hHalo.style.transform = `scale(${((1 + hp * .9) * (1 + Math.sin(t / 1100) * .05)).toFixed(4)})`; hHalo.style.opacity = (clamp(1 - hp) * (.82 + Math.sin(t / 900) * .18)).toFixed(3); }
           if (hR1) { set(hR1, 'left', cx); set(hR1, 'top', cy); hR1.style.transform = `rotate(${(t / 90).toFixed(2)}deg) scale(${1 + hp * .6})`; set(hR1, 'opacity', String(clamp(1 - hp * 1.4))); }
@@ -272,7 +329,14 @@ function start() {
       // rings / halo of the inner-page hero run as CSS animations (compositor thread) — see base.css
       void ringA; void ringB; void gR1; void gR2; void gHalo;
     }
-    if (scene3d.glyph && ihH) scene3d.glyph.setScroll(clamp(y / (ihH * .9)));
+    // phone: the 3D symbol sits above the text, so its progress follows its own box (DESIGN_SYSTEM §8.4)
+    if (scene3d.glyph && ihH) scene3d.glyph.setScroll(n && g.visR ? clamp((70 - g.visR.top) / Math.max(1, g.visR.height * .9)) : clamp(y / (ihH * .9)));
+    // floating action bar (phones): after the hero, hidden near #contact (and below) and while the menu is open
+    if (mbar) {
+      const after = home ? y > hh - H * .6 : (ihH > 0 && y > ihH * .7);
+      const show = after && (g.ctTop === null || g.ctTop > H * .9) && !de.classList.contains('iu-lock');
+      if (show !== mbar._show) { mbar._show = show; mbar.style.transform = show ? 'translateY(0)' : 'translateY(170%)'; mbar.toggleAttribute('inert', !show); }
+    }
     if (stillImg && !scene3d.snake && !scene3d.glyph) {
       const k = home ? clamp(y / Math.max(1, hh - H)) : (ihH ? clamp(y / (ihH * .9)) : 0);
       set(stillImg, 'opacity', String(clamp(1 - k * (home ? 1.15 : 1.3))));
@@ -290,7 +354,8 @@ function start() {
       const amp = home ? .7 : .6, off = (1 - k) * H * amp, offs = (1 - clamp(k * 1.3)) * H * amp;
       const L = c.dir === 'l' ? off : offs, R = c.dir === 'l' ? offs : off;
       set(c.s, 'clipPath', k >= 1 ? 'none' : `polygon(0 ${L.toFixed(1)}px, 100% ${R.toFixed(1)}px, 100% 100%, 0 100%)`);
-      if (c.line) { const ww = r.ww; set(c.line, 'width', Math.hypot(ww, R - L).toFixed(1) + 'px'); set(c.line, 'transform', `translateY(${L.toFixed(1)}px) rotate(${Math.atan2(R - L, ww).toFixed(4)}rad)`); set(c.line, 'opacity', k > .02 && k < .98 ? Math.sin(k * Math.PI).toFixed(3) : '0'); }
+      // width is written once per container width; the per-frame stretch is scaleX (transform only)
+      if (c.line) { const ww = r.ww; set(c.line, 'width', ww + 'px'); set(c.line, 'transform', `translateY(${L.toFixed(1)}px) rotate(${Math.atan2(R - L, ww).toFixed(4)}rad) scaleX(${(Math.hypot(ww, R - L) / Math.max(1, ww)).toFixed(4)})`); set(c.line, 'opacity', k > .02 && k < .98 ? Math.sin(k * Math.PI).toFixed(3) : '0'); }
     });
     // A7 counters
     if (counts.length) { const before = counts.length; counts = counts.filter((c, i) => { if (countTops[i] > H * .85) return true; c.t0 = t; running.push(c); return false; }); if (counts.length !== before) dirty = true; }
@@ -303,16 +368,16 @@ function start() {
     // A1 reveals
     if (pending.length) { const before = pending.length; pending = pending.filter((el, i) => { if (pendTops[i] > H * .9) return true; el.style.clipPath = 'inset(-6% -6% -6% -6%)'; el.style.transform = 'none'; return false; }); if (pending.length !== before) dirty = true; }
     // A3 lines
-    lines.forEach((l, i) => { if (!l.on && lineTops[i] < H * .8) { l.on = true; l.el.style.width = '100%'; } });
+    lines.forEach((l, i) => { if (!l.on && lineTops[i] < H * .8) { l.on = true; l.el.style.transform = 'scaleX(1)'; } });
     // A4 rows
     rows.forEach((r, i) => {
       const b = rowR[i], on = Math.abs(b.top + b.height / 2 - H * .5) < Math.max(b.height * .5, home ? 70 : 60);
-      if (on !== r.on) { r.on = on; if (r.name) { r.name.style.color = on ? '#EDE8E5' : 'transparent'; r.name.style.textShadow = on ? `0 0 ${home ? 34 : 30}px rgba(212,0,0,.55)` : 'none'; } if (r.line) r.line.style.width = on ? '100%' : '0'; }
+      if (on !== r.on) { r.on = on; if (r.name) { r.name.style.color = on ? '#EDE8E5' : 'transparent'; r.name.style.textShadow = on ? `0 0 ${home ? 34 : 30}px rgba(212,0,0,.55)` : 'none'; } if (r.line) r.line.style.transform = on ? 'scaleX(1)' : 'scaleX(0)'; }
     });
     // A5 process
     procs.forEach((p, i) => {
       const r = procR[i].r, h = RM ? r.height : clamp((H * .6 - r.top) / r.height) * r.height;
-      if (p.fill) set(p.fill, 'height', h.toFixed(1) + 'px');
+      if (p.fill) set(p.fill, 'transform', `scaleY(${(r.height > 0 ? h / r.height : 0).toFixed(4)})`);
       if (p.spark && !RM) { p.spark.style.transform = home ? `translateY(${h.toFixed(1)}px) scale(${(1 + Math.sin(t / 120) * .15).toFixed(3)})` : `translateY(${h.toFixed(1)}px)`; set(p.spark, 'opacity', h > 2 && h < r.height - 2 ? '1' : '0'); }
       p.steps.forEach((s, j) => {
         const on = procR[i].steps[j] - r.top < h + 10;
@@ -326,11 +391,17 @@ function start() {
     });
     if (!RM) {
       // A10 bars
-      bars.forEach(b => { b.el.style.height = (b.h * (home ? (.82 + .18 * Math.sin(t / 700 + b.i * .7)) : (.8 + .2 * Math.sin(t / 650 + b.i * .8)))).toFixed(2) + '%'; });
+      // bars keep their static height (set in markup); the breathing is a compositor-only scaleY from the bottom
+      bars.forEach(b => { b.el.style.transform = `scaleY(${(home ? (.82 + .18 * Math.sin(t / 700 + b.i * .7)) : (.8 + .2 * Math.sin(t / 650 + b.i * .8))).toFixed(3)})`; });
       // A6 pipeline pulse (home) / node grid (inner)
       if (home && pk) {
-        const x = ((t % 4200) / 4200) * 100; pk.style.left = x.toFixed(2) + '%';
-        nodes.forEach((nd, i) => { const on = Math.abs(x - i * 25) < 5; if (nd._on !== on) { nd._on = on; nd.style.background = on ? '#ff3b2f' : '#120d0d'; nd.style.boxShadow = on ? '0 0 22px 4px rgba(212,0,0,.8)' : 'none'; } });
+        // the pulse moves with transform only (was left/top → layout every frame); only the visible variant runs
+        const x = ((t % 4200) / 4200) * 100;
+        pipes.forEach((p, k) => {
+          if (p.v !== n || !g.pipeL[k]) return;
+          p.el.style.transform = p.v ? `translate3d(0,${(x / 100 * g.pipeL[k]).toFixed(1)}px,0)` : `translate3d(${(x / 100 * g.pipeL[k]).toFixed(1)}px,0,0)`;
+          p.nodes.forEach((nd, i) => { const on = Math.abs(x - i * 25) < 5; if (nd._on !== on) { nd._on = on; nd.style.background = on ? '#ff3b2f' : '#120d0d'; nd.style.boxShadow = on ? '0 0 22px 4px rgba(212,0,0,.8)' : 'none'; } });
+        });
       } else if (!home && nodes.length) {
         const k = Math.floor(t / 180) % nodes.length;
         if (k !== frame._nk) { frame._nk = k; nodes.forEach((nd, i) => { const on = (i * 7 + k) % 9 === 0; nd.style.background = on ? '#ff3b2f' : 'rgba(237,232,229,.2)'; nd.style.boxShadow = on ? '0 0 14px 3px rgba(212,0,0,.8)' : 'none'; nd.style.transform = on ? 'scale(1.6)' : 'none'; }); }
@@ -340,7 +411,7 @@ function start() {
         const c = (t % 9000) / 9000, k = Math.floor(clamp(c / .35) * aiFull.length);
         if (ai._k !== k) { ai._k = k; ai.textContent = aiFull.slice(0, k); }
         const pg = clamp((c - .38) / .5);
-        if (aiBar) set(aiBar, 'width', (pg * 100).toFixed(1) + '%');
+        if (aiBar) set(aiBar, 'transform', `scaleX(${pg.toFixed(3)})`);
         if (aiPct) { const s2 = (LANG === 'en' ? 'GENERATING CODE... ' : 'ГЕНЕРУЄМО КОД... ') + Math.round(pg * 100) + '%'; if (aiPct.textContent !== s2) aiPct.textContent = s2; }
         aiL.forEach((l, i) => { if (l) set(l, 'opacity', pg > .12 + i * .3 ? '1' : '.15'); });
       }
@@ -414,7 +485,7 @@ async function load3d(scene3d) {
       let sc = null;
       const fps = watchFps(c, name, () => { sc && sc.dispose(); scene3d.snake = null; });
       let shown = false;
-      sc = createScene(c, { mode: 'glb', glb: GLB, onFrame: now => { if (!shown && sc && sc.ready) { shown = true; c.parentElement.classList.add('iu-live-on'); } fps(now); } });
+      sc = createScene(c, { mode: 'glb', glb: narrow() ? GLB_M : GLB, onFrame: now => { if (!shown && sc && sc.ready) { shown = true; c.parentElement.classList.add('iu-live-on'); } fps(now); } });
       scene3d.snake = sc;
     } catch (e) { console.error(e); still(c, name); }
   } else if (KIND === '404') {
@@ -424,7 +495,7 @@ async function load3d(scene3d) {
       const { createScene } = await import(BASE_3D + 'iu-snake.js');
       const nw = narrow();
       let shown = false, sc = null;
-      sc = createScene(c, { mode: 'glb', glb: GLB, onFrame: () => { if (!shown && sc && sc.ready) { shown = true; c.parentElement.classList.add('iu-live-on'); } } });
+      sc = createScene(c, { mode: 'glb', glb: narrow() ? GLB_M : GLB, onFrame: () => { if (!shown && sc && sc.ready) { shown = true; c.parentElement.classList.add('iu-live-on'); } } });
       sc.setPose({ x: nw ? 0 : .9, y: nw ? .55 : .1, z: 0, rx: .15, ry: -1.4, rz: .5, s: nw ? .6 : .9, o: 1 }); sc.snap();
       const t0 = performance.now();
       const spin = () => { const t = (performance.now() - t0) / 1000; sc.setPose({ ry: -1.4 + Math.sin(t * .4) * .6, rz: .5 + Math.sin(t * .7) * .12 }); requestAnimationFrame(spin); };
