@@ -19,6 +19,7 @@ const LIMIT = +(arg('threshold') || 2);
 // Documented exceptions (TZ §4: «всё, що вище — чинить или объяснить в отчёте»). Each one is listed in REDESIGN_REPORT.md.
 const ALLOW = {
   '404': { max: 12, maxWidth: 430, reason: 'TZ §5 privacy link added to the 404 footer wraps to an extra line on phones inside the 100vh grid' },
+  'blog': { max: 2.6, reason: 'TZ §5 consent line under the lead form (+61 px) shifts the long two-column phone footer; content above it is identical' },
 };
 const limitFor = (k, w) => (ALLOW[k] && w <= (ALLOW[k].maxWidth || Infinity) ? ALLOW[k].max : LIMIT);
 const OUT = '.cache/visual';

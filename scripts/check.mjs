@@ -19,7 +19,8 @@ const CYR = /[а-яА-ЯіїєґІЇЄҐ]/;
 // ---------- every HTML file in the repo must be a registered page (or 404) ----------
 function walk(dir, out = []) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (e.name.startsWith('.') || ['node_modules', 'design', 'design-content', 'test-results', 'tests', 'docs', 'audit-screens', 'scripts', 'src', '_site', 'playwright-report'].includes(e.name)) continue;
+    // design drops ('Редизайн …' folders, gitignored source material) are never part of the site
+    if (e.name.startsWith('.') || /^Редизайн /.test(e.name) || ['node_modules', 'design', 'design-content', 'test-results', 'tests', 'docs', 'audit-screens', 'scripts', 'src', '_site', 'playwright-report'].includes(e.name)) continue;
     const p = path.join(dir, e.name);
     if (e.isDirectory()) walk(p, out);
     else if (e.name.endsWith('.html')) out.push(p);

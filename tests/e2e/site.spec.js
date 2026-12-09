@@ -53,6 +53,47 @@ test('mobile menu opens, closes on Esc and on link click', async ({ page }) => {
   await expect(menu).toBeHidden();
 });
 
+test('mobile menu traps focus and makes the page behind it inert', async ({ page }) => {
+  test.skip(page.viewportSize().width >= 820, 'burger is < 820px only (design breakpoint)');
+  await page.goto('/?static=1');
+  await page.locator('[data-menu-toggle]').click();
+  const menu = page.locator('[data-menu]');
+  await expect(menu).toBeVisible();
+  await expect.poll(() => page.evaluate(() => !!document.activeElement.closest('[data-menu]'))).toBe(true);
+  for (let i = 0; i < 25; i++) {
+    await page.keyboard.press('Tab');
+    expect(await page.evaluate(() => !!document.activeElement.closest('[data-menu]')), `focus left the menu after ${i + 1} Tab`).toBe(true);
+  }
+  expect(await page.evaluate(() => document.querySelector('main').closest('[inert]') !== null)).toBe(true);
+  await page.keyboard.press('Escape');
+  await expect(menu).toBeHidden();
+  expect(await page.evaluate(() => document.querySelectorAll('[inert]:not(#mbar)').length)).toBe(0);
+  await expect(page.locator('[data-menu-toggle]')).toBeFocused();
+});
+
+/* ---------------------------------------------------------------- phone action bar (DESIGN_SYSTEM §8.3) */
+for (const path of ['/', '/services/websites/']) {
+  test(`mobile action bar on ${path}: hidden in hero, shown after it, hidden at #contact`, async ({ page }) => {
+    test.skip(page.viewportSize().width >= 820, 'phones only');
+    await page.goto(path);
+    const bar = page.locator('#mbar');
+    const shown = () => bar.evaluate(el => el.getBoundingClientRect().top < innerHeight);
+    await page.waitForTimeout(400);
+    expect(await shown()).toBe(false);
+    await page.evaluate(() => scrollTo(0, (document.querySelector('#hero, main header').offsetHeight) + 200));
+    await expect.poll(shown, { timeout: 9000 }).toBe(true); // home: first visit plays the ≤ 3 s preloader first
+    // the bar never covers the hit area of its own buttons: ≥ 44 px each
+    for (const b of await bar.locator('a').all()) { const r = await b.boundingBox(); expect(r.height).toBeGreaterThanOrEqual(44); expect(r.width).toBeGreaterThanOrEqual(44); }
+    await page.evaluate(() => document.getElementById('contact').scrollIntoView());
+    await expect.poll(shown, { timeout: 4000 }).toBe(false);
+  });
+}
+test('mobile action bar is absent on desktop', async ({ page }) => {
+  test.skip(page.viewportSize().width < 820, 'desktop only');
+  await page.goto('/');
+  await expect(page.locator('#mbar')).toBeHidden();
+});
+
 /* ---------------------------------------------------------------- lead form */
 const FORM_PAGES = ['/', '/services/websites/'];
 async function fill(form) {

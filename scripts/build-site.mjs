@@ -18,7 +18,8 @@ let n = 0;
 const copyDir = (src, dst) => {
   fs.mkdirSync(dst, { recursive: true });
   for (const e of fs.readdirSync(src, { withFileTypes: true })) {
-    if (SKIP.has(e.name) || e.name.endsWith('.md')) continue;
+    // design drops ('Редизайн …' folders under assets/, gitignored) must never ship even from a local build
+    if (SKIP.has(e.name) || e.name.endsWith('.md') || /^Редизайн /.test(e.name)) continue;
     const s = path.join(src, e.name), d = path.join(dst, e.name);
     if (e.isDirectory()) copyDir(s, d); else { fs.copyFileSync(s, d); n++; }
   }
