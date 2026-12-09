@@ -342,6 +342,7 @@
     {
       "path": "/services/privacy/",
       "lang": "uk",
+      "alt": "/en/services/privacy/",
       "type": "legal",
       "noindex": true,
       "name": "Політика конфіденційності",
@@ -477,6 +478,16 @@
       "keyword": "web agency portfolio",
       "title": "Portfolio — Websites, Telegram Bots, SaaS | Infinite Union",
       "description": "Real projects by Infinite Union: Transfer Kharkiv landing page with 8.4% conversion, a university Telegram bot with 3,000+ users, Respect Car and more."
+    },
+    {
+      "path": "/en/services/privacy/",
+      "lang": "en",
+      "alt": "/services/privacy/",
+      "type": "legal",
+      "noindex": true,
+      "name": "Privacy Policy",
+      "title": "Privacy Policy | Infinite Union",
+      "description": "Infinite Union privacy policy: what data we collect through forms and messengers, how we use it and how we protect it."
     }
   ],
   "redirects": {

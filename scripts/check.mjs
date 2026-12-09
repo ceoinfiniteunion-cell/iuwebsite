@@ -130,11 +130,11 @@ for (const p of pages) {
   if (!root.querySelector('main#main')) err(f, '<main id="main"> missing (skip-link target)');
   if (!root.querySelector('a.iu-skip[href="#main"]')) err(f, 'skip link missing');
   if (!root.querySelector('footer')) err(f, 'footer missing');
-  if (!root.querySelector('footer a[href="/services/privacy/"]')) err(f, 'footer without privacy policy link');
+  if (!root.querySelector('footer a[href="/services/privacy/"], footer a[href="/en/services/privacy/"]')) err(f, 'footer without privacy policy link');
   if (p.alt && !root.querySelector(`a[href="${p.alt}"]`)) err(f, `no link to the ${p.lang === 'uk' ? 'EN' : 'UA'} version ${p.alt}`);
   for (const form of root.querySelectorAll('form[data-lead]')) {
     if (!form.querySelector('input[name="website"][tabindex="-1"]')) err(f, 'lead form without honeypot');
-    if (!form.querySelector('a[href="/services/privacy/"]')) err(f, 'lead form without privacy consent line');
+    if (!form.querySelector('a[href="/services/privacy/"], a[href="/en/services/privacy/"]')) err(f, 'lead form without privacy consent line');
   }
   if (!html.includes('GTM-WXZW3NHF') || !html.includes('ns.html?id=GTM-WXZW3NHF')) err(f, 'GTM snippet / noscript missing');
   if (!html.includes("gtag('config','AW-18360841103')")) err(f, 'Google Ads gtag config missing');

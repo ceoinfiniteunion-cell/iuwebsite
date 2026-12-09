@@ -18,6 +18,19 @@ const only = (args.find(a => a.startsWith('--only=')) || '').slice(7).split(',')
 const fileOf = p => (p === '/' ? 'index.html' : p.slice(1) + 'index.html');
 const hash = buf => crypto.createHash('sha256').update(buf).digest('hex').slice(0, 10);
 
+// localizedHref('/pricing/#x', 'en') → '/en/pricing/#x': the page's counterpart in the other language (pages.json
+// `alt`); '/' ↔ '/en/'; assets and already-localized links unchanged; null when the target has no page in that language.
+const ALT = new Map(cfg.pages.filter(p => p.alt).map(p => [p.path, p.alt]));
+const LANG_OF = new Map(cfg.pages.map(p => [p.path, p.lang]));
+export function localizedHref(href, lang) {
+  const [path, hash = ''] = href.split('#'); const hs = hash ? '#' + hash : '';
+  if (!path) return href;
+  if (/^\/(assets|fonts)\//.test(path) || !path.endsWith('/')) return href;
+  if ((LANG_OF.get(path) || (path.startsWith('/en/') ? 'en' : 'uk')) === lang) return href;
+  const alt = ALT.get(path);
+  return alt ? alt + hs : null;
+}
+
 const PAGES = [...cfg.pages.map(p => ({ ...p, key: keyOf(p.path) })),
   { path: '/404.html', key: '404', lang: 'uk', type: '404', name: '404', noindex: true,
     title: '404 — сторінку не знайдено | Infinite Union',
@@ -196,7 +209,11 @@ for (const p of PAGES) {
     form.querySelector('[name="cphone"]')?.setAttribute('inputmode', 'tel');
     const sent = form.querySelector('[data-sent]');
     if (sent) { sent.setAttribute('hidden', ''); sent.setAttribute('aria-live', 'polite'); }
-    const hp = '<label class="iu-hp" aria-hidden="true">Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label>';
+    // required fields: the "*" in the label is also announced (aria-required); validation messages come from motion.js
+    for (const lb of form.querySelectorAll('label')) { const inp = lb.querySelector('input,textarea,select'); if (inp && /\*\s*$/.test(lb.querySelector('span')?.text || '')) inp.setAttribute('aria-required', 'true'); }
+    if (p.lang === 'en') form.querySelector('[name="cphone"]')?.setAttribute('placeholder', '+ country code');
+    // honeypot: off-screen, aria-hidden, no text (text extractors printed a stray "Website" label)
+    const hp = '<label class="iu-hp" aria-hidden="true"><input name="website" type="text" tabindex="-1" autocomplete="off"></label>';
     const consent = `<p class="iu-consent">${t.consent} <a href="/services/privacy/">${t.policy}</a>.</p>`;
     if (sent) sent.insertAdjacentHTML('beforebegin', hp + consent); else form.insertAdjacentHTML('beforeend', hp + consent);
   }
@@ -211,6 +228,25 @@ for (const p of PAGES) {
     // the prototype's geometry instead of pushing the H1 up by a line
     else foot.insertAdjacentHTML('beforeend', `<a href="/services/privacy/" class="iu-priv">${t.privacy}</a>`);
   }
+  // cards / rows the prototype links to "#contact" (or "#") by default are not links: a card that only scrolls to the
+  // form is a fake link (EN audit C7/C11). They become plain blocks; real targets (cases, services, sites) stay links.
+  for (const a of $$('a[data-card], a[data-row]')) {
+    const h = a.getAttribute('href') || '';
+    if (h === '#' || (a.hasAttribute('data-card') && /^(\/en)?\/?#contact$/.test(h))) { a.tagName = 'div'; a.removeAttribute('href'); }
+    else if (/^https?:/.test(h)) { a.setAttribute('target', '_blank'); a.setAttribute('rel', 'noopener noreferrer'); }
+  }
+  // still frames are decorative (the labelled role=img next to the scene carries the meaning)
+  for (const im of $$('img[data-still]')) im.setAttribute('aria-hidden', 'true');
+  // EN pages: every internal link stays in English (localizedHref) — the language switch is the only way to UK
+  if (p.lang === 'en') {
+    const isSwitch = a => /^(UK|UA|УКР|Українська)$/i.test(a.text.trim());
+    for (const a of $$('a[href^="/"]')) {
+      const h = a.getAttribute('href');
+      if (isSwitch(a)) { a.setAttribute('href', ALT.get(p.path) || '/'); a.setAttribute('hreflang', 'uk'); a.setAttribute('lang', 'uk'); continue; }
+      const loc = localizedHref(h, 'en');
+      if (loc === null) report.push(`${p.key}: EN link without an English page: ${h}`); else if (loc !== h) a.setAttribute('href', loc);
+    }
+  } else for (const a of $$('a[href^="/en/"]')) if (/^(EN|English)$/i.test(a.text.trim())) { a.setAttribute('href', ALT.get(p.path) || '/en/'); a.setAttribute('hreflang', 'en'); a.setAttribute('lang', 'en'); }
   const vn = $('#veil-name');
   if (vn) vn.set_content(esc(p.name || '∞'));
   const main = $('main');
@@ -326,7 +362,7 @@ ${p.key === 'home' || p.key === '404' ? '<link rel="preconnect" href="https://re
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WXZW3NHF" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
 <a class="iu-skip" href="#main">${t.skip}</a>
-${out.trim()}
+<!--email_off-->${out.trim()}<!--/email_off-->
 <script type="module" src="/assets/js/${motionName}"></script>
 </body>
 </html>

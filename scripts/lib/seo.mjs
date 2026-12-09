@@ -115,7 +115,7 @@ export function seoHead(p, opts = {}) {
   L.push(`<meta name="description" content="${esc(p.description)}">`);
   L.push(`<meta name="robots" content="${p.noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'}">`);
   if (p.type !== '404') L.push(`<link rel="canonical" href="${url}">`);
-  if (p.alt && !p.noindex) {
+  if (p.alt) { // every page with a counterpart, noindex legal pages included (reciprocal uk/en/x-default)
     const uk = p.lang === 'uk' ? p.path : p.alt, en = p.lang === 'en' ? p.path : p.alt;
     L.push(`<link rel="alternate" hreflang="uk" href="${abs(uk)}">`);
     L.push(`<link rel="alternate" hreflang="en" href="${abs(en)}">`);

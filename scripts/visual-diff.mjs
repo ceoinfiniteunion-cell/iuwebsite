@@ -19,6 +19,7 @@ const LIMIT = +(arg('threshold') || 2);
 // Documented exceptions (TZ §4: «всё, що вище — чинить или объяснить в отчёте»). Each one is listed in REDESIGN_REPORT.md.
 const ALLOW = {
   'blog': { max: 2.6, reason: 'TZ §5 consent line under the lead form (+61 px) shifts the long two-column phone footer; content above it is identical' },
+  'en__home': { max: 15, reason: 'EN audit C5–C7, C11: content fixes (design-server fixContent) restructure what the prototype mis-rendered — two direction blocks with their own H2, pipeline as steps 01–05, stack cards, one card per project; the prototype baseline still shows the broken render' },
 };
 const limitFor = (k, w) => (ALLOW[k] && w <= (ALLOW[k].maxWidth || Infinity) ? ALLOW[k].max : LIMIT);
 const OUT = '.cache/visual';

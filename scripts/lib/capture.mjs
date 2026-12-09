@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { chromium } from '@playwright/test';
 import { parse } from 'node-html-parser';
-import { startServer, transformTemplate } from './design-server.mjs';
+import { startServer, transformTemplate, fixContent } from './design-server.mjs';
 
 export const DESIGN = path.resolve('design');
 export const CACHE = path.resolve('.cache/design');
@@ -52,7 +52,7 @@ function extract() {
 
 export async function capture(keys, { concurrency = 4, log = console.log } = {}) {
   fs.mkdirSync(CACHE, { recursive: true });
-  const srv = await startServer(DESIGN, { transform: (name, src) => transformTemplate(name, src, 'ssg') });
+  const srv = await startServer(DESIGN, { transform: (name, src) => transformTemplate(name, src, 'ssg'), content: (name, d) => fixContent(name, d, m => log('  content fix ' + m)) });
   const browser = await chromium.launch();
   // every prototype is rendered twice: desktop (1440) and phone (390 — DESIGN_SYSTEM §8, `narrow` < 820px).
   // The DOM is identical in both (narrow/wide variants are forced into the markup by transformTemplate);
