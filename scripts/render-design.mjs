@@ -113,8 +113,8 @@ if (!fs.existsSync(dir3d)) {
 }
 // GLB stays on Cloudinary (3.8 MB > the repo's 800 KB pre-commit limit); <link rel=preconnect> is emitted on pages with 3D
 const glb = 'https://res.cloudinary.com/etdq5y69/raw/upload/v1783282631/snake3d.glb';
-// phone copy of the same scene with 1024 px textures (1.3 MB instead of 3.9 MB) — set once it is uploaded to Cloudinary
-const glbMobile = glb;
+// phone copy of the same scene, hosted with the site (content-hashed name → cached immutable)
+const glbMobile = '/assets/3d/snake3d-mobile-c81e6241.glb'; // 718 KB: WebP textures (normal/RM 512 px), simplified mesh, Draco — < 800 KB repo limit
 
 // motion.js (all page animations + forms) — hashed, minified
 let motionSrc = read('src/js/motion.js').replace('__3D_BASE__', `/${dir3d}/`).replace('__GLB__', glb).replace('__GLB_M__', glbMobile);
