@@ -148,3 +148,44 @@ html.static *, html.static *::before, html.static *::after { animation-play-stat
   header:has(> #hero-vis) { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) !important; gap: 0 4vw !important; padding-top: 72px !important; padding-bottom: 40px !important; }
   #hero-vis { order: 1 !important; margin: 0 !important; min-height: 70vh !important; align-self: start !important; }
 }
+
+/* ---------- phone hero fit (DESIGN_SYSTEM §8.2 on real phone heights) ----------
+   #h-vis groups every layer of the home snake visual; motion.js fitHero() scales/moves it between the top label and
+   the H1. It is sized to the SMALL viewport (svh) so it does not move when the browser toolbar hides; the text box
+   follows the dynamic viewport (dvh), so the gap under the buttons never opens up when the toolbar collapses. */
+#h-vis { position: absolute; inset: 0; }
+.iu-pic { position: absolute; inset: 0; pointer-events: none; } /* <picture> of a still frame stays out of the grid/flex flow (404 layout) */
+@keyframes iuMq { to { transform: translate3d(-50%, 0, 0); } }
+@media (max-width: 819.98px) {
+  #h-vis { bottom: auto; height: calc(var(--vh0) * 100); }
+  @supports (height: 100svh) { #h-vis { height: 100svh; } }
+  @supports (height: 100dvh) { #hero > .sp { height: 100dvh; } }
+
+  /* «Відповідаємо за 15 хв у робочий час» stays on one line (it wrapped into the snake at 320–374 px) */
+  #h-content > :first-child > :first-child { white-space: nowrap; }
+}
+@media (max-width: 374.98px) { #h-content > :first-child > :first-child { letter-spacing: .14em; } }
+@media (max-width: 339.98px) { #h-content > :first-child > :first-child { font-size: 10px; } }
+
+/* two CTAs side by side only where both labels fit on one line (≥ 360 px); below that a full-width column */
+@media (max-width: 359.98px) {
+  #h-title .n5 { grid-template-columns: 1fr; }
+  #h-title .n5 > a { min-height: 48px; }
+}
+
+/* phones: the light streak crossed the snake mid-body and the outline word competed with the H1 (owner's request,
+   overrides the prototype here): streak hidden, outline word kept as a whisper (stroke alpha .04 instead of .09) */
+@media (max-width: 819.98px) {
+  #h-streak { display: none; }
+  #h-word { -webkit-text-stroke-color: rgba(237, 232, 229, .04) !important; }
+}
+
+/* 404 (phones): privacy link in the page's bottom padding, out of the 100svh grid */
+@media (max-width: 819.98px) { footer > .iu-priv { position: absolute; left: 0; top: 100%; margin-top: 6px; } }
+
+/* 404 (phones): the text block sits on the silver snake (prototype) — a soft scrim under it keeps ≥ 4.5:1
+   (body text) / ≥ 3:1 (red large H1) against the brightest snake pixels; geometry unchanged */
+@media (max-width: 819.98px) {
+  #c404 ~ main::before { content: ''; position: absolute; z-index: -1; left: -5vw; right: -5vw; top: auto; bottom: 0; height: calc(100% + 40px); max-height: 560px; pointer-events: none;
+    background: linear-gradient(rgba(10, 7, 6, 0), rgba(10, 7, 6, .82) 90px, rgba(10, 7, 6, .82) calc(100% - 40px), rgba(10, 7, 6, 0)); }
+}

@@ -207,13 +207,21 @@ for (const p of PAGES) {
     const last = navs[navs.length - 1];
     const ref = last && last.querySelectorAll('a')[0];
     if (ref) last.insertAdjacentHTML('beforeend', `<a href="/services/privacy/" class="${ref.getAttribute('class') || ''}">${t.privacy}</a>`);
-    else foot.insertAdjacentHTML('beforeend', `<a href="/services/privacy/">${t.privacy}</a>`);
+    // 404: no link columns — the link sits under the footer line on phones (base.css .iu-priv) so the 100svh grid keeps
+    // the prototype's geometry instead of pushing the H1 up by a line
+    else foot.insertAdjacentHTML('beforeend', `<a href="/services/privacy/" class="iu-priv">${t.privacy}</a>`);
   }
   const vn = $('#veil-name');
   if (vn) vn.set_content(esc(p.name || '∞'));
   const main = $('main');
   if (main) main.setAttribute('id', 'main'); else report.push(`${p.key}: no <main>`);
   for (const a of $$('a[target="_blank"]')) a.setAttribute('rel', 'noopener noreferrer');
+  // brand names are never machine-translated (browser page translation turns «Infinite Union» into words)
+  for (const el of $$('*')) {
+    if (el.childNodes.some(c => c.nodeType === 1)) continue;
+    if (/^(INFINITE|UNION|IU|INFINITE\s*[∞·]?\s*UNION|Infinite Union)$/i.test(el.text.trim())) el.setAttribute('translate', 'no');
+  }
+  for (const a of $$('a[href="/"], a[href="/en/"]')) if (/infinite\s*union/i.test(a.text)) a.setAttribute('translate', 'no');
   for (const i of $$('input:not([type])')) i.setAttribute('type', 'text');
   for (const b of $$('button:not([type])')) b.setAttribute('type', 'button');
   for (const a of $$('a[href^="tel:"]')) if (/\d/.test(a.text) && a.text.length < 40) a.set_content(a.innerHTML.replace(/(\S) (?=\S)/g, "$1&nbsp;"));
@@ -226,7 +234,7 @@ for (const p of PAGES) {
     const name = p.key === '404' ? 'snake-404' : 'snake';
     // phones get their own frame (snake in the upper zone, DESIGN_SYSTEM §8.2), 1x/2x
     const m = `/assets/img/3d/${name}-m`;
-    snakeC.insertAdjacentHTML('beforebegin', `<picture><source type="image/avif" media="(max-width: 819.98px)" srcset="${m}.avif 1x, ${m}@2x.avif 2x"><source media="(max-width: 819.98px)" srcset="${m}.webp 1x, ${m}@2x.webp 2x"><source type="image/avif" srcset="/assets/img/3d/${name}.avif"><img class="iu-still" data-still src="/assets/img/3d/${name}.webp" alt="" width="1440" height="900" decoding="async" fetchpriority="high"></picture>`);
+    snakeC.insertAdjacentHTML('beforebegin', `<picture class="iu-pic"><source type="image/avif" media="(max-width: 819.98px)" srcset="${m}.avif 1x, ${m}@2x.avif 2x"><source media="(max-width: 819.98px)" srcset="${m}.webp 1x, ${m}@2x.webp 2x"><source type="image/avif" srcset="/assets/img/3d/${name}.avif"><img class="iu-still" data-still src="/assets/img/3d/${name}.webp" alt="" width="1440" height="900" decoding="async" fetchpriority="high"></picture>`);
   }
   // text alternative for the 3D scenes: the visual layers stay aria-hidden, a labelled role=img sits next to them
   for (const c of [snakeC, $('#glyph-canvas')].filter(Boolean)) {
@@ -237,6 +245,21 @@ for (const p of PAGES) {
       : (p.lang === 'en' ? '3D mark of Infinite Union: a snake shaped as the infinity sign' : '3D-знак Infinite Union: змія у формі знака нескінченності');
     host.insertAdjacentHTML('beforebegin', `<span class="iu-sr" role="img" aria-label="${esc(label)}"></span>`);
   }
+  // home hero (phones): every layer of the snake visual — outline word, halo, rings, streak, still frame, canvas —
+  // goes into one #h-vis box, so motion.js can fit the whole group between the top label and the H1 with a single
+  // compositor transform (identity whenever the prototype's own composition already fits, e.g. 390×844)
+  const hWord = $('#h-word');
+  if (hWord && $('#snake-canvas')) {
+    const par = hWord.parentNode, kids = par.childNodes;
+    const a = kids.indexOf(hWord), b = kids.indexOf($('#snake-canvas'));
+    if (a < 0 || b < a) throw new Error('home hero: #h-word … #snake-canvas are not siblings');
+    const group = kids.slice(a, b + 1);
+    const html = group.map(n => n.toString()).join('');
+    group.slice(1).forEach(n => n.remove());
+    hWord.replaceWith(`<div id="h-vis">${html}</div>`);
+  }
+  // marquees (A15): marked so motion.js can pause them while off-screen
+  for (const [body, c] of styleCls) if (/iuMq/.test(body)) for (const el of $$('.' + c)) el.setAttribute('data-mq', '');
   // pipeline / tracker bars: the static height lives in markup, motion.js only breathes it with scaleY
   for (const b of $$('[data-bar]')) { const h = parseFloat(b.getAttribute('data-bar')); if (h >= 0) b.setAttribute('style', `height:${h}%`); }
   const glyphC = $('#glyph-canvas');

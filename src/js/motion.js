@@ -243,6 +243,35 @@ function start() {
     const fit = () => { if (innerWidth === w0) return; w0 = innerWidth; const cur = ai.textContent; box.style.minHeight = ''; ai.textContent = aiFull; box.style.minHeight = box.offsetHeight + 'px'; ai.textContent = cur; };
     fit(); addEventListener('resize', fit, { passive: true }); d.fonts && d.fonts.ready.then(() => { w0 = -1; fit(); });
   }
+  // Home hero on phones: the snake group (#h-vis) must sit between the top label and the H1 — never behind the text.
+  // The prototype places the snake in fractions of the screen height while the text block has a fixed px height, so
+  // on a real phone (browser bars eat 100–180 px) the snake slid under the H1. Fit = one compositor transform on the
+  // whole group (word, halo, rings, streak, still, canvas), computed for the SMALL viewport (svh), so it holds while
+  // the toolbar hides/shows. Where the prototype already fits (390×844) the transform stays identity.
+  // Only on very short screens (iPhone SE in Safari) the snake keeps ≥ 55 % of its size and its lower part goes under
+  // the text — as DESIGN_SYSTEM §8.2 intends — with a denser scrim so the text keeps ≥ 4.5:1.
+  const hVis = byId('h-vis'), hScrim = hVis ? hVis.parentElement.querySelector(':scope > [data-narrow][aria-hidden]') : null;
+  const SNAKE_TOP = .13, SNAKE_BOT = .513; // snake bbox in the phone frame (measured on snake-m.webp)
+  function fitHero() {
+    if (!hVis || !hTitle) return;
+    const box = hVis.parentElement, plate = hTitle.parentElement.firstElementChild;
+    hero.classList.remove('h-tight'); hVis.style.transform = ''; if (hScrim) hScrim.style.cssText = '';
+    if (!narrow() || innerHeight < 500 || !plate) return;
+    const Hs = hVis.offsetHeight, shift = box.offsetHeight - Hs;
+    const zTop = plate.offsetTop + plate.offsetHeight + 6, zBot = hTitle.offsetTop - shift - 12;
+    const b0 = SNAKE_TOP * Hs, need = (SNAKE_BOT - SNAKE_TOP) * Hs, room = zBot - zTop;
+    let k = 1, ty;
+    if (room >= need) ty = Math.min(Math.max(0, zTop - b0), zBot - b0 - need);
+    else { k = Math.max(.55, room / need); ty = zTop - b0 + Math.max(0, (room - k * need) / 2); }
+    if (k < 1 || ty) { hVis.style.transformOrigin = `50% ${b0.toFixed(1)}px`; hVis.style.transform = `translate3d(0,${ty.toFixed(1)}px,0) scale(${k.toFixed(4)})`; }
+    if (k * need > room + 1 && hScrim) {
+      hero.classList.add('h-tight');
+      hScrim.style.cssText = `top:${hTitle.offsetTop - 72}px;height:auto;background:linear-gradient(rgba(10,7,6,0),rgba(10,7,6,.92) 40px,rgba(10,7,6,.96))`;
+    }
+  }
+  if (hVis) { fitHero(); addEventListener('resize', fitHero, { passive: true }); d.fonts && d.fonts.ready.then(fitHero); }
+  // marquees run on the compositor (translate3d keyframes); paused while off-screen
+  { const mq = $$('[data-mq]'); if (mq.length && 'IntersectionObserver' in window) { const io = new IntersectionObserver(es => es.forEach(e => { e.target.style.animationPlayState = e.isIntersecting ? '' : 'paused'; })); mq.forEach(m => io.observe(m)); } }
   const innerHero = $('main header');
   const scene3d = { snake: null, glyph: null };
   const stillImg = $('[data-still]');
@@ -340,7 +369,9 @@ function start() {
     if (stillImg && !scene3d.snake && !scene3d.glyph) {
       const k = home ? clamp(y / Math.max(1, hh - H)) : (ihH ? clamp(y / (ihH * .9)) : 0);
       set(stillImg, 'opacity', String(clamp(1 - k * (home ? 1.15 : 1.3))));
-      set(stillImg, 'transform', home ? `translateX(-50%) scale(${(1 - k * .28).toFixed(3)})` : `translateY(${(-k * 60).toFixed(1)}px)`);
+      // .iu-still (home, 404) is centred with translateX(-50%): every transform written here must keep it
+      const cx = stillImg.classList.contains('iu-still') ? 'translateX(-50%) ' : '';
+      set(stillImg, 'transform', home ? `${cx}scale(${(1 - k * .28).toFixed(3)})` : `${cx}translateY(${(-k * 60).toFixed(1)}px)`);
     }
 
     // A2 curtains
