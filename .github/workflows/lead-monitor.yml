@@ -30,12 +30,19 @@ jobs:
         run: |
           API=https://api.infiniteunion.com.ua
           fail=""
-          body=$(curl -s --max-time 20 -H "X-Health-Token: ${HEALTH_TOKEN}" -w '\n%{http_code}' "$API/health") || true
+          UA='Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36 iu-lead-monitor'
+          body=$(curl -s --max-time 20 -A "$UA" -D /tmp/h1 -H "X-Health-Token: ${HEALTH_TOKEN}" -w '\n%{http_code}' "$API/health") || true
           code=$(printf '%s' "$body" | tail -n1); json=$(printf '%s' "$body" | sed '$d')
-          echo "health: $code $json"
+          echo "health: $code $(printf '%s' "$json" | head -c 200)"
+          # Cloudflare Bot Fight Mode challenges datacenter IPs (GitHub runners): a 403 «Just a moment» page says nothing
+          # about the API. Not an outage — report it as a warning, no Telegram alert.
+          if [ "$code" = "403" ] && { grep -qi '^cf-mitigated: *challenge' /tmp/h1 || printf '%s' "$json" | grep -q 'Just a moment'; }; then
+            echo "::warning::Cloudflare challenged the monitor (Bot Fight Mode) — API state unknown from this runner"
+            echo "fail=" >> "$GITHUB_OUTPUT"; echo "blocked=1" >> "$GITHUB_OUTPUT"; exit 0
+          fi
           if [ "$code" != "200" ]; then fail="health HTTP $code"
           elif ! printf '%s' "$json" | jq -e '.status == "ok" and .db == "ok" and .redis == "ok"' >/dev/null 2>&1; then fail="health degraded: $(printf '%s' "$json" | head -c 200)"; fi
-          pre=$(curl -s -o /dev/null --max-time 20 -w '%{http_code}' -X OPTIONS "$API/lead" \
+          pre=$(curl -s -o /dev/null --max-time 20 -A "$UA" -w '%{http_code}' -X OPTIONS "$API/lead" \
             -H 'Origin: https://infiniteunion.com.ua' -H 'Access-Control-Request-Method: POST' \
             -H 'Access-Control-Request-Headers: content-type') || true
           echo "preflight /lead: $pre"
@@ -56,10 +63,12 @@ jobs:
           TG: ${{ secrets.MON_TG_TOKEN }}
           CHAT: ${{ secrets.MON_TG_CHAT }}
           FAIL: ${{ steps.probe.outputs.fail }}
+          BLOCKED: ${{ steps.probe.outputs.blocked }}
           PREV: ${{ steps.prev.outputs.prev }}
         run: |
           send() { [ -n "$TG" ] && curl -s --max-time 20 "https://api.telegram.org/bot${TG}/sendMessage" \
             --data-urlencode "chat_id=${CHAT}" --data-urlencode "text=$1" >/dev/null || echo "no Telegram secrets"; }
+          [ -n "$BLOCKED" ] && { echo "challenged by Cloudflare — no verdict, no alert"; exit 0; }
           min=$(date -u +%M)
           if [ -n "$FAIL" ]; then
             if [ "$PREV" = "success" ]; then send "🔴 Заявки з сайту НЕ працюють: ${FAIL}. https://api.infiniteunion.com.ua"
