@@ -246,3 +246,8 @@ html.static *, html.static *::before, html.static *::after { animation-play-stat
   #h-title h1, .iu-hero-home h1 { max-width: min(44vw, 720px); }
   #h-title h1 > span, .iu-hero-home h1 > span { text-wrap: balance; }
 }
+
+/* process steps not reached yet: dimmed by colour (the whole step used to fade to opacity .45 -> 2-3:1 text) */
+.iu-step-off h3, .iu-step-off [class] { color: var(--muted) !important; }
+.iu-step-off [data-step-n] { color: #a89e9e !important; }
+[data-step] { opacity: 1 !important; } /* the template faded whole steps (.45); .iu-step-off dims by colour instead */

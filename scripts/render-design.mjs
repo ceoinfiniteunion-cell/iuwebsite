@@ -258,6 +258,10 @@ for (const p of PAGES) {
     if (/^(INFINITE|UNION|IU|INFINITE\s*[∞·]?\s*UNION|Infinite Union)$/i.test(el.text.trim())) el.setAttribute('translate', 'no');
   }
   for (const a of $$('a[href="/"], a[href="/en/"]')) if (/infinite\s*union/i.test(a.text)) a.setAttribute('translate', 'no');
+  // logo link with the visible name «INFINITE UNION»: the image is decorative (alt duplicated the text)
+  for (const a of $$('a[href="/"], a[href="/en/"]')) if (/infinite\s*union/i.test(a.text)) for (const im of a.querySelectorAll('img')) im.setAttribute('alt', '');
+  // portfolio cards: the visible card text is the accessible name (aria-label only repeated part of it)
+  for (const a of $$('a[data-pf-card][aria-label]')) if (a.text.trim().length > 2) a.removeAttribute('aria-label');
   for (const i of $$('input:not([type])')) i.setAttribute('type', 'text');
   for (const b of $$('button:not([type])')) b.setAttribute('type', 'button');
   for (const a of $$('a[href^="tel:"]')) if (/\d/.test(a.text) && a.text.length < 40) a.set_content(a.innerHTML.replace(/(\S) (?=\S)/g, "$1&nbsp;"));

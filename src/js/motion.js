@@ -181,7 +181,7 @@ function start() {
   const home = KIND === 'home';
   const words = el => {
     const w = el.textContent.trim().split(/\s+/);
-    el.innerHTML = w.map(x => `<span style="opacity:.16;transition:opacity .35s,color .35s,text-shadow .35s">${x.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</span>`).join(' ');
+    el.innerHTML = w.map(x => `<span style="color:#8a8282;transition:color .35s,text-shadow .35s">${x.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</span>`).join(' ');
     return [...el.children];
   };
   // A1 reveal masks (below the first screen only)
@@ -412,13 +412,13 @@ function start() {
       if (p.spark && !RM) { p.spark.style.transform = home ? `translateY(${h.toFixed(1)}px) scale(${(1 + Math.sin(t / 120) * .15).toFixed(3)})` : `translateY(${h.toFixed(1)}px)`; set(p.spark, 'opacity', h > 2 && h < r.height - 2 ? '1' : '0'); }
       p.steps.forEach((s, j) => {
         const on = procR[i].steps[j] - r.top < h + 10;
-        if (on !== s.on) { s.on = on; if (s.n) { s.n.style.background = on ? '#D40000' : '#0e0909'; s.n.style.borderColor = on ? '#ff3b2f' : 'rgba(237,232,229,.16)'; s.n.style.boxShadow = on ? '0 0 26px rgba(212,0,0,.7)' : 'none'; s.n.style.color = on ? '#fff' : '#A89E9E'; } s.s.style.opacity = on ? '1' : '.45'; }
+        if (on !== s.on) { s.on = on; if (s.n) { s.n.style.background = on ? '#D40000' : '#0e0909'; s.n.style.borderColor = on ? '#ff3b2f' : 'rgba(237,232,229,.16)'; s.n.style.boxShadow = on ? '0 0 26px rgba(212,0,0,.7)' : 'none'; s.n.style.color = on ? '#fff' : '#A89E9E'; } s.s.classList.toggle('iu-step-off', !on); } // dimmed by colour, not opacity: text keeps >= 4.5:1 in both states
       });
     });
     // A8 words
     wordsEls.forEach((o, i) => {
       const r = wordR[i], k = home ? clamp((H * .85 - r.top) / (r.height * .8)) : clamp((H * .85 - r.top) / (r.height + H * .35)), idx = k * o.w.length;
-      o.w.forEach((w, j) => { const st = j < idx - 1 ? 2 : j < idx ? 1 : 0; if (w._st !== st) { w._st = st; w.style.opacity = st ? '1' : '.16'; w.style.color = st === 1 ? '#ff3b2f' : '#EDE8E5'; w.style.textShadow = st === 1 ? '0 0 24px rgba(212,0,0,.8)' : 'none'; } });
+      o.w.forEach((w, j) => { const st = j < idx - 1 ? 2 : j < idx ? 1 : 0; if (w._st !== st) { w._st = st; w.style.color = st === 1 ? '#ff3b2f' : st ? '#EDE8E5' : '#8a8282'; /* unrevealed words grey (5:1), not transparent */ w.style.textShadow = st === 1 ? '0 0 24px rgba(212,0,0,.8)' : 'none'; } });
     });
     if (!RM) {
       // A10 bars
