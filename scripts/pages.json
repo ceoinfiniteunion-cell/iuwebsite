@@ -8,8 +8,8 @@
       "type": "home",
       "name": "Головна",
       "keyword": "веб-студія Харків",
-      "title": "Веб-студія Харків: розробка сайтів під ключ | Infinite Union",
-      "description": "Розробка сайтів під ключ від $600 і Telegram-ботів від $300, Google Ads, таргет і SEO-просування. Веб-студія Infinite Union, Харків. Україна та ЄС."
+      "title": "Розробка сайтів під ключ і реклама | Infinite Union, Харків",
+      "description": "Розробка сайтів під ключ від $600 і реклама Google Ads, Meta, TikTok, що приносить заявки. Telegram-боти від $300, SEO. Infinite Union, Харків."
     },
     {
       "path": "/services/websites/",
@@ -81,7 +81,7 @@
       "name": "Ціни",
       "keyword": "скільки коштує сайт",
       "new": true,
-      "title": "Скільки коштує сайт — ціни на розробку 2026 | Infinite Union",
+      "title": "Скільки коштує розробити сайт — ціни 2026 | Infinite Union",
       "description": "Скільки коштує розробити сайт: лендінг від $600, корпоративний від $1000, магазин від $1200, бот від $300. Що входить у ціну, терміни, FAQ."
     },
     {
@@ -342,6 +342,7 @@
     {
       "path": "/services/privacy/",
       "lang": "uk",
+      "alt": "/en/services/privacy/",
       "type": "legal",
       "noindex": true,
       "name": "Політика конфіденційності",
@@ -355,8 +356,8 @@
       "type": "home",
       "name": "Home",
       "keyword": "web development agency Ukraine",
-      "title": "Web Development Agency in Ukraine | Infinite Union",
-      "description": "Infinite Union is a web development agency from Kharkiv, Ukraine. Websites from $600, Telegram bots from $300, Google & Meta Ads, SEO. EU clients welcome."
+      "title": "Web Development & Ads Agency in Ukraine | Infinite Union",
+      "description": "Web development & ads agency from Kharkiv, Ukraine: websites from $600, Google, Meta & TikTok Ads that bring leads, Telegram bots from $300, SEO."
     },
     {
       "path": "/en/services/websites/",
@@ -477,6 +478,16 @@
       "keyword": "web agency portfolio",
       "title": "Portfolio — Websites, Telegram Bots, SaaS | Infinite Union",
       "description": "Real projects by Infinite Union: Transfer Kharkiv landing page with 8.4% conversion, a university Telegram bot with 3,000+ users, Respect Car and more."
+    },
+    {
+      "path": "/en/services/privacy/",
+      "lang": "en",
+      "alt": "/services/privacy/",
+      "type": "legal",
+      "noindex": true,
+      "name": "Privacy Policy",
+      "title": "Privacy Policy | Infinite Union",
+      "description": "Infinite Union privacy policy: what data we collect through forms and messengers, how we use it and how we protect it."
     }
   ],
   "redirects": {

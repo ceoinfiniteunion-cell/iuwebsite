@@ -29,15 +29,21 @@ export function chain(p) {
   return out;
 }
 
-function offerCatalog() {
-  const items = cfg.pages.filter(p => p.lang === 'uk' && p.type === 'service' && p.price && !p.parent);
+function offerCatalog(lang = 'uk') {
+  const items = cfg.pages.filter(p => p.lang === lang && p.type === 'service' && p.price && !p.parent);
+  const en = lang === 'en';
+  // web studio AND ad agency: the advertising line is an explicit service of the organisation (home H1, 2026-12-09)
+  const ads = {
+    '@type': 'Offer', url: abs(en ? '/en/services/google-ads/' : '/services/google-ads/'),
+    itemOffered: { '@type': 'Service', name: en ? 'Google, Meta & TikTok Ads' : 'Реклама Google Ads, Meta, TikTok', serviceType: en ? 'Online advertising' : 'Інтернет-реклама', provider: { '@id': ORG_ID } },
+  };
   return {
-    '@type': 'OfferCatalog', name: 'Послуги Infinite Union',
-    itemListElement: items.map(p => ({
+    '@type': 'OfferCatalog', name: en ? 'Infinite Union services' : 'Послуги Infinite Union',
+    itemListElement: [...items.map(p => ({
       '@type': 'Offer', url: abs(p.path),
       itemOffered: { '@type': 'Service', name: p.name, url: abs(p.path) },
       priceSpecification: { '@type': 'PriceSpecification', minPrice: p.price, priceCurrency: 'USD' },
-    })),
+    })), ads],
   };
 }
 
@@ -51,14 +57,15 @@ export function jsonLd(p, { faq = [], items = [] } = {}) {
       '@type': ['Organization', 'ProfessionalService'], '@id': ORG_ID,
       name: 'Infinite Union', alternateName: 'IU', url: abs('/'),
       logo: abs('/icon-512.png'), image: abs('/og-image.png'),
-      description: byPath.get('/').description,
+      description: (p.lang === 'en' ? byPath.get('/en/') : byPath.get('/')).description,
       telephone: CONTACTS.tel, email: CONTACTS.email,
       address: { '@type': 'PostalAddress', addressLocality: 'Kharkiv', addressRegion: 'Kharkiv Oblast', addressCountry: 'UA' },
       geo: { '@type': 'GeoCoordinates', latitude: 49.983, longitude: 36.233 },
       areaServed: AREA, priceRange: '$$',
       sameAs: [CONTACTS.instagram, CONTACTS.channel, CONTACTS.maps],
       contactPoint: [{ '@type': 'ContactPoint', telephone: CONTACTS.tel, email: CONTACTS.email, contactType: 'sales', availableLanguage: ['uk', 'en'] }],
-      hasOfferCatalog: offerCatalog(),
+      knowsAbout: p.lang === 'en' ? ['Web development', 'Google Ads', 'Meta Ads', 'TikTok Ads', 'SEO', 'Telegram bots'] : ['Розробка сайтів', 'Google Ads', 'Meta Ads', 'TikTok Ads', 'SEO', 'Telegram-боти'],
+      hasOfferCatalog: offerCatalog(p.lang === 'en' ? 'en' : 'uk'),
     });
     graph.push({ '@type': 'WebSite', '@id': WEBSITE_ID, url: abs('/'), name: 'Infinite Union', inLanguage: ['uk', 'en'], publisher: { '@id': ORG_ID } });
   }
@@ -115,7 +122,7 @@ export function seoHead(p, opts = {}) {
   L.push(`<meta name="description" content="${esc(p.description)}">`);
   L.push(`<meta name="robots" content="${p.noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'}">`);
   if (p.type !== '404') L.push(`<link rel="canonical" href="${url}">`);
-  if (p.alt && !p.noindex) {
+  if (p.alt) { // every page with a counterpart, noindex legal pages included (reciprocal uk/en/x-default)
     const uk = p.lang === 'uk' ? p.path : p.alt, en = p.lang === 'en' ? p.path : p.alt;
     L.push(`<link rel="alternate" hreflang="uk" href="${abs(uk)}">`);
     L.push(`<link rel="alternate" hreflang="en" href="${abs(en)}">`);
@@ -150,7 +157,7 @@ export function seoHead(p, opts = {}) {
 export const GTM = "addEventListener('load',function(){(window.requestIdleCallback||setTimeout)(function(){(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-WXZW3NHF')},{timeout:2000})});";
 export const GTAG = "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','AW-18360841103');";
 // First-paint flags: ?static=1 (tests), returning visitor (no preloader), arriving through the page-transition veil.
-export const BOOT = "(function(d){var h=d.documentElement,c=h.classList;c.add('js');try{if(/[?&]static=1/.test(location.search)){c.add('static','no-loader');return}var s=sessionStorage;if(s.getItem('iu_seen')||matchMedia('(prefers-reduced-motion: reduce)').matches)c.add('no-loader');if(s.getItem('iu_veil')){s.removeItem('iu_veil');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)c.add('veil-in')}}catch(e){}})(document);";
+export const BOOT = "(function(d){var h=d.documentElement,c=h.classList;c.add('js');if(innerHeight>0)h.style.setProperty('--vh0',innerHeight/100+'px');try{if(/[?&]static=1/.test(location.search)){c.add('static','no-loader');return}var s=sessionStorage;if(s.getItem('iu_seen')||matchMedia('(prefers-reduced-motion: reduce)').matches)c.add('no-loader');if(s.getItem('iu_veil')){s.removeItem('iu_veil');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)c.add('veil-in')}}catch(e){}})(document);";
 
 export function csp(hashes) {
   return [

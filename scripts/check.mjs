@@ -19,7 +19,8 @@ const CYR = /[а-яА-ЯіїєґІЇЄҐ]/;
 // ---------- every HTML file in the repo must be a registered page (or 404) ----------
 function walk(dir, out = []) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (e.name.startsWith('.') || ['node_modules', 'design', 'design-content', 'test-results', 'tests', 'docs', 'audit-screens', 'scripts', 'src', '_site', 'playwright-report'].includes(e.name)) continue;
+    // design drops ('Редизайн …' folders, gitignored source material) are never part of the site
+    if (e.name.startsWith('.') || /^Редизайн /.test(e.name) || ['node_modules', 'design', 'design-content', 'test-results', 'tests', 'docs', 'audit-screens', 'scripts', 'src', '_site', '_preview', 'playwright-report'].includes(e.name)) continue;
     const p = path.join(dir, e.name);
     if (e.isDirectory()) walk(p, out);
     else if (e.name.endsWith('.html')) out.push(p);
@@ -129,11 +130,11 @@ for (const p of pages) {
   if (!root.querySelector('main#main')) err(f, '<main id="main"> missing (skip-link target)');
   if (!root.querySelector('a.iu-skip[href="#main"]')) err(f, 'skip link missing');
   if (!root.querySelector('footer')) err(f, 'footer missing');
-  if (!root.querySelector('footer a[href="/services/privacy/"]')) err(f, 'footer without privacy policy link');
+  if (!root.querySelector('footer a[href="/services/privacy/"], footer a[href="/en/services/privacy/"]')) err(f, 'footer without privacy policy link');
   if (p.alt && !root.querySelector(`a[href="${p.alt}"]`)) err(f, `no link to the ${p.lang === 'uk' ? 'EN' : 'UA'} version ${p.alt}`);
   for (const form of root.querySelectorAll('form[data-lead]')) {
     if (!form.querySelector('input[name="website"][tabindex="-1"]')) err(f, 'lead form without honeypot');
-    if (!form.querySelector('a[href="/services/privacy/"]')) err(f, 'lead form without privacy consent line');
+    if (!form.querySelector('a[href="/services/privacy/"], a[href="/en/services/privacy/"]')) err(f, 'lead form without privacy consent line');
   }
   if (!html.includes('GTM-WXZW3NHF') || !html.includes('ns.html?id=GTM-WXZW3NHF')) err(f, 'GTM snippet / noscript missing');
   if (!html.includes("gtag('config','AW-18360841103')")) err(f, 'Google Ads gtag config missing');
@@ -266,6 +267,14 @@ if (process.argv.includes('--lighthouse')) {
       if (cls > 0.1) err(`lighthouse ${k}`, `CLS ${cls}`);
     }
   } finally { if (srv) srv.kill(); }
+}
+
+// the CSP header in Cloudflare (scripts/cloudflare-apply.mjs) is enforced together with the <meta>: if an inline
+// script changed, its hash is missing from the header and the browser blocks the script
+if (fs.existsSync('scripts/cloudflare-csp.applied.txt')) {
+  const meta = (fs.readFileSync('index.html', 'utf8').match(/<meta http-equiv="Content-Security-Policy" content="([^"]+)"/) || [])[1] || '';
+  const applied = fs.readFileSync('scripts/cloudflare-csp.applied.txt', 'utf8').trim();
+  if (applied !== `${meta.replace(/;\s*$/, '')}; frame-ancestors 'none'`) warns.push('CSP <meta> differs from the Cloudflare CSP header — run `node scripts/cloudflare-apply.mjs --apply --only=csp` right after deploying');
 }
 
 for (const w of warns) console.warn('warn ', w);

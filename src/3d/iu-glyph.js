@@ -143,12 +143,17 @@ export function createGlyph(canvas, kind, opts = {}) {
   const m = { x: 0, y: 0, sx: 0, sy: 0 };
   const onMove = e => { const r = canvas.getBoundingClientRect(); m.x = ((e.clientX - r.left) / r.width - .5) * 2; m.y = ((e.clientY - r.top) / r.height - .5) * 2; };
   addEventListener('pointermove', onMove, { passive: true });
-  let alive = true, scroll = 0, t0 = performance.now(), last = t0, spinV = 0, spin = 0;
-  canvas.addEventListener('pointerdown', () => { spinV += 9; });
+  let alive = true, scroll = 0, t0 = performance.now(), last = t0, spinV = 0, spin = 0, onScreen = true;
+  // visibility via IntersectionObserver: no getBoundingClientRect() in the render loop (it forced a layout every frame
+  // right after motion.js wrote its styles)
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => { onScreen = es[es.length - 1].isIntersecting; }) : null;
+  io && io.observe(canvas);
+  const onDown = () => { spinV += 9; };
+  canvas.addEventListener('pointerdown', onDown);
   const lerp = (a, b, k) => a + (b - a) * k;
   const tick = now => {
     if (!alive) return; requestAnimationFrame(tick);
-    const r = canvas.getBoundingClientRect(); if (document.hidden || r.bottom < 0 || r.top > innerHeight) { last = now; return; }
+    if (document.hidden || !onScreen) { last = now; return; }
     const dt = Math.min(.05, (now - last) / 1000); last = now; const t = (now - t0) / 1000;
     m.sx = lerp(m.sx, m.x, .06); m.sy = lerp(m.sy, m.y, .06);
     spinV *= Math.pow(.04, dt); spin += spinV * dt;
@@ -165,7 +170,7 @@ export function createGlyph(canvas, kind, opts = {}) {
     orbit.forEach((o, i) => { const a = t * (1.1 + i * .35) + i * 2.1, R = 1.75 + i * .18; o.position.set(Math.cos(a) * R, Math.sin(a * .7 + i) * .55 + root.position.y * .5, Math.sin(a) * R * .55); });
     redL.position.copy(orbit[0].position);
     shadow.material.opacity = .9 - (y + .2) * .9; shadow.scale.setScalar(1 - (y + .2) * .35);
-    canvas.style.opacity = String(Math.max(0, 1 - scroll * 1.3));
+    const op = String(Math.max(0, 1 - scroll * 1.3)); if (op !== canvas._op) { canvas._op = op; canvas.style.opacity = op; }
     gl.render(scene, cam);
     opts.onFrame && opts.onFrame(now);
   };
@@ -173,6 +178,6 @@ export function createGlyph(canvas, kind, opts = {}) {
   return {
     setScroll(p) { scroll = Math.max(0, Math.min(1, p)); },
     kick() { spinV += 9; },
-    dispose() { alive = false; ro.disconnect(); removeEventListener('pointermove', onMove); gl.dispose(); }
+    dispose() { alive = false; ro.disconnect(); io && io.disconnect(); removeEventListener('pointermove', onMove); canvas.removeEventListener('pointerdown', onDown); gl.dispose(); }
   };
 }

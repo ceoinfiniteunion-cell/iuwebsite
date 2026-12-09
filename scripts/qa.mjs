@@ -2,7 +2,7 @@
 //  1. crawler: every URL from sitemap + all internal links/anchors → 200, anchors exist
 //  2. per-page SEO: one H1, title ≤ 60, description ≤ 160, canonical, hreflang, JSON-LD parses, no {{ }}, text in raw HTML
 //  3. visual diff vs design baseline            (scripts/visual-diff.mjs)
-//  4. responsive: 12 widths × all pages — no horizontal scroll, no console errors / 404s, touch targets ≥ 44 px,
+//  4. responsive: 13 widths + 3 phone-landscape sizes × all pages (+ iOS/Android device profiles) — no horizontal scroll, no console errors / 404s, touch targets ≥ 44 px,
 //     numbers on one line, tables scroll inside their frame
 //  5. lead form e2e with mocked API             (playwright test)
 //  6. Lighthouse budgets per template           (scripts/lh.mjs)
@@ -91,16 +91,18 @@ if (run('seo')) {
 
 /* ---------------------------------------------------------------- 4. responsive */
 if (run('responsive')) {
-  const WIDTHS = [360, 375, 390, 414, 430, 768, 820, 1024, 1280, 1440, 1920, 2560];
+  // portrait widths + phone landscape (SE 667×375, iPhone 14 844×390, Pro Max 932×430)
+  const VIEWS = [320, 360, 375, 390, 414, 430, 768, 820, 1024, 1280, 1440, 1920, 2560].map(w => ({ w, h: w < 820 ? 844 : 900 }))
+    .concat([{ w: 667, h: 375, land: true }, { w: 844, h: 390, land: true }, { w: 932, h: 430, land: true }]);
   const list = arg('pages') ? arg('pages').split(',') : [...pages, '/404.html'];
   const browser = await chromium.launch();
-  const jobs = list.flatMap(p => WIDTHS.map(w => ({ p, w })));
+  const jobs = list.flatMap(p => VIEWS.map(v => ({ p, ...v })));
   const IGN = /googletagmanager|google-analytics|doubleclick|cloudinary|sentry|ERR_FAILED|Failed to load resource/;
   const worker = async () => {
     while (jobs.length) {
-      const { p, w } = jobs.shift();
-      const touch = w <= 1024;
-      const ctx = await browser.newContext({ viewport: { width: w, height: w < 820 ? 844 : 900 }, hasTouch: touch, isMobile: w < 820, deviceScaleFactor: 1 });
+      const { p, w, h, land } = jobs.shift();
+      const touch = w <= 1024 || land;
+      const ctx = await browser.newContext({ viewport: { width: w, height: h }, hasTouch: touch, isMobile: w < 820 || !!land, deviceScaleFactor: 1 });
       await ctx.route(/googletagmanager|google-analytics|doubleclick|res\.cloudinary|sentry/, r => r.abort());
       const page = await ctx.newPage();
       const errs = [];
@@ -111,7 +113,7 @@ if (run('responsive')) {
         await page.goto(BASE + p + (p.includes('?') ? '&' : '?') + 'static=1', { waitUntil: 'load' });
         await page.evaluate(() => document.fonts.ready);
         const r = await page.evaluate(touch => {
-          const out = { overflow: document.documentElement.scrollWidth - innerWidth, small: [], wraps: [], tables: [] };
+          const out = { overflow: document.documentElement.scrollWidth - innerWidth, small: [], wraps: [], tables: [], edge: [] };
           const vis = el => { const s = getComputedStyle(el); const b = el.getBoundingClientRect(); return s.visibility !== 'hidden' && s.display !== 'none' && b.width > 0 && b.height > 0 && !el.closest('[inert],[aria-hidden="true"],.iu-hp,[hidden],[data-menu]'); };
           if (touch) {
             for (const el of document.querySelectorAll('a[href],button,input:not([type=hidden]),select,textarea,summary')) {
@@ -126,7 +128,8 @@ if (run('responsive')) {
             }
           }
           for (const el of document.querySelectorAll('[data-count],[data-stat-v]')) {
-            if (!vis(el)) continue;
+            // DESIGN_SYSTEM §8.4: a "stat" longer than 12 characters is a phrase, not a number — it wraps by design
+            if (!vis(el) || el.textContent.trim().length > 12) continue;
             const lh = parseFloat(getComputedStyle(el).lineHeight) || parseFloat(getComputedStyle(el).fontSize) * 1.2;
             if (el.getBoundingClientRect().height > lh * 1.6) out.wraps.push(el.textContent.trim().slice(0, 20));
           }
@@ -134,35 +137,49 @@ if (run('responsive')) {
             const clipped = p => { for (let q = p.parentElement; q && q !== document.body; q = q.parentElement) if (getComputedStyle(q).overflowX !== 'visible') return true; return false; };
             if (el.scrollWidth > el.clientWidth + 1 && getComputedStyle(el).overflowX === 'visible' && el.getBoundingClientRect().right > innerWidth + 1) { if (!clipped(el)) out.tables.push(el.className); }
           }
+          // DESIGN_SYSTEM §8.6: no element past the viewport edge (body clips overflow-x, so scrollWidth can't see it) —
+          // except decorative aria-hidden layers and content inside a clipping / horizontally scrolling container
+          const clipAnc = el => { for (let q = el.parentElement; q && q !== document.body; q = q.parentElement) if (getComputedStyle(q).overflowX !== 'visible') return true; return false; };
+          for (const el of document.querySelectorAll('body *')) {
+            if (el.closest('[aria-hidden="true"],[hidden],.iu-hp,.iu-sr,[data-menu],script,style,noscript')) continue;
+            const b = el.getBoundingClientRect();
+            if (!b.width || !b.height || (b.right <= innerWidth + 1 && b.left >= -1)) continue;
+            const s = getComputedStyle(el);
+            if (s.position === 'fixed' || s.visibility === 'hidden' || s.display === 'none' || +s.opacity === 0 || clipAnc(el)) continue;
+            out.edge.push(`${el.tagName.toLowerCase()}${el.id ? '#' + el.id : ''}.${(el.className || '').toString().split(' ')[0]} [${Math.round(b.left)}..${Math.round(b.right)}] "${(el.textContent || '').trim().slice(0, 30)}"`);
+          }
           return out;
         }, touch);
-        if (r.overflow > 0) fail('responsive', `${p} @${w}: horizontal scroll ${r.overflow}px`);
-        if (r.small.length) fail('responsive', `${p} @${w}: ${r.small.length} touch targets < 44px: ${r.small.slice(0, 4).join(' | ')}`);
-        if (r.wraps.length) fail('responsive', `${p} @${w}: number wraps: ${r.wraps.join(', ')}`);
-        if (r.tables.length) fail('responsive', `${p} @${w}: content overflows the viewport: ${r.tables.slice(0, 3).join(', ')}`);
-        if (errs.length) fail('responsive', `${p} @${w}: ${[...new Set(errs)].slice(0, 3).join(' | ')}`);
-      } catch (e) { fail('responsive', `${p} @${w}: ${e.message.slice(0, 120)}`); }
+        const at = land ? `${w}×${h} landscape` : w;
+        if (r.overflow > 0) fail('responsive', `${p} @${at}: horizontal scroll ${r.overflow}px`);
+        if (r.edge.length) fail('responsive', `${p} @${at}: ${r.edge.length} element(s) past the viewport edge: ${r.edge.slice(0, 3).join(' | ')}`);
+        if (r.small.length) fail('responsive', `${p} @${at}: ${r.small.length} touch targets < 44px: ${r.small.slice(0, 4).join(' | ')}`);
+        if (r.wraps.length) fail('responsive', `${p} @${at}: number wraps: ${r.wraps.join(', ')}`);
+        if (r.tables.length) fail('responsive', `${p} @${at}: content overflows the viewport: ${r.tables.slice(0, 3).join(', ')}`);
+        if (errs.length) fail('responsive', `${p} @${at}: ${[...new Set(errs)].slice(0, 3).join(' | ')}`);
+      } catch (e) { fail('responsive', `${p} @${w}x${h}: ${e.message.slice(0, 120)}`); }
       await ctx.close();
     }
   };
   await Promise.all(Array.from({ length: 6 }, worker));
   await browser.close();
-  // WebKit (iOS Safari engine): no horizontal scroll + no errors on iPhone 14 for every page
-  const wk = await webkit.launch();
-  for (const p of list) {
-    const ctx = await wk.newContext({ ...devices['iPhone 14'] });
+  // Real engines with device profiles: WebKit = iOS Safari (iPhone SE / 14), Chromium = Chrome Android (Pixel 7, Galaxy S9+)
+  const wk = await webkit.launch(), cr = await chromium.launch();
+  const DEV = [[wk, 'iPhone 14'], [wk, 'iPhone SE'], [cr, 'Pixel 7'], [cr, 'Galaxy S9+']];
+  for (const p of list) for (const [eng, dev] of DEV) {
+    const ctx = await eng.newContext({ ...devices[dev] });
     await ctx.route(/googletagmanager|google-analytics|doubleclick|res\.cloudinary|sentry/, r => r.abort());
     const page = await ctx.newPage();
     const errs = [];
     page.on('pageerror', e => errs.push(e.message));
     await page.goto(BASE + p + '?static=1');
     const ov = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
-    if (ov > 0) fail('responsive', `${p} @iPhone14/WebKit: horizontal scroll ${ov}px`);
-    if (errs.length) fail('responsive', `${p} @iPhone14/WebKit: ${errs[0]}`);
+    if (ov > 0) fail('responsive', `${p} @${dev}: horizontal scroll ${ov}px`);
+    if (errs.length) fail('responsive', `${p} @${dev}: ${errs[0]}`);
     await ctx.close();
   }
-  await wk.close();
-  console.log(`responsive: ${list.length} pages × 12 widths + WebKit`);
+  await wk.close(); await cr.close();
+  console.log(`responsive: ${list.length} pages × ${VIEWS.length} viewports + iPhone 14/SE (WebKit) + Pixel 7/Galaxy S9+ (Chromium)`);
 }
 site.close();
 

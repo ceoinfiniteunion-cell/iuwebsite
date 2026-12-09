@@ -14,8 +14,8 @@ const site = await startServer(process.cwd());
 const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
 const base = `/assets/3d/${dir}/`;
 
-async function render(name, w, h, code) {
-  const page = await browser.newPage({ viewport: { width: w, height: h } });
+async function render(name, w, h, code, dpr = 1) {
+  const page = await browser.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: dpr });
   page.on('console', m => { if (m.type() === 'error') console.log('  console:', m.text().slice(0, 200)); });
   page.on('pageerror', e => console.log('  pageerror:', String(e).slice(0, 200)));
   await page.goto(`http://127.0.0.1:${site.port}/404.html?static=1`);
@@ -36,8 +36,14 @@ async function render(name, w, h, code) {
 const snake = pose => `async b => { const { createScene } = await import(b + 'iu-snake.js'); const sc = createScene(document.getElementById('c'), { mode: 'glb', glb: 'https://res.cloudinary.com/etdq5y69/raw/upload/v1783282631/snake3d.glb', onReady: () => setTimeout(() => { window.__ready = true; }, 800) }); sc.setPose(${JSON.stringify(pose)}); sc.snap(); }`;
 const yaw = -80 * Math.PI / 180;
 await render('snake', 1440, 900, snake({ x: 1.05, y: .05, z: 0, rx: 0, ry: yaw, rz: 0, s: .98, o: 1 }));
-await render('snake-m', 390, 844, snake({ x: 0, y: .62, z: 0, rx: 0, ry: yaw, rz: 0, s: .66, o: 1 }));
+// phones (DESIGN_SYSTEM §8.2): snake in the upper zone — hero pose at scroll 0, 1x + 2x
+const heroM = snake({ x: 0, y: .68, z: 0, rx: 0, ry: yaw, rz: 0, s: .48, o: 1 });
+await render('snake-m', 390, 844, heroM);
+await render('snake-m@2x', 390, 844, heroM, 2);
 await render('snake-404', 1440, 900, snake({ x: .9, y: .1, z: 0, rx: .15, ry: -1.4, rz: .5, s: .9, o: 1 }));
+const m404 = snake({ x: 0, y: .55, z: 0, rx: .15, ry: -1.4, rz: .5, s: .6, o: 1 });
+await render('snake-404-m', 390, 844, m404);
+await render('snake-404-m@2x', 390, 844, m404, 2);
 for (const kind of ['google', 'meta', 'instagram', 'tiktok', 'seo', 'pin', 'telegram', 'code', 'coins', 'cubes', 'rings', 'infinity']) {
   await render(`glyph-${kind}`, 720, 680, `async b => { const { createGlyph } = await import(b + 'iu-glyph.js'); createGlyph(document.getElementById('c'), '${kind}'); setTimeout(() => { window.__ready = true; }, 1800); }`);
 }

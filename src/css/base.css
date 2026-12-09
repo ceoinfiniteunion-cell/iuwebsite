@@ -19,6 +19,7 @@
 /* Accessibility helpers */
 .iu-skip { position: fixed; left: 16px; top: -80px; z-index: 300; padding: 14px 20px; background: var(--red); color: #fff; font: 500 12px/1 "JetBrains Mono", monospace; letter-spacing: .14em; text-transform: uppercase; border-radius: 999px; box-shadow: 0 0 34px rgba(212, 0, 0, .55); transition: top .3s var(--ease-soft); }
 .iu-skip:focus { top: 16px; color: #fff; }
+.iu-sr { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 :focus-visible { outline: 2px solid var(--red-hot); outline-offset: 3px; }
 :focus:not(:focus-visible) { outline: none; }
 
@@ -36,6 +37,37 @@
   [data-pf-ul] { display: none !important; }
 }
 @media (min-width: 820px) { [data-narrow] { display: none !important; } }
+
+/* --vh0 = 1% of the load-time viewport height in px (set in <head>, see seo.mjs BOOT; refreshed on width change only).
+   Fallback for no-JS: the small viewport unit, so nothing ever sizes to the toolbar-less height on iOS. */
+:root { --vh0: 1vh; }
+@supports (height: 1svh) { :root { --vh0: 1svh; } }
+
+/* Phones — the parts of DESIGN_SYSTEM §8 that the prototype applies from frame() rather than markup */
+@media (max-width: 819.98px) {
+  #h-word { top: 27% !important; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { -webkit-tap-highlight-color: transparent; }
+}
+
+/* Animated bars / lines: transform-only (motion.js writes scaleX / scaleY, never width / height) */
+#progress { width: 100% !important; transform: scaleX(0); transform-origin: 0 50%; will-change: transform; }
+[data-line] { width: 100% !important; transform: scaleX(0); transform-origin: 0 50%; transition: transform 1.4s var(--ease-curtain) !important; }
+[data-row-line] { width: 100% !important; transform: scaleX(0); transform-origin: 0 50%; transition: transform 1s var(--ease-curtain) !important; }
+[data-srv-line] { width: 100% !important; transform: scaleX(0); transform-origin: 0 50%; transition: transform 1.1s var(--ease-curtain) !important; }
+#proc-fill, [data-proc-fill] { height: auto !important; bottom: 0; transform: scaleY(0); transform-origin: 50% 0; }
+[data-bar] { transform-origin: 50% 100%; }
+#ai-bar { width: 100% !important; transform: scaleX(.75); transform-origin: 0 50%; }
+[data-ld-bar] { width: 100% !important; transform: scaleX(0); transform-origin: 0 50%; }
+html.static #progress { transform: scaleX(0); }
+@media (prefers-reduced-motion: reduce) {
+  [data-line], [data-row-line], [data-srv-line] { transform: none; }
+  #proc-fill, [data-proc-fill] { transform: none; }
+}
+
+/* Weak devices (≤ 4 cores / ≤ 4 GB / Save-Data): no backdrop blur over scrolling content, lighter shadows */
+html.weak #mbar { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: rgba(20, 13, 13, .97) !important; box-shadow: 0 10px 30px rgba(0, 0, 0, .6) !important; }
+html.weak [data-menu] { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 
 /* Lead forms */
 [data-sent][hidden] { display: none !important; }
@@ -97,3 +129,125 @@ html.static *, html.static *::before, html.static *::after { animation-play-stat
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; animation-delay: 0s !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
   #veil { display: none !important; }
 }
+
+/* Phone landscape (≤ 500 px tall) — not covered by the prototype (it overflowed: hero CTAs and ticker were cut off,
+   the inner-page 3D symbol filled the whole first screen). Compact hero; inner pages go two-column like desktop. */
+@media (orientation: landscape) and (max-height: 500px) {
+  #h-content { padding-top: 66px !important; }
+  #h-title { gap: 10px !important; padding-bottom: 8px !important; }
+  #h-title h1 { font-size: min(6.8vw, 11vh) !important; }
+  #h-title .iu-sub { font-size: 14px; } /* the H1 is two equal lines now; the old small third line became .iu-sub */
+  #h-title p { font-size: 14px !important; line-height: 1.45 !important; margin-bottom: 0 !important; }
+  #h-title a { padding-top: 12px !important; padding-bottom: 12px !important; }
+  #h-title > div { gap: 10px !important; }
+}
+@media (orientation: landscape) and (max-height: 500px) and (min-width: 820px) {
+  #h-title { max-width: min(100%, 50vw) !important; }
+}
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 819.98px) {
+  header:has(> #hero-vis) { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) !important; gap: 0 4vw !important; padding-top: 72px !important; padding-bottom: 40px !important; }
+  #hero-vis { order: 1 !important; margin: 0 !important; min-height: 70vh !important; align-self: start !important; }
+}
+
+/* ---------- phone hero fit (DESIGN_SYSTEM §8.2 on real phone heights) ----------
+   #h-vis groups every layer of the home snake visual; motion.js fitHero() scales/moves it between the top label and
+   the H1. It is sized to the SMALL viewport (svh) so it does not move when the browser toolbar hides; the text box
+   follows the dynamic viewport (dvh), so the gap under the buttons never opens up when the toolbar collapses. */
+#h-vis { position: absolute; inset: 0; }
+.iu-pic { position: absolute; inset: 0; pointer-events: none; } /* <picture> of a still frame stays out of the grid/flex flow (404 layout) */
+@keyframes iuMq { to { transform: translate3d(-50%, 0, 0); } }
+@media (max-width: 819.98px) {
+  #h-vis { bottom: auto; height: calc(var(--vh0) * 100); }
+  @supports (height: 100svh) { #h-vis { height: 100svh; } }
+  @supports (height: 100dvh) { #hero > .sp { height: 100dvh; } }
+
+  /* «Відповідаємо за 15 хв у робочий час» stays on one line (it wrapped into the snake at 320–374 px) */
+  #h-content > :first-child > :first-child { white-space: nowrap; }
+}
+@media (max-width: 374.98px) { #h-content > :first-child > :first-child { letter-spacing: .14em; } }
+@media (max-width: 339.98px) { #h-content > :first-child > :first-child { font-size: 10px; } }
+
+/* two CTAs side by side only where both labels fit on one line (≥ 360 px); below that a full-width column */
+@media (max-width: 359.98px) {
+  #h-title .n5 { grid-template-columns: 1fr; }
+  #h-title .n5 > a { min-height: 48px; }
+}
+
+/* phones: the light streak crossed the snake mid-body and the outline word competed with the H1 (owner's request,
+   overrides the prototype here): streak hidden, outline word kept as a whisper (stroke alpha .04 instead of .09) */
+@media (max-width: 819.98px) {
+  #h-streak { display: none; }
+  #h-word { -webkit-text-stroke-color: rgba(237, 232, 229, .04) !important; }
+}
+
+/* 404 (phones): privacy link in the page's bottom padding, out of the 100svh grid */
+@media (max-width: 819.98px) { footer > .iu-priv { position: absolute; left: 0; top: 100%; margin-top: 6px; } }
+
+/* 404 (phones): the text block sits on the silver snake (prototype) — a soft scrim under it keeps ≥ 4.5:1
+   (body text) / ≥ 3:1 (red large H1) against the brightest snake pixels; geometry unchanged */
+@media (max-width: 819.98px) {
+  #c404 ~ main::before { content: ''; position: absolute; z-index: -1; left: -5vw; right: -5vw; top: auto; bottom: 0; height: calc(100% + 40px); max-height: 560px; pointer-events: none;
+    background: linear-gradient(rgba(10, 7, 6, 0), rgba(10, 7, 6, .82) 90px, rgba(10, 7, 6, .82) calc(100% - 40px), rgba(10, 7, 6, 0)); }
+}
+
+/* ---------- home hero, both languages (2026-12-09, overrides the prototype) ----------
+   H1 = two equal lines (websites + ads); a subtitle line under it. Phones: no snake — the infinity glyph sits under
+   the buttons, the text box flows normally (no sticky stage, no scrim, no outline word). Desktop unchanged. */
+.iu-l { display: block; }
+.iu-sub { margin: 0; font-size: clamp(15px, 1.35vw, 20px); line-height: 1.35; font-weight: 500; letter-spacing: -.015em; color: rgb(217, 209, 205); text-wrap: balance; }
+.iu-sub-en { margin: -8px 0 18px; }
+#hero h1 > span, .iu-hero-home h1 { text-wrap: balance; }
+#h-glyph { display: none; }
+
+@media (max-width: 819.98px) {
+  #hero { height: auto !important; }
+  #hero > .sp { position: relative !important; height: auto !important; overflow: visible !important; }
+  #h-vis, #hero .sp > [data-narrow][aria-hidden] { display: none !important; }
+  #h-content { position: relative !important; display: flex !important; flex-direction: column; height: auto !important; min-height: 0 !important; gap: 0; }
+  #h-content > div:nth-child(2):empty { display: none; }
+  #h-content > :first-child { margin-bottom: 26px; }
+  #h-title { transform: none !important; opacity: 1 !important; padding-bottom: 8px !important; }
+  #h-title h1 { font-size: clamp(34px, 10.4vw, 52px) !important; line-height: .92 !important; }
+  #h-title h1 > span + span { margin-top: .12em; }
+  #h-glyph { display: block; position: relative; width: min(100%, 440px); aspect-ratio: 720 / 680; margin: 6px auto 12px; }
+  #h-glyph .hg-halo { position: absolute; inset: 8%; border-radius: 50%; background: radial-gradient(circle, rgba(212, 0, 0, .34), rgba(212, 0, 0, 0) 68%); pointer-events: none; }
+  #h-glyph .hg-ring { position: absolute; inset: 4%; border-radius: 50%; border: 1px solid rgba(237, 232, 229, .08); pointer-events: none; }
+  #h-glyph picture, #h-glyph img, #h-glyph canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  #h-glyph img { object-fit: contain; }
+
+  /* EN home: content first, then the glyph (same composition as UK); no outline word */
+  .iu-hero-home { display: flex !important; flex-direction: column; }
+  .iu-hero-home > #hero-vis { order: 2; width: 100% !important; align-self: stretch !important; margin-top: 8px !important; }
+  .iu-hero-home > #hero-word { display: none !important; }
+  .iu-hero-home h1 { font-size: clamp(34px, 10.4vw, 52px) !important; line-height: .92 !important; }
+}
+
+/* one header on every page (phones): burger + full-screen menu — same look as the UK home menu */
+.iu-bg { width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(237, 232, 229, .2); background: rgba(10, 7, 6, .5); display: none; place-items: center; cursor: pointer; padding: 0; color: inherit; }
+.iu-bg-i { display: grid; gap: 5px; }
+.iu-bg-1 { display: block; width: 18px; height: 1px; background: var(--fg); }
+.iu-bg-2 { display: block; width: 18px; height: 1px; background: var(--red); box-shadow: var(--red) 0 0 6px; }
+.iu-m { position: fixed; inset: 0; z-index: 60; background: var(--bg-0); overflow-y: auto; visibility: hidden; transform: translateY(-101%); transition: transform .8s cubic-bezier(.76, 0, .24, 1), visibility .8s; display: flex; flex-direction: column; justify-content: space-between; padding: 96px 7vw 40px; }
+.iu-m-x { position: absolute; top: 18px; right: 5vw; width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(237, 232, 229, .2); background: none; color: var(--fg); font-size: 20px; cursor: pointer; }
+.iu-m-l { display: grid; gap: 6px; }
+.iu-m-a { display: flex; gap: 16px; align-items: baseline; font-size: 44px; font-weight: 700; letter-spacing: -.04em; }
+.iu-m-a[aria-current] { color: var(--red-text); }
+.iu-m-n { font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--red); }
+.iu-m-b { display: grid; gap: 18px; }
+.iu-m-cta { display: flex; justify-content: center; padding: 20px; background: var(--red); color: #fff; border-radius: 999px; font-family: "JetBrains Mono", monospace; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; box-shadow: rgba(212, 0, 0, .5) 0 0 30px; }
+.iu-m-c { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; }
+.iu-m-ci { padding: 16px; border: 1px solid rgba(237, 232, 229, .16); border-radius: 999px; text-align: center; }
+@media (max-width: 374.98px) { .iu-m-a { font-size: 36px; } }
+@media (max-width: 819.98px) { .iu-bg { display: grid; } }
+
+/* desktop: the two-line H1 (websites + ads) is longer than the prototype's title — both lines scaled down equally */
+@media (min-width: 820px) {
+  #h-title h1, .iu-hero-home h1 { font-size: clamp(40px, 4.7vw, 86px) !important; line-height: .92 !important; }
+  #h-title h1, .iu-hero-home h1 { max-width: min(44vw, 720px); }
+  #h-title h1 > span, .iu-hero-home h1 > span { text-wrap: balance; }
+}
+
+/* process steps not reached yet: dimmed by colour (the whole step used to fade to opacity .45 -> 2-3:1 text) */
+.iu-step-off h3, .iu-step-off [class] { color: var(--muted) !important; }
+.iu-step-off [data-step-n] { color: #a89e9e !important; }
+[data-step] { opacity: 1 !important; } /* the template faded whole steps (.45); .iu-step-off dims by colour instead */

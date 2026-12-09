@@ -1,0 +1,630 @@
+{
+ "url": "https://infiniteunion.com.ua/en/services/privacy/",
+ "path": "/en/services/privacy/",
+ "file": "en/services/privacy/index.html",
+ "lang": "en",
+ "alt": {
+  "path": "/services/privacy/",
+  "lang": "uk"
+ },
+ "template": "privacy",
+ "registryType": "legal",
+ "name": "Privacy Policy",
+ "title": "Privacy Policy | Infinite Union",
+ "description": "Infinite Union privacy policy: what data we collect through forms and messengers, how we use it and how we protect it.",
+ "keyword": "",
+ "robots": "noindex, follow",
+ "h1": "Privacy Policy",
+ "breadcrumbs": [
+  {
+   "name": "Home",
+   "url": "/en/"
+  },
+  {
+   "name": "Privacy Policy",
+   "url": "/en/services/privacy/"
+  }
+ ],
+ "theme": {
+  "--red": "#D40000",
+  "--bg": "#060404",
+  "--bg2": "#0e0b0b",
+  "--border": "rgba(255,255,255,0.08)",
+  "--text": "#fff",
+  "--muted": "rgba(255,255,255,0.45)",
+  "--font": "'Space Grotesk',sans-serif",
+  "--body": "'Inter',sans-serif"
+ },
+ "words": 1413,
+ "chrome": [
+  {
+   "k": "link",
+   "text": "← Back",
+   "href": "/en/"
+  },
+  {
+   "k": "link",
+   "text": "INFINITE UNION",
+   "href": "/en/"
+  },
+  {
+   "k": "link",
+   "text": "UA",
+   "href": "/services/privacy/"
+  },
+  {
+   "k": "link",
+   "text": "Start a project",
+   "href": "/en/#contact"
+  }
+ ],
+ "blocks": [
+  {
+   "n": 1,
+   "type": "content",
+   "viewport": "all",
+   "tag": "div",
+   "class": "wrap",
+   "heading": "Privacy Policy",
+   "items": [
+    {
+     "k": "text",
+     "text": "LEGAL DOCUMENT",
+     "role": "hero-label"
+    },
+    {
+     "k": "h",
+     "level": 1,
+     "text": "Privacy Policy"
+    },
+    {
+     "k": "text",
+     "text": "Last updated: 15 July 2026 · Version 2.0",
+     "role": "updated"
+    },
+    {
+     "k": "text",
+     "text": "CONTENTS",
+     "role": "toc-title"
+    },
+    {
+     "k": "list",
+     "ordered": true,
+     "items": [
+      {
+       "text": "General provisions",
+       "href": "/en/services/privacy/#s1"
+      },
+      {
+       "text": "What data we receive",
+       "href": "/en/services/privacy/#s2"
+      },
+      {
+       "text": "Legal bases for processing",
+       "href": "/en/services/privacy/#s3"
+      },
+      {
+       "text": "How we use data",
+       "href": "/en/services/privacy/#s4"
+      },
+      {
+       "text": "Storage and protection of data",
+       "href": "/en/services/privacy/#s5"
+      },
+      {
+       "text": "Data transfers and processors",
+       "href": "/en/services/privacy/#s6"
+      },
+      {
+       "text": "International data transfers",
+       "href": "/en/services/privacy/#s7"
+      },
+      {
+       "text": "Cookies and analytics",
+       "href": "/en/services/privacy/#s8"
+      },
+      {
+       "text": "Telegram bot",
+       "href": "/en/services/privacy/#s9"
+      },
+      {
+       "text": "Your rights",
+       "href": "/en/services/privacy/#s10"
+      },
+      {
+       "text": "Children and minors",
+       "href": "/en/services/privacy/#s11"
+      },
+      {
+       "text": "Changes to this policy",
+       "href": "/en/services/privacy/#s12"
+      },
+      {
+       "text": "Contact",
+       "href": "/en/services/privacy/#s13"
+      }
+     ]
+    },
+    {
+     "k": "h",
+     "level": 2,
+     "text": "01. General provisions"
+    },
+    {
+     "k": "text",
+     "text": "This Privacy Policy (the “Policy”) explains how the Infinite Union project (“we”, “us”, “our”) processes personal data received from users of the website infiniteunion.com.ua, its subdomains and related services, including the Telegram bot @infiniteunion_bot (together, the “Services”)."
+    },
+    {
+     "k": "text",
+     "text": "We act as the controller of personal data and determine the purposes and means of its processing. This Policy has been prepared in accordance with the Law of Ukraine “On Personal Data Protection” No. 2297-VI and, where applicable, the EU General Data Protection Regulation 2016/679 (GDPR)."
+    },
+    {
+     "k": "text",
+     "text": "By using the Services and providing us with your data, you confirm that you have read this Policy and understand how your data is processed. If you do not agree with its terms, please do not provide your data or use the Services."
+    },
+    {
+     "k": "text",
+     "text": "We only process data that you knowingly provide to us yourself, or data that is technically necessary for the Services to work. We do not buy databases, collect data from public sources or build user profiles for resale."
+    },
+    {
+     "k": "h",
+     "level": 2,
+     "text": "02. What data we receive"
+    },
+    {
+     "k": "text",
+     "text": "We process several categories of data. What we receive depends on how you interact with us."
+    },
+    {
+     "k": "text",
+     "text": "1. Data you provide voluntarily"
+    },
+    {
+     "k": "text",
+     "text": "We receive this data only when you enter it yourself in the contact form on the website or send it to the bot:"
+    },
+    {
+     "k": "list",
+     "ordered": false,
+     "items": [
+      "Your name or the name of the company you represent",
+      "Contact details: phone number, email, Telegram username",
+      "Details of your request: project type, approximate budget, preferred timeline",
+      "A description of the task and any other information you choose to include in your request"
+     ]
+    },
+    {
+     "k": "text",
+     "text": "Providing this data is voluntary. However, without basic contact details we cannot process your request or get back to you."
+    },
+    {
+     "k": "text",
+     "text": "2. Data processed automatically"
+    },
+    {
+     "k": "text",
+     "text": "When you visit the website, our infrastructure and that of our providers may automatically receive technical data needed to deliver content and keep the site secure:"
+    },
+    {
+     "k": "list",
+     "ordered": false,
+     "items": [
+      "IP address and approximate location (country/city level)",
+      "Browser type and version, operating system, device type",
+      "Date, time and duration of the visit, pages viewed",
+      "Referral source (referrer) and technical server logs"
+     ]
+    },
+    {
+     "k": "text",
+     "text": "3. Data transferred when you submit a form"
+    },
+    {
+     "k": "text",
+     "text": "When you fill in and submit a form on the website, the data you enter is sent over a secure connection (HTTPS/TLS) to our server hosted on the Railway platform, where it is stored in a database so that we can handle your request. The form also includes technical protection against automated spam submissions (a honeypot), which does not collect any additional personal data."
+    },
+    {
+     "k": "text",
+     "text": "4. Data from Telegram"
+    },
+    {
+     "k": "list",
+     "ordered": false,
+     "items": [
+      "Your Telegram ID and username, provided by Telegram itself when you interact with the bot",
+      "The answers you send to the bot during the questionnaire (quiz)",
+      "The technical time of your interaction with the bot"
+     ]
+    },
+    {
+     "k": "h",
+     "level": 2,
+     "text": "03. Legal bases for processing"
+    },
+    {
+     "k": "text",
+     "text": "We process your data only where there is a lawful basis. Depending on the situation, these bases are:"
+    },
+    {
+     "k": "list",
+     "ordered": false,
+     "items": [
+      "Your consent, given by voluntarily filling in a form or contacting the bot (Art. 6(1)(a) GDPR)",
+      "Performance of a contract or steps taken at your request: handling your request, preparing a proposal, providing services (Art. 6(1)(b) GDPR)",
+      "Legitimate interest: keeping the Services secure, preventing abuse, improving quality (Art. 6(1)(f) GDPR)",
+      "Compliance with legal obligations, where processing is required by law (Art. 6(1)(c) GDPR)"
+     ]
+    },
+    {
+     "k": "text",
+     "text": "You can withdraw your consent at any time by contacting us using the details in section 13. Withdrawing consent does not affect the lawfulness of processing carried out before it was withdrawn."
+    },
+    {
+     "k": "h",
+     "level": 2,
+     "text": "04. How we use data"
+    },
+    {
+     "k": "text",
+     "text": "The data we receive is used only for clearly defined purposes:"
+    },
+    {
+     "k": "list",
+     "ordered": false,
+     "items": [
+      "Handling requests: contacting you and discussing your request",
+      "Providing services: fulfilling our agreements and obligations to you",
+      "Communication: answering questions and sending commercial proposals at your request",
+      "Security and stability: protecting the Services from abuse, fraud and technical failures",
+      "Quality improvement: anonymised analysis of how the Services are used",
+      "Legal compliance: meeting the requirements of applicable law"
+     ]
+    },
+    {
+     "k": "text",
+     "text": "We never sell, rent or share your personal data with third parties for advertising or marketing purposes. Your data is not used for automated decision-making that has legal effects on you."
+    },
+    {
+     "k": "h",
+     "level": 2,
+     "text": "05. Storage and protection of data"
+    },
+    {
+     "k": "text",
+     "text": "Data received through the website form and the Telegram bot is stored in a database on Railway servers, encrypted in transit and at rest."
+    },
+    {
+     "k": "text",
+     "text": "Technical and organisational security measures:"
+    },
+    {
+     "k": "list",
+     "ordered": false,
+     "items": [
+      "Encryption of all connections using HTTPS/TLS",
+      "Storage in a protected PostgreSQL database with restricted access",
+      "Secrets and access keys are kept in protected environment variables, not in the code",
+      "Only authorised people involved in handling requests have access to the data",
+      "Regular backups and security monitoring"
+     ]
+    },
+    {
+     "k": "text",
+     "text": "Retention periods:"
+    },
+    {
+     "k": "list",
+     "ordered": false,
+     "items": [
+      "Requests and contact details: up to 3 years from the last interaction or the end of our cooperation",
+      "Anonymised analytics data: up to 26 months",
+      "Backups: up to 90 days"
+     ]
+    },
+    {
+     "k": "text",
+     "text": "When the retention period ends, the data is deleted or irreversibly anonymised. You can ask us to delete your data earlier; see section 10."
+    },
+    {
+     "k": "h",
+     "level": 2,
+     "text": "06. Data transfers and processors"
+    },
+    {
+     "k": "text",
+     "text": "To run the Services we use reliable service providers (data processors) that process data only on our instructions and within the scope of the services they provide. Sharing data with these providers is technically necessary for the Services to work:"
+    },
+    {
+     "k": "list",
+     "ordered": false,
+     "items": [
+      "Railway: cloud hosting for the server, database and applications where your request data is stored (infrastructure in the USA and the EU)",
+      "Telegram Messenger: running the Telegram bot and exchanging messages",
+      "GitHub Pages: hosting of the website’s static pages",
+      "Cloudflare: content delivery, attack protection and DNS (where connected)",
+      "Google Analytics: anonymised visitor statistics (where connected)"
+     ]
+    },
+    {
+     "k": "text",
+     "text": "Each provider processes data under its own privacy policy and the applicable data protection standards. We share only the minimum data needed, and only to the extent required for the relevant service."
+    },
+    {
+     "k": "text",
+     "text": "We do not share your data with public authorities unless this is expressly required by applicable law on the basis of a properly issued request."
+    },
+    {
+     "k": "h",
+     "level": 2,
+     "text": "07. International data transfers"
+    },
+    {
+     "k": "text",
+     "text": "Because some of our providers (Railway, GitHub, Telegram, Cloudflare, Google) host infrastructure outside Ukraine and the EU, including in the USA, your data may be transferred and processed abroad."
+    },
+    {
+     "k": "text",
+     "text": "Such transfers take place with appropriate safeguards required by applicable law, in particular Standard Contractual Clauses or the providers’ participation in recognised data protection frameworks. By providing us with data, you understand and agree to such international transfers to the extent needed to provide the Services."
+    },
+    {
+     "k": "h",
+     "level": 2,
+     "text": "08. Cookies and analytics"
+    },
+    {
+     "k": "text",
+     "text": "The website uses the minimum necessary set of cookies and similar technologies:"
+    },
+    {
+     "k": "list",
+     "ordered": false,
+     "items": [
+      "Strictly necessary: they make the website work and do not require consent",
+      "Analytics: they help us understand, in anonymised form, how visitors use the website (where analytics is connected)"
+     ]
+    },
+    {
+     "k": "text",
+     "text": "You can manage or disable cookies in your browser settings. Disabling some cookies may affect how certain parts of the website work."
+    },
+    {
+     "k": "text",
+     "text": "We do not use advertising cookies and do not share data with third-party ad networks for targeted advertising."
+    },
+    {
+     "k": "h",
+     "level": 2,
+     "text": "09. Telegram bot"
+    },
+    {
+     "k": "text",
+     "text": "Our Telegram bot @infiniteunion_bot processes data only within the questionnaire used to prepare your request:"
+    },
+    {
+     "k": "list",
+     "ordered": false,
+     "items": [
+      "Telegram ID and username, provided by Telegram and used to identify you and reply to you",
+      "Answers to the questionnaire, used to put together your request",
+      "Time of interaction, for administrative and security purposes"
+     ]
+    },
+    {
+     "k": "text",
+     "text": "Data sent through the bot is transmitted to and stored in a protected database on Railway servers and is accessible only to authorised people. You can ask us to delete your data at any time by writing to us."
+    },
+    {
+     "k": "text",
+     "text": "Your use of the bot is also governed by Telegram’s Privacy Policy."
+    },
+    {
+     "k": "h",
+     "level": 2,
+     "text": "10. Your rights"
+    },
+    {
+     "k": "text",
+     "text": "With regard to your personal data, you have the right to:"
+    },
+    {
+     "k": "list",
+     "ordered": false,
+     "items": [
+      "Access: get confirmation that we process your data and a copy of it",
+      "Rectification: correct inaccurate or incomplete data",
+      "Erasure: have your data deleted (the “right to be forgotten”)",
+      "Restriction: temporarily restrict processing in the cases provided by law",
+      "Portability: receive your data in a structured, machine-readable format",
+      "Objection: object to processing based on legitimate interest",
+      "Withdrawal of consent: at any time, without affecting earlier lawful processing",
+      "Complaint: lodge a complaint with a supervisory authority (in Ukraine, the Ukrainian Parliament Commissioner for Human Rights; in the EU, your local data protection authority)"
+     ]
+    },
+    {
+     "k": "text",
+     "text": "To exercise any of these rights, write to us at supportinfiniteunion@gmail.com or on Telegram @infiniteunion_manager / WhatsApp / +380688286969. We will reply within a reasonable time and no later than 30 days. To protect your data, we may ask you to confirm your identity before acting on the request."
+    },
+    {
+     "k": "h",
+     "level": 2,
+     "text": "11. Children and minors"
+    },
+    {
+     "k": "text",
+     "text": "The Services are intended for people who have reached the age at which, under applicable law, they can consent to the processing of their personal data on their own. We do not knowingly collect data from children. If you believe that a minor has given us their data without the consent of a parent or guardian, please contact us and we will delete it."
+    },
+    {
+     "k": "h",
+     "level": 2,
+     "text": "12. Changes to this policy"
+    },
+    {
+     "k": "text",
+     "text": "We may update this Policy from time to time. We will let you know about significant changes by:"
+    },
+    {
+     "k": "list",
+     "ordered": false,
+     "items": [
+      "Publishing the updated version on the website with the new revision date",
+      "Sending a notice through the Telegram bot (to users who have interacted with it)"
+     ]
+    },
+    {
+     "k": "text",
+     "text": "If you continue to use the Services after the changes take effect, you agree to the updated Policy. We recommend checking this page from time to time."
+    },
+    {
+     "k": "h",
+     "level": 2,
+     "text": "13. Contact"
+    },
+    {
+     "k": "text",
+     "text": "For any questions about how we process personal data or how to exercise your rights, contact us:"
+    },
+    {
+     "k": "h",
+     "level": 3,
+     "text": "Infinite Union"
+    },
+    {
+     "k": "text",
+     "text": "Email · supportinfiniteunion@gmail.com",
+     "role": "contact-row"
+    },
+    {
+     "k": "text",
+     "text": "Telegram · @infiniteunion_manager / WhatsApp / +380688286969",
+     "role": "contact-row"
+    },
+    {
+     "k": "text",
+     "text": "Bot · @infiniteunion_bot",
+     "role": "contact-row"
+    },
+    {
+     "k": "text",
+     "text": "Response time · Up to 30 days",
+     "role": "contact-row"
+    }
+   ]
+  }
+ ],
+ "tiers": [],
+ "faq": [],
+ "internalLinks": [
+  {
+   "text": "Загальні положення",
+   "href": "/services/privacy/#s1",
+   "block": 1
+  },
+  {
+   "text": "Які дані ми отримуємо",
+   "href": "/services/privacy/#s2",
+   "block": 1
+  },
+  {
+   "text": "Правові підстави обробки",
+   "href": "/services/privacy/#s3",
+   "block": 1
+  },
+  {
+   "text": "Як ми використовуємо дані",
+   "href": "/services/privacy/#s4",
+   "block": 1
+  },
+  {
+   "text": "Зберігання та захист даних",
+   "href": "/services/privacy/#s5",
+   "block": 1
+  },
+  {
+   "text": "Передача даних та обробники",
+   "href": "/services/privacy/#s6",
+   "block": 1
+  },
+  {
+   "text": "Міжнародна передача даних",
+   "href": "/services/privacy/#s7",
+   "block": 1
+  },
+  {
+   "text": "Файли cookie та аналітика",
+   "href": "/services/privacy/#s8",
+   "block": 1
+  },
+  {
+   "text": "Telegram-бот",
+   "href": "/services/privacy/#s9",
+   "block": 1
+  },
+  {
+   "text": "Ваші права",
+   "href": "/services/privacy/#s10",
+   "block": 1
+  },
+  {
+   "text": "Діти та неповнолітні",
+   "href": "/services/privacy/#s11",
+   "block": 1
+  },
+  {
+   "text": "Зміни до політики",
+   "href": "/services/privacy/#s12",
+   "block": 1
+  },
+  {
+   "text": "Контакти",
+   "href": "/services/privacy/#s13",
+   "block": 1
+  }
+ ],
+ "externalLinks": [
+  {
+   "text": "Політикою конфіденційності Telegram",
+   "href": "https://telegram.org/privacy",
+   "block": 1
+  },
+  {
+   "text": "@infiniteunion_manager",
+   "href": "https://t.me/infiniteunion_manager",
+   "block": 1
+  },
+  {
+   "text": "WhatsApp",
+   "href": "https://wa.me/380688286969",
+   "block": 1
+  },
+  {
+   "text": "+380688286969",
+   "href": "tel:+380688286969",
+   "block": 1
+  },
+  {
+   "text": "supportinfiniteunion@gmail.com",
+   "href": "mailto:supportinfiniteunion@gmail.com",
+   "block": 1
+  },
+  {
+   "text": "@infiniteunion_manager",
+   "href": "https://t.me/infiniteunion_manager",
+   "block": 1
+  },
+  {
+   "text": "WhatsApp",
+   "href": "https://wa.me/380688286969",
+   "block": 1
+  },
+  {
+   "text": "+380688286969",
+   "href": "tel:+380688286969",
+   "block": 1
+  },
+  {
+   "text": "@infiniteunion_bot",
+   "href": "https://t.me/infiniteunion_bot",
+   "block": 1
+  }
+ ]
+}

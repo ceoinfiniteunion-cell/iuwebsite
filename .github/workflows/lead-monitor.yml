@@ -1,0 +1,68 @@
+name: Lead form monitor
+
+# Every 10 min: is the lead API up (health: app + Postgres + Redis) and does the browser path to /lead pass
+# Cloudflare (CORS preflight with our Origin)? Telegram alert on DOWN, hourly while down, and on recovery.
+# Secrets: MON_TG_TOKEN (bot token), MON_TG_CHAT (chat id); optional HEALTH_TOKEN (X-Health-Token of the API).
+# Note: GitHub runs scheduled workflows only from the default branch — active once this file is on main.
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: lead-monitor
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Probe API
+        id: probe
+        env:
+          HEALTH_TOKEN: ${{ secrets.HEALTH_TOKEN }}
+        run: |
+          API=https://api.infiniteunion.com.ua
+          fail=""
+          body=$(curl -s --max-time 20 -H "X-Health-Token: ${HEALTH_TOKEN}" -w '\n%{http_code}' "$API/health") || true
+          code=$(printf '%s' "$body" | tail -n1); json=$(printf '%s' "$body" | sed '$d')
+          echo "health: $code $json"
+          if [ "$code" != "200" ]; then fail="health HTTP $code"
+          elif ! printf '%s' "$json" | jq -e '.status == "ok" and .db == "ok" and .redis == "ok"' >/dev/null 2>&1; then fail="health degraded: $(printf '%s' "$json" | head -c 200)"; fi
+          pre=$(curl -s -o /dev/null --max-time 20 -w '%{http_code}' -X OPTIONS "$API/lead" \
+            -H 'Origin: https://infiniteunion.com.ua' -H 'Access-Control-Request-Method: POST' \
+            -H 'Access-Control-Request-Headers: content-type') || true
+          echo "preflight /lead: $pre"
+          case "$pre" in 200|204) ;; *) fail="${fail:+$fail; }preflight /lead HTTP $pre";; esac
+          echo "fail=$fail" >> "$GITHUB_OUTPUT"
+
+      - name: Previous run state
+        id: prev
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          prev=$(gh api "repos/${{ github.repository }}/actions/workflows/lead-monitor.yml/runs?status=completed&per_page=1" \
+            --jq '.workflow_runs[0].conclusion // "success"' 2>/dev/null || echo success)
+          echo "prev=$prev" >> "$GITHUB_OUTPUT"
+
+      - name: Telegram alert
+        env:
+          TG: ${{ secrets.MON_TG_TOKEN }}
+          CHAT: ${{ secrets.MON_TG_CHAT }}
+          FAIL: ${{ steps.probe.outputs.fail }}
+          PREV: ${{ steps.prev.outputs.prev }}
+        run: |
+          send() { [ -n "$TG" ] && curl -s --max-time 20 "https://api.telegram.org/bot${TG}/sendMessage" \
+            --data-urlencode "chat_id=${CHAT}" --data-urlencode "text=$1" >/dev/null || echo "no Telegram secrets"; }
+          min=$(date -u +%M)
+          if [ -n "$FAIL" ]; then
+            if [ "$PREV" = "success" ]; then send "🔴 Заявки з сайту НЕ працюють: ${FAIL}. https://api.infiniteunion.com.ua"
+            elif [ "${min#0}" -lt 10 ]; then send "🔴 Досі лежить: ${FAIL}"; fi
+            exit 1
+          elif [ "$PREV" = "failure" ]; then send "🟢 Форма заявок знову працює"; fi
