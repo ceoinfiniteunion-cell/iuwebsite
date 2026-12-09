@@ -256,7 +256,7 @@ function start() {
     if (!hVis || !hTitle) return;
     const box = hVis.parentElement, plate = hTitle.parentElement.firstElementChild;
     hero.classList.remove('h-tight'); hVis.style.transform = ''; if (hScrim) hScrim.style.cssText = '';
-    if (!narrow() || innerHeight < 500 || !plate) return;
+    if (!narrow() || innerHeight < 500 || !plate || !hVis.offsetWidth) return; // phones without the snake: nothing to fit
     const Hs = hVis.offsetHeight, shift = box.offsetHeight - Hs;
     const zTop = plate.offsetTop + plate.offsetHeight + 6, zBot = hTitle.offsetTop - shift - 12;
     const b0 = SNAKE_TOP * Hs, need = (SNAKE_BOT - SNAKE_TOP) * Hs, room = zBot - zTop;
@@ -339,7 +339,7 @@ function start() {
       }
       if (y < hh + 50) {
         // phone: the title does not fade — the scene simply scrolls away
-        if (hTitle) { set(hTitle, 'transform', `translateY(${(-hp * (n ? 4 : 16)).toFixed(3)}vh)`); set(hTitle, 'opacity', n ? '1' : String(clamp(1 - hp * 1.3))); }
+        if (hTitle && !n) { set(hTitle, 'transform', `translateY(${(-hp * 16).toFixed(3)}vh)`); set(hTitle, 'opacity', String(clamp(1 - hp * 1.3))); }
         if (hWord) { set(hWord, 'transform', `translateY(-50%) scale(${(1 + hp * .4).toFixed(4)})`); set(hWord, 'opacity', String(clamp(1 - hp * 1.5))); }
         const cx = n ? '50%' : '66%', cy = n ? '28%' : '47%';
         if (!RM) {
@@ -507,7 +507,18 @@ function watchFps(canvas, name, dispose) {
   };
 }
 async function load3d(scene3d) {
-  if (KIND === 'home') {
+  if (KIND === 'home' && narrow() && byId('h-glyph')) {
+    // phones: no snake (no GLB, no WebGL snake) — the line infinity glyph under the buttons, as on the EN home
+    const c = byId('glyph-canvas'); if (!c) return;
+    if (WEAK || RM) { still(c, 'glyph-infinity'); return; }
+    try {
+      const { createGlyph } = await import(BASE_3D + 'iu-glyph.js');
+      let g = null, shown = false;
+      const fps = watchFps(c, 'glyph-infinity', () => { g && g.dispose(); scene3d.glyph = null; });
+      g = createGlyph(c, 'infinity', { onFrame: now => { if (!shown) { shown = true; c.parentElement.classList.add('iu-live-on'); } fps(now); } });
+      if (g) scene3d.glyph = g;
+    } catch (e) { console.error(e); still(c, 'glyph-infinity'); }
+  } else if (KIND === 'home') {
     const c = byId('snake-canvas'); if (!c) return;
     const name = narrow() ? 'snake-m' : 'snake';
     if (WEAK || RM) { still(c, name); return; }

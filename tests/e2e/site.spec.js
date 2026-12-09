@@ -53,6 +53,40 @@ test('mobile menu opens, closes on Esc and on link click', async ({ page }) => {
   await expect(menu).toBeHidden();
 });
 
+// one header everywhere (2026-12-09): inner pages and the EN home have the same burger + menu as the UK home
+for (const [path, link] of [['/en/?static=1', '/en/pricing/'], ['/pricing/?static=1', '/blog/'], ['/en/services/bots/?static=1', '/en/portfolio/']]) {
+  test(`burger menu on ${path.split('?')[0]}`, async ({ page }) => {
+    test.skip(page.viewportSize().width >= 820, 'burger is < 820px only');
+    await page.goto(path);
+    const btn = page.locator('[data-menu-toggle]'), menu = page.locator('[data-menu]');
+    await expect(btn).toBeVisible();
+    await expect(page.locator('#nav')).toContainText('INFINITE UNION');
+    await btn.click();
+    await expect(menu).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(menu).toBeHidden();
+    await btn.click();
+    await menu.locator(`a[href="${link}"]`).click();
+    await expect(page).toHaveURL(new RegExp(link.replace(/\//g, '\\/') + '$'));
+  });
+}
+
+// phones: the home hero has no snake — no snake frame, no GLB, no snake WebGL; the infinity glyph sits under the CTAs
+for (const path of ['/', '/en/']) {
+  test(`phone home ${path}: no snake assets, glyph below the buttons, one h1`, async ({ page }) => {
+    test.skip(page.viewportSize().width >= 820, 'phones only');
+    const hits = [];
+    page.on('request', r => { if (/\.glb|iu-snake|\/snake[-.]/.test(r.url())) hits.push(r.url()); });
+    await page.goto(path);
+    await page.waitForTimeout(4500);
+    expect(hits).toEqual([]);
+    expect(await page.locator('h1').count()).toBe(1);
+    const glyph = page.locator(path === '/' ? '#h-glyph' : '#hero-vis');
+    const ctaBottom = await page.locator('h1').locator('xpath=ancestor::*[.//a][1]').evaluate(el => Math.max(...[...el.querySelectorAll('a')].map(a => a.getBoundingClientRect().bottom)));
+    expect((await glyph.boundingBox()).y).toBeGreaterThanOrEqual(ctaBottom - 1);
+  });
+}
+
 test('mobile menu traps focus and makes the page behind it inert', async ({ page }) => {
   test.skip(page.viewportSize().width >= 820, 'burger is < 820px only (design breakpoint)');
   await page.goto('/?static=1');

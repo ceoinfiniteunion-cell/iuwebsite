@@ -29,15 +29,21 @@ export function chain(p) {
   return out;
 }
 
-function offerCatalog() {
-  const items = cfg.pages.filter(p => p.lang === 'uk' && p.type === 'service' && p.price && !p.parent);
+function offerCatalog(lang = 'uk') {
+  const items = cfg.pages.filter(p => p.lang === lang && p.type === 'service' && p.price && !p.parent);
+  const en = lang === 'en';
+  // web studio AND ad agency: the advertising line is an explicit service of the organisation (home H1, 2026-12-09)
+  const ads = {
+    '@type': 'Offer', url: abs(en ? '/en/services/google-ads/' : '/services/google-ads/'),
+    itemOffered: { '@type': 'Service', name: en ? 'Google, Meta & TikTok Ads' : 'Реклама Google Ads, Meta, TikTok', serviceType: en ? 'Online advertising' : 'Інтернет-реклама', provider: { '@id': ORG_ID } },
+  };
   return {
-    '@type': 'OfferCatalog', name: 'Послуги Infinite Union',
-    itemListElement: items.map(p => ({
+    '@type': 'OfferCatalog', name: en ? 'Infinite Union services' : 'Послуги Infinite Union',
+    itemListElement: [...items.map(p => ({
       '@type': 'Offer', url: abs(p.path),
       itemOffered: { '@type': 'Service', name: p.name, url: abs(p.path) },
       priceSpecification: { '@type': 'PriceSpecification', minPrice: p.price, priceCurrency: 'USD' },
-    })),
+    })), ads],
   };
 }
 
@@ -51,14 +57,15 @@ export function jsonLd(p, { faq = [], items = [] } = {}) {
       '@type': ['Organization', 'ProfessionalService'], '@id': ORG_ID,
       name: 'Infinite Union', alternateName: 'IU', url: abs('/'),
       logo: abs('/icon-512.png'), image: abs('/og-image.png'),
-      description: byPath.get('/').description,
+      description: (p.lang === 'en' ? byPath.get('/en/') : byPath.get('/')).description,
       telephone: CONTACTS.tel, email: CONTACTS.email,
       address: { '@type': 'PostalAddress', addressLocality: 'Kharkiv', addressRegion: 'Kharkiv Oblast', addressCountry: 'UA' },
       geo: { '@type': 'GeoCoordinates', latitude: 49.983, longitude: 36.233 },
       areaServed: AREA, priceRange: '$$',
       sameAs: [CONTACTS.instagram, CONTACTS.channel, CONTACTS.maps],
       contactPoint: [{ '@type': 'ContactPoint', telephone: CONTACTS.tel, email: CONTACTS.email, contactType: 'sales', availableLanguage: ['uk', 'en'] }],
-      hasOfferCatalog: offerCatalog(),
+      knowsAbout: p.lang === 'en' ? ['Web development', 'Google Ads', 'Meta Ads', 'TikTok Ads', 'SEO', 'Telegram bots'] : ['Розробка сайтів', 'Google Ads', 'Meta Ads', 'TikTok Ads', 'SEO', 'Telegram-боти'],
+      hasOfferCatalog: offerCatalog(p.lang === 'en' ? 'en' : 'uk'),
     });
     graph.push({ '@type': 'WebSite', '@id': WEBSITE_ID, url: abs('/'), name: 'Infinite Union', inLanguage: ['uk', 'en'], publisher: { '@id': ORG_ID } });
   }

@@ -136,7 +136,7 @@ html.static *, html.static *::before, html.static *::after { animation-play-stat
   #h-content { padding-top: 66px !important; }
   #h-title { gap: 10px !important; padding-bottom: 8px !important; }
   #h-title h1 { font-size: min(6.8vw, 11vh) !important; }
-  #h-title h1 > span:last-child { font-size: 14px !important; margin-top: 6px !important; }
+  #h-title .iu-sub { font-size: 14px; } /* the H1 is two equal lines now; the old small third line became .iu-sub */
   #h-title p { font-size: 14px !important; line-height: 1.45 !important; margin-bottom: 0 !important; }
   #h-title a { padding-top: 12px !important; padding-bottom: 12px !important; }
   #h-title > div { gap: 10px !important; }
@@ -188,4 +188,61 @@ html.static *, html.static *::before, html.static *::after { animation-play-stat
 @media (max-width: 819.98px) {
   #c404 ~ main::before { content: ''; position: absolute; z-index: -1; left: -5vw; right: -5vw; top: auto; bottom: 0; height: calc(100% + 40px); max-height: 560px; pointer-events: none;
     background: linear-gradient(rgba(10, 7, 6, 0), rgba(10, 7, 6, .82) 90px, rgba(10, 7, 6, .82) calc(100% - 40px), rgba(10, 7, 6, 0)); }
+}
+
+/* ---------- home hero, both languages (2026-12-09, overrides the prototype) ----------
+   H1 = two equal lines (websites + ads); a subtitle line under it. Phones: no snake — the infinity glyph sits under
+   the buttons, the text box flows normally (no sticky stage, no scrim, no outline word). Desktop unchanged. */
+.iu-l { display: block; }
+.iu-sub { margin: 0; font-size: clamp(15px, 1.35vw, 20px); line-height: 1.35; font-weight: 500; letter-spacing: -.015em; color: rgb(217, 209, 205); text-wrap: balance; }
+.iu-sub-en { margin: -8px 0 18px; }
+#hero h1 > span, .iu-hero-home h1 { text-wrap: balance; }
+#h-glyph { display: none; }
+
+@media (max-width: 819.98px) {
+  #hero { height: auto !important; }
+  #hero > .sp { position: relative !important; height: auto !important; overflow: visible !important; }
+  #h-vis, #hero .sp > [data-narrow][aria-hidden] { display: none !important; }
+  #h-content { position: relative !important; display: flex !important; flex-direction: column; height: auto !important; min-height: 0 !important; gap: 0; }
+  #h-content > div:nth-child(2):empty { display: none; }
+  #h-content > :first-child { margin-bottom: 26px; }
+  #h-title { transform: none !important; opacity: 1 !important; padding-bottom: 8px !important; }
+  #h-title h1 { font-size: clamp(34px, 10.4vw, 52px) !important; line-height: .92 !important; }
+  #h-title h1 > span + span { margin-top: .12em; }
+  #h-glyph { display: block; position: relative; width: min(100%, 440px); aspect-ratio: 720 / 680; margin: 6px auto 12px; }
+  #h-glyph .hg-halo { position: absolute; inset: 8%; border-radius: 50%; background: radial-gradient(circle, rgba(212, 0, 0, .34), rgba(212, 0, 0, 0) 68%); pointer-events: none; }
+  #h-glyph .hg-ring { position: absolute; inset: 4%; border-radius: 50%; border: 1px solid rgba(237, 232, 229, .08); pointer-events: none; }
+  #h-glyph picture, #h-glyph img, #h-glyph canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  #h-glyph img { object-fit: contain; }
+
+  /* EN home: content first, then the glyph (same composition as UK); no outline word */
+  .iu-hero-home { display: flex !important; flex-direction: column; }
+  .iu-hero-home > #hero-vis { order: 2; width: 100% !important; align-self: stretch !important; margin-top: 8px !important; }
+  .iu-hero-home > #hero-word { display: none !important; }
+  .iu-hero-home h1 { font-size: clamp(34px, 10.4vw, 52px) !important; line-height: .92 !important; }
+}
+
+/* one header on every page (phones): burger + full-screen menu — same look as the UK home menu */
+.iu-bg { width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(237, 232, 229, .2); background: rgba(10, 7, 6, .5); display: none; place-items: center; cursor: pointer; padding: 0; color: inherit; }
+.iu-bg-i { display: grid; gap: 5px; }
+.iu-bg-1 { display: block; width: 18px; height: 1px; background: var(--fg); }
+.iu-bg-2 { display: block; width: 18px; height: 1px; background: var(--red); box-shadow: var(--red) 0 0 6px; }
+.iu-m { position: fixed; inset: 0; z-index: 60; background: var(--bg-0); overflow-y: auto; visibility: hidden; transform: translateY(-101%); transition: transform .8s cubic-bezier(.76, 0, .24, 1), visibility .8s; display: flex; flex-direction: column; justify-content: space-between; padding: 96px 7vw 40px; }
+.iu-m-x { position: absolute; top: 18px; right: 5vw; width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(237, 232, 229, .2); background: none; color: var(--fg); font-size: 20px; cursor: pointer; }
+.iu-m-l { display: grid; gap: 6px; }
+.iu-m-a { display: flex; gap: 16px; align-items: baseline; font-size: 44px; font-weight: 700; letter-spacing: -.04em; }
+.iu-m-a[aria-current] { color: var(--red-text); }
+.iu-m-n { font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--red); }
+.iu-m-b { display: grid; gap: 18px; }
+.iu-m-cta { display: flex; justify-content: center; padding: 20px; background: var(--red); color: #fff; border-radius: 999px; font-family: "JetBrains Mono", monospace; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; box-shadow: rgba(212, 0, 0, .5) 0 0 30px; }
+.iu-m-c { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; }
+.iu-m-ci { padding: 16px; border: 1px solid rgba(237, 232, 229, .16); border-radius: 999px; text-align: center; }
+@media (max-width: 374.98px) { .iu-m-a { font-size: 36px; } }
+@media (max-width: 819.98px) { .iu-bg { display: grid; } }
+
+/* desktop: the two-line H1 (websites + ads) is longer than the prototype's title — both lines scaled down equally */
+@media (min-width: 820px) {
+  #h-title h1, .iu-hero-home h1 { font-size: clamp(40px, 4.7vw, 86px) !important; line-height: .92 !important; }
+  #h-title h1, .iu-hero-home h1 { max-width: min(44vw, 720px); }
+  #h-title h1 > span, .iu-hero-home h1 > span { text-wrap: balance; }
 }

@@ -302,6 +302,64 @@ for (const p of PAGES) {
   const glyphStill = glyphC ? `/assets/img/3d/glyph-${glyphKind(p.path)}` : '';
   if (glyphC) glyphC.insertAdjacentHTML('beforebegin', `<picture><source type="image/avif" srcset="${glyphStill}.avif"><img class="${glyphC.getAttribute('class')} iu-still-g" data-still src="${glyphStill}.webp" alt="" width="720" height="680" decoding="async" fetchpriority="high"></picture>`);
 
+  // ---- home hero, both languages (owner's decision 2026-12-09, overrides the prototype):
+  //  • H1 = two equal lines — websites AND ads (we are a web studio and an ad agency), red accent in each;
+  //  • plate «Сайти · Реклама · SEO», a subtitle line, the lead paragraph mentions Google / Meta / TikTok;
+  //  • phones (< 820 px): no snake at all (no still, no GLB, no WebGL) — the red line infinity glyph of the EN page
+  //    sits UNDER the buttons, nothing overlaps the text, no outline word. Desktop composition unchanged.
+  const HOME_TX = {
+    uk: { plate: 'Сайти · Реклама · SEO', l1: 'Розробка сайтів <span class="ACC">під ключ</span>', l2: 'і <span class="ACC">реклама</span>, що приносить заявки',
+      sub: 'Харків&nbsp;· Telegram-боти та SEO&nbsp;· для бізнесу в&nbsp;Україні та ЄС',
+      lead: 'Лендінги від $600, інтернет-магазини від $1&nbsp;200, Telegram-боти від $300. Налаштовуємо рекламу Google Ads, Meta і TikTok та SEO-просування. Після запуску передаємо вихідний код і всі доступи.' },
+    en: { plate: 'Websites · Ads · SEO', l1: 'Web development <span class="ACC">agency</span>', l2: '&amp; <span class="ACC">ads</span> that bring leads',
+      sub: 'Kharkiv, Ukraine&nbsp;· Telegram bots &amp; SEO&nbsp;· for businesses in Ukraine and the&nbsp;EU',
+      lead: 'Infinite Union is a web development agency from Kharkiv, Ukraine. Websites from $600, Telegram bots from $300. Google, Meta &amp; TikTok Ads and SEO. EU clients welcome.' },
+  };
+  if (p.type === 'home') {
+    const T = HOME_TX[p.lang];
+    const h1 = $('h1');
+    const plate = p.path === '/' ? $('#h-content').querySelector('span') : $('h1').parentNode.querySelector('div');
+    if (!h1 || !plate || !plate.querySelector('span')) throw new Error(`${p.path}: home hero markup changed (h1 / plate)`);
+    plate.set_content(`${plate.querySelector('span').toString()}${T.plate}`);
+    if (p.path === '/') {
+      // UK (IU Home v2): line spans .s14 (display:block), accent .s15; the old small third line becomes the subtitle
+      const [line, acc] = [h1.querySelector('span'), h1.querySelector('span span')].map(e => e.getAttribute('class'));
+      h1.set_content(`<span class="${line}">${T.l1.replace('ACC', acc)}</span> <span class="${line}">${T.l2.replace('ACC', acc)}</span>`);
+      const lead = h1.nextElementSibling.querySelector('p');
+      lead.insertAdjacentHTML('beforebegin', `<p class="iu-sub">${T.sub}</p>`);
+      lead.set_content(T.lead);
+      // phones: snake frame never downloads (empty source), the glyph block goes under the buttons
+      for (const s of $$('#h-vis picture source[media]')) s.setAttribute('srcset', 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==');
+      $('#h-title').insertAdjacentHTML('afterend', `<div id="h-glyph" data-narrow><div class="hg-halo" aria-hidden="true"></div><div class="hg-ring" aria-hidden="true"></div><span class="iu-sr" role="img" aria-label="3D-символ нескінченності Infinite Union"></span><picture aria-hidden="true"><source type="image/avif" srcset="/assets/img/3d/glyph-infinity.avif"><img class="iu-still-g" data-still src="/assets/img/3d/glyph-infinity.webp" alt="" width="720" height="680" loading="lazy" decoding="async"></picture><canvas id="glyph-canvas" aria-hidden="true"></canvas></div>`);
+    } else {
+      // EN (IU Page): accent .sad; lines as blocks; the glyph block moves under the buttons on phones (CSS order)
+      const acc = h1.querySelector('span').getAttribute('class');
+      h1.set_content(`<span class="iu-l">${T.l1.replace('ACC', acc)}</span> <span class="iu-l">${T.l2.replace('ACC', acc)}</span>`);
+      h1.insertAdjacentHTML('afterend', `<p class="iu-sub iu-sub-en">${T.sub}</p>`);
+      const lead = h1.parentNode.querySelector('p:not(.iu-sub)'); lead.set_content(T.lead);
+      h1.closest('header').classList.add('iu-hero-home');
+    }
+  }
+
+  // ---- one header on every page (phones): logo + «INFINITE UNION», language switch, burger → the same full-screen
+  //      menu as the UK home (the round red arrow of the inner-page template is replaced; desktop keeps its CTA)
+  const navEl = $('#nav');
+  const arrow = navEl && !$('[data-menu]') ? navEl.querySelectorAll('a').find(a => a.querySelector('span[data-narrow]') && /→/.test(a.querySelector('span[data-narrow]').text)) : null;
+  if (arrow) {
+    const EN = p.lang === 'en', cta = arrow.getAttribute('href') || (EN ? '/en/#contact' : '/#contact');
+    arrow.setAttribute('data-wide', '');
+    const logoTxt = navEl.querySelector('a span[data-wide]'); if (logoTxt && /infinite\s*union/i.test(logoTxt.text)) logoTxt.removeAttribute('data-wide');
+    arrow.insertAdjacentHTML('afterend', `<button data-narrow data-menu-toggle aria-expanded="false" aria-controls="iu-menu" aria-label="${EN ? 'Menu' : 'Меню'}" class="iu-bg iu-t iu-tr" type="button"><span class="iu-bg-i"><span class="iu-bg-1"></span><span class="iu-bg-2"></span></span></button>`);
+    const items = EN ? [['Services', '/en/#services'], ['Portfolio', '/en/portfolio/'], ['Pricing', '/en/pricing/'], ['Contact', cta]]
+      : [['Послуги', '/#services'], ['Портфоліо', '/portfolio/'], ['Ціни', '/pricing/'], ['Блог', '/blog/'], ['Контакт', cta]];
+    const here = u => u.replace(/#.*$/, '') === p.path;
+    navEl.insertAdjacentHTML('afterend', `<div id="iu-menu" data-menu class="iu-m"><button data-menu-close aria-label="${EN ? 'Close menu' : 'Закрити меню'}" class="iu-m-x iu-t" type="button">×</button>`
+      + `<div class="iu-m-l">${items.map(([t, u], i) => `<a href="${u}" class="iu-m-a iu-t iu-tr"${here(u) ? ' aria-current="page"' : ''}><span class="iu-m-n">${String(i + 1).padStart(2, "0")}</span>${t}</a>`).join('')}</div>`
+      + `<div class="iu-m-b"><a href="${cta}" class="iu-m-cta iu-t iu-tr">${EN ? 'Start a project' : 'Замовити сайт'}</a><div class="iu-m-c">`
+      + `<a href="https://t.me/infiniteunion_manager" class="iu-m-ci iu-t iu-tr">Telegram</a><a href="https://wa.me/380688286969" class="iu-m-ci iu-t iu-tr">WhatsApp</a>`
+      + `<a href="viber://chat?number=%2B380688286969" class="iu-m-ci iu-t iu-tr">Viber</a><a href="tel:+380688286969" class="iu-m-ci iu-t iu-tr">${EN ? 'Call' : 'Дзвінок'}</a></div></div></div>`);
+  }
+
   // touch targets ≥ 44×44 (TZ §9): an invisible ::after hit area on touch screens; layout untouched.
   // Elements without their own positioning get position:relative (class iu-tr) so the ::after anchors to them.
   const posOf = new Map([...styleCls].map(([b, c]) => [c, /(^|;)position:/.test(b)]));
@@ -352,10 +410,10 @@ ${p.key === 'home' ? '<meta name="facebook-domain-verification" content="d9jze8k
 <meta name="referrer" content="strict-origin-when-cross-origin">
 ${seoHead(p, { faq, items, ogImage: `/assets/img/og/${p.lang === 'en' ? 'en' : ({ home: 'home', '404': 'home', pricing: 'pricing', portfolio: 'portfolio', blog: 'blog', post: 'blog' })[p.type] || 'service'}.jpg` })}
 <script>${BOOT}</script>
-${glyphStill ? `<link rel="preload" as="image" type="image/avif" href="${glyphStill}.avif" fetchpriority="high">\n` : ''}${p.key === 'home' ? '<link rel="preload" as="image" type="image/avif" href="/assets/img/3d/snake-m.avif" imagesrcset="/assets/img/3d/snake-m.avif 1x, /assets/img/3d/snake-m@2x.avif 2x" media="(max-width: 819.98px)" fetchpriority="high">\n<link rel="preload" as="image" type="image/avif" href="/assets/img/3d/snake.avif" media="(min-width: 820px)" fetchpriority="high">\n' : p.key === '404' ? '<link rel="preload" as="image" type="image/avif" href="/assets/img/3d/snake-404-m.avif" imagesrcset="/assets/img/3d/snake-404-m.avif 1x, /assets/img/3d/snake-404-m@2x.avif 2x" media="(max-width: 819.98px)" fetchpriority="high">\n<link rel="preload" as="image" type="image/avif" href="/assets/img/3d/snake-404.avif" media="(min-width: 820px)" fetchpriority="high">\n' : ''}${preFonts.map(f => `<link rel="preload" href="${f}" as="font" type="font/woff2" crossorigin>`).join('\n')}
+${glyphStill ? `<link rel="preload" as="image" type="image/avif" href="${glyphStill}.avif" fetchpriority="high">\n` : ''}${p.key === 'home' ? '<link rel="preload" as="image" type="image/avif" href="/assets/img/3d/snake.avif" media="(min-width: 820px)" fetchpriority="high">\n' : p.key === '404' ? '<link rel="preload" as="image" type="image/avif" href="/assets/img/3d/snake-404-m.avif" imagesrcset="/assets/img/3d/snake-404-m.avif 1x, /assets/img/3d/snake-404-m@2x.avif 2x" media="(max-width: 819.98px)" fetchpriority="high">\n<link rel="preload" as="image" type="image/avif" href="/assets/img/3d/snake-404.avif" media="(min-width: 820px)" fetchpriority="high">\n' : ''}${preFonts.map(f => `<link rel="preload" href="${f}" as="font" type="font/woff2" crossorigin>`).join('\n')}
 <link rel="preload" href="/assets/css/${siteCssName}" as="style" data-iu-css>
 <noscript><link rel="stylesheet" href="/assets/css/${siteCssName}"></noscript>
-${p.key === 'home' || p.key === '404' ? '<link rel="preconnect" href="https://res.cloudinary.com" crossorigin>\n' : ''}<style>${critical}</style>
+${p.key === 'home' || p.key === '404' ? '<link rel="preconnect" href="https://res.cloudinary.com" crossorigin media="(min-width: 820px)">\n' : ''}<style>${critical}</style>
 <script>${GTM}</script>
 <script>${GTAG}</script>
 </head>
