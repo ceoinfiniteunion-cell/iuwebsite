@@ -269,6 +269,14 @@ if (process.argv.includes('--lighthouse')) {
   } finally { if (srv) srv.kill(); }
 }
 
+// the CSP header in Cloudflare (scripts/cloudflare-apply.mjs) is enforced together with the <meta>: if an inline
+// script changed, its hash is missing from the header and the browser blocks the script
+if (fs.existsSync('scripts/cloudflare-csp.applied.txt')) {
+  const meta = (fs.readFileSync('index.html', 'utf8').match(/<meta http-equiv="Content-Security-Policy" content="([^"]+)"/) || [])[1] || '';
+  const applied = fs.readFileSync('scripts/cloudflare-csp.applied.txt', 'utf8').trim();
+  if (applied !== `${meta.replace(/;\s*$/, '')}; frame-ancestors 'none'`) warns.push('CSP <meta> differs from the Cloudflare CSP header — run `node scripts/cloudflare-apply.mjs --apply --only=csp` right after deploying');
+}
+
 for (const w of warns) console.warn('warn ', w);
 if (errors.length) {
   for (const e of errors) console.error('ERROR', e);
