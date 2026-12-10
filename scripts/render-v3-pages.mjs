@@ -10,7 +10,7 @@ import path from 'node:path';
 import { minify } from 'terser';
 import { cfg, byPath, seoHead, GTM, GTAG, BOOT, csp, sha256, CONTACTS } from './lib/seo.mjs';
 import { CASES } from './lib/cases-v3.mjs';
-import { read, hash, esc, minCss, still, shot, siteJs } from './lib/v3-common.mjs';
+import { read, hash, esc, minCss, still, shot, siteJs, heroPreload } from './lib/v3-common.mjs';
 
 const args = process.argv.slice(2);
 const only = (args.find(a => a.startsWith('--only=')) || '').slice(7).split(',').filter(Boolean);
@@ -657,7 +657,7 @@ for (const f of files) {
   const items = (blocks.find(v => v._items) || {})._items || [];
   const scripts = [GTM, GTAG, BOOT];
   const L = ctx.L;
-  const preFonts = L === 'en' ? ['/assets/fonts/onest-latin.woff2'] : ['/assets/fonts/onest-cyrillic.woff2', '/assets/fonts/onest-latin.woff2'];
+  const preFonts = L === 'en' ? ['/assets/fonts/onest-latin.woff2'] : ['/assets/fonts/onest-cyrillic.woff2'] /* latin (digits, punctuation) loads on demand: fewer bytes ahead of first paint */;
   const og = `/assets/img/og/${L === 'en' ? 'en' : (OG[p.type] || 'service')}.jpg`;
   const out = `<!DOCTYPE html>
 <html lang="${L}">

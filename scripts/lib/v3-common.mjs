@@ -15,11 +15,13 @@ export const minCss = s => s.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' 
 
 export const STILL = '/assets/img/unit/';
 // mascot still (720×1000 and 360×500, AVIF + WebP) — the same <picture> as the home page
+const BLANK = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
 export function still(name, { w = 240, crop = false, eager = false, alt = '', cls = '', attrs = '' } = {}) {
   const sizes = `${Math.max(60, Math.min(720, +w || 240))}px`;
-  return `<picture class="${cls}" data-still="${name}" ${attrs}>`
-    + `<source type="image/avif" srcset="${STILL}${name}-360.avif 360w, ${STILL}${name}.avif 720w" sizes="${sizes}">`
-    + `<img src="${STILL}${name}.webp" srcset="${STILL}${name}-360.webp 360w, ${STILL}${name}.webp 720w" sizes="${sizes}" width="720" height="1000" alt="${esc(alt)}" decoding="async" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} class="${crop ? 'v-still-crop' : 'v-still-img'}"></picture>`;
+  const lz = !eager; // decorative non-hero stills wait for `load` (site.js wakes [data-lz]) so they never delay the LCP
+  return `<picture class="${cls}" data-still="${name}"${lz ? ' data-lz' : ''} ${attrs}>`
+    + `<source type="image/avif" ${lz ? '' : `srcset="${STILL}${name}-360.avif 360w, ${STILL}${name}.avif 720w" `}sizes="${sizes}">`
+    + `<img src="${lz ? BLANK : `${STILL}${name}.webp`}"${lz ? '' : ` srcset="${STILL}${name}-360.webp 360w, ${STILL}${name}.webp 720w"`} sizes="${sizes}" width="720" height="1000" alt="${esc(alt)}" decoding="async" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} class="${crop ? 'v-still-crop' : 'v-still-img'}"></picture>`;
 }
 
 // desktop screenshot of a project (assets/img/portfolio/<shot>{,-720}.{avif,webp}, 1440×990)
@@ -40,4 +42,12 @@ export function assets3d() {
 export function siteJs(say = { desk: {}, mob: {} }) {
   const a = assets3d();
   return read('src/v3/site.js').replace('__SAY__', JSON.stringify(say)).replace('__3D_BASE__', a.base).replace('__GLB_UNIT__', a.glb);
+}
+
+// LCP: the hero still (a render of the mascot) is the largest element of every v3 page. Preload it from <head> with
+// the same candidates + sizes the <picture> uses, so the browser fetches it before parsing ~40 KB of inline CSS.
+export function heroPreload(html, { media = '' } = {}) {
+  const src = (html.match(/<source type="image\/avif" srcset="([^"]+)" sizes="([^"]+)"/) || []);
+  if (!src[1]) return '';
+  return `<link rel="preload" as="image" type="image/avif" imagesrcset="${src[1]}" imagesizes="${src[2]}"${media ? ` media="${media}"` : ''} fetchpriority="high">`;
 }

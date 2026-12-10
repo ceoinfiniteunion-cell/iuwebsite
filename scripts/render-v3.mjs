@@ -12,6 +12,7 @@ import { minify } from 'terser';
 import { captureV3, V3 } from './lib/capture-v3.mjs';
 import { byPath, seoHead, GTM, GTAG, BOOT, csp, sha256, CONTACTS } from './lib/seo.mjs';
 import { CASES, FACTS, SRV } from './lib/cases-v3.mjs';
+import { heroPreload } from './lib/v3-common.mjs';
 
 const CACHE = path.resolve('.cache/v3');
 const read = f => fs.readFileSync(f, 'utf8');
@@ -49,12 +50,16 @@ for (const [i, c] of CASES.entries()) for (const [il, l] of [['ua', 'uk'], ['en'
 const STILL = '/assets/img/unit/';
 const POSTER = { idle: 'd-idle', wave: 'd-wave', point: 'd-point', pointR: 'd-point', think: 'd-think', cheer: 'd-cheer', present: 'd-present', type: 'd-type', hold: 'd-present', reach: 'd-point' };
 
+const BLANK = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
 function picture(name, { w, crop, eager, alt, style, attrs = '' }) {
   const sizes = `${Math.max(60, Math.min(720, +w || 240))}px`;
   const fit = crop ? 'object-fit:cover;object-position:top' : 'object-fit:contain;object-position:center bottom';
-  return `<picture ${attrs} data-still="${name}" style="${esc(style || '')};display:block">`
-    + `<source type="image/avif" srcset="${STILL}${name}-360.avif 360w, ${STILL}${name}.avif 720w" sizes="${sizes}">`
-    + `<img src="${STILL}${name}.webp" srcset="${STILL}${name}-360.webp 360w, ${STILL}${name}.webp 720w" sizes="${sizes}" width="720" height="1000" alt="${esc(alt || '')}" decoding="async" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} style="display:block;width:100%;height:100%;${fit}"></picture>`;
+  // Non-hero stills are decorative: they carry no src until site.js wakes them after `load` (data-lz), so the
+  // ones that sit near the first screen do not compete with the hero/LCP for bandwidth on a slow phone.
+  const lz = !eager;
+  return `<picture ${attrs} data-still="${name}"${lz ? ' data-lz' : ''} style="${esc(style || '')};display:block">`
+    + `<source type="image/avif" ${lz ? '' : `srcset="${STILL}${name}-360.avif 360w, ${STILL}${name}.avif 720w" `}sizes="${sizes}">`
+    + `<img src="${lz ? BLANK : `${STILL}${name}.webp`}"${lz ? '' : ` srcset="${STILL}${name}-360.webp 360w, ${STILL}${name}.webp 720w"`} sizes="${sizes}" width="720" height="1000" alt="${esc(alt || '')}" decoding="async" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} style="display:block;width:100%;height:100%;${fit}"></picture>`;
 }
 
 function shot(c, { phone, w, fill }) {
@@ -121,6 +126,7 @@ function rewrite(htmlStr, { tree, page, alt }) {
       const pose = m.getAttribute('pose') || 'idle', theme = m.getAttribute('theme') || 'dark';
       m.setAttribute('poster', (theme === 'light' ? 'l' : 'd') + '-' + (POSTER[pose] || 'd-idle').slice(2));
       m.setAttribute('aria-hidden', 'true');
+      if (m.closest('#top')) m.setAttribute('eager', ''); // hero still = LCP: eager + high priority (preloaded in <head>)
       m.removeAttribute('data-w');
     }
   }
@@ -296,7 +302,13 @@ for (const page of PAGES) {
 
   const critical = minCss(fontsCss) + minCss(base) + minCss(v3Css) + hovCss;
   const scripts = [GTM, GTAG, BOOT];
-  const preFonts = page.lang === 'en' ? ['/assets/fonts/onest-latin.woff2'] : ['/assets/fonts/onest-cyrillic.woff2', '/assets/fonts/onest-latin.woff2'];
+  // LCP = the hero still: desktop (poster of the live mascot, built by iu-mascot.js) and phone (<picture> in the markup)
+  const dPoster = (dHtml.match(/<iu-mascot[^>]*\beager\b[^>]*>/) || [''])[0].match(/poster="([^"]+)"/);
+  const heroLinks = [
+    dPoster ? `<link rel="preload" as="image" type="image/avif" imagesrcset="/assets/img/unit/${dPoster[1]}-360.avif 360w, /assets/img/unit/${dPoster[1]}.avif 720w" imagesizes="560px" media="(min-width: 820px)" fetchpriority="high">` : '',
+    mHtml.includes('data-hero-static') ? heroPreload(mHtml.slice(mHtml.indexOf('data-hero-static')), { media: '(max-width: 819.98px)' }) : '',
+  ].filter(Boolean).join('\n');
+  const preFonts = page.lang === 'en' ? ['/assets/fonts/onest-latin.woff2'] : ['/assets/fonts/onest-cyrillic.woff2'] /* latin (digits, punctuation) loads on demand: fewer bytes ahead of first paint */;
   const out = `<!DOCTYPE html>
 <html lang="${page.lang}">
 <head>

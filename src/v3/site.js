@@ -13,13 +13,19 @@ const $$ = (s, r) => Array.from((r || d).querySelectorAll(s));
 const idle = (fn, t = 2000) => (w.requestIdleCallback ? requestIdleCallback(fn, { timeout: t }) : setTimeout(fn, 200));
 
 /* ------------------------------------------------------------------ stills (<picture data-still>) */
-function setStill(el, name) {
-  if (!el || el.getAttribute('data-still') === name) return;
-  el.setAttribute('data-still', name);
+function setStill(el, name, force) {
+  if (!el || (!force && el.getAttribute('data-still') === name)) return;
+  el.setAttribute('data-still', name); el.removeAttribute('data-lz');
   const src = el.querySelector('source'), img = el.querySelector('img');
   if (src) src.srcset = `${STILLS}${name}-360.avif 360w, ${STILLS}${name}.avif 720w`;
   if (img) { img.srcset = `${STILLS}${name}-360.webp 360w, ${STILLS}${name}.webp 720w`; img.src = `${STILLS}${name}.webp`; }
 }
+
+// Decorative stills ship without src (data-lz): wake them once the page has loaded, so the hero still and the fonts
+// own the network until the first paint is done. They stay loading="lazy", so only the ones near the viewport fetch.
+const wakeStills = () => $$('picture[data-lz]').forEach(p => setStill(p, p.getAttribute('data-still'), true));
+const wakeLater = () => setTimeout(() => idle(wakeStills, 800), 300); // after load + a beat: the first paint owns the network
+if (d.readyState === 'complete') wakeLater(); else w.addEventListener('load', wakeLater, { once: true });
 
 /* ------------------------------------------------------------------ live mascot (lazy) */
 let mascotP = null;
