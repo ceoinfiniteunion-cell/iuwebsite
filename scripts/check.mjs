@@ -111,7 +111,8 @@ for (const p of pages) {
     if (p.path !== '/' && p.path !== '/en/' && !types.includes('BreadcrumbList')) err(f, 'no BreadcrumbList');
   }
   // FAQ JSON-LD must mirror visible FAQ
-  const faqVisible = root.querySelectorAll('main details summary').length;
+  // v3 home = two trees (desktop / phone) with different questions: unique questions of the page, footer accordions aside
+  const faqVisible = new Set(root.querySelectorAll('details summary').filter(s => !s.closest('footer')).map(s => s.text.replace(/\s+/g, ' ').replace(/\s*[+×]\s*$/, '').trim())).size;
   const faqLd = (html.match(/"@type": "Question"/g) || []).length;
   if (faqVisible !== faqLd) err(f, `FAQ JSON-LD (${faqLd}) != visible FAQ (${faqVisible}) — run npm run build`);
   if (/\{\{|\}\}/.test(html.replace(/<style>[\s\S]*?<\/style>/g, '').replace(/<script>[\s\S]*?<\/script>/g, ''))) err(f, 'template braces {{ }} left in output (markup or JSON-LD)');

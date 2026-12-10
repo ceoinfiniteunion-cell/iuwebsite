@@ -96,7 +96,7 @@ const siteCssName = `site.${hash(siteCss)}.css`;
 fs.writeFileSync(path.join('assets/css', siteCssName), siteCss);
 
 // 3D bundle: design modules + three r185 + Draco, copied into a content-hashed directory
-const files3d = ['iu-snake.js', 'iu-glyph.js'];
+const files3d = ['iu-snake.js', 'iu-glyph.js', 'iu-mascot.js'];
 const src3d = f => fs.existsSync(path.join('src/3d', f)) ? path.join('src/3d', f) : path.join(DESIGN, f);
 const h3d = hash(files3d.map(f => read(src3d(f))).join('') + read(path.join(DESIGN, 'vendor/three.module.min.js')));
 const dir3d = `assets/3d/${h3d}`;

@@ -118,6 +118,9 @@ if (run('responsive')) {
           if (touch) {
             for (const el of document.querySelectorAll('a[href],button,input:not([type=hidden]),select,textarea,summary')) {
               if (!vis(el) || el.classList.contains('iu-skip')) continue;
+              // WCAG 2.5.8 "inline" exception: a link inside a sentence is sized by the line of text around it
+              if (el.tagName === 'A' && getComputedStyle(el).display === 'inline' && el.parentElement && /^(P|LI|DD|TD|SPAN|FIGCAPTION|BLOCKQUOTE)$/.test(el.parentElement.tagName)
+                && el.parentElement.textContent.trim().length > el.textContent.trim().length + 12) continue;
               const b = el.getBoundingClientRect();
               const af = getComputedStyle(el, '::after');
               let w = b.width, h = b.height;
@@ -170,9 +173,14 @@ if (run('responsive')) {
     const ctx = await eng.newContext({ ...devices[dev] });
     await ctx.route(/googletagmanager|google-analytics|doubleclick|res\.cloudinary|sentry/, r => r.abort());
     const page = await ctx.newPage();
-    const errs = [];
+    const errs = [], pending = new Set();
     page.on('pageerror', e => errs.push(e.message));
-    await page.goto(BASE + p + '?static=1');
+    page.on('request', r => pending.add(r)); page.on('requestfinished', r => pending.delete(r)); page.on('requestfailed', r => pending.delete(r));
+    try { await page.goto(BASE + p + '?static=1'); }
+    catch (e) {
+      fail('responsive', `${p} @${dev}: load timeout, pending: ${[...pending].map(r => r.url().replace(BASE, '')).join(', ').slice(0, 300)}`);
+      await ctx.close(); continue;
+    }
     const ov = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
     if (ov > 0) fail('responsive', `${p} @${dev}: horizontal scroll ${ov}px`);
     if (errs.length) fail('responsive', `${p} @${dev}: ${errs[0]}`);

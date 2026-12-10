@@ -32,3 +32,6 @@ design/assets/shot-gym4fit.png
 # new design drop (source only, never committed/deployed — synced into design/)
 assets/Редизайн Infinite Union с 3D 2/
 _preview/
+
+# Redesign v3 mockups (source of truth, never built or published)
+docs/UI mockups*/
