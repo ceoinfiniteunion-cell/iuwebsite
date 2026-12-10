@@ -1,0 +1,74 @@
+/* Redesign v3 — page-level rules on top of the prototype's inline styles (design/v3). Inlined as critical CSS. */
+/* metric-matched fallback while Onest loads (font-display: swap) → no layout shift on swap */
+@font-face { font-family: 'Onest Fallback'; src: local('Arial'), local('Helvetica'); size-adjust: 104%; ascent-override: 95%; descent-override: 25%; line-gap-override: 0%; }
+
+/* two designs, one page: desktop tree ≥ 820px, phone tree < 820px (prototype breakpoint: innerWidth < 820) */
+@media (max-width: 819.98px) { [data-wide] { display: none !important; } body { background: #000 !important; } }
+@media (min-width: 820px) { [data-narrow] { display: none !important; } }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { overflow-x: clip; }
+html.iu-lock, html.iu-lock body { overflow: hidden; overscroll-behavior: none; }
+[hidden] { display: none !important; }
+
+/* scroll reveal (prototype: opacity 0 + translateY → in). The first screen is never hidden (LCP, CLS). */
+html.js [data-v3] [data-reveal]:not(.in) { opacity: 0; transform: translateY(36px); }
+html.js [data-v3="m"] [data-reveal]:not(.in) { transform: translateY(24px); }
+html.js [data-v3] [data-reveal] { transition: opacity .9s cubic-bezier(.2, .7, .2, 1), transform .9s cubic-bezier(.2, .7, .2, 1); }
+html.js [data-v3="m"] [data-reveal] { transition-duration: .8s; }
+html.js #top [data-reveal], html.js #m-top [data-reveal] { opacity: 1; transform: none; }
+
+/* process steps: the prototype dims steps below the reading line to 0.35 opacity — that drops body text and the red
+   numbers under WCAG AA contrast. Here the rail fill + a slide-in of the step number carry the progress instead. */
+[data-pstep] > :first-child { transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+html.js [data-pstep]:not(.on) > :first-child { transform: translateX(-10px); }
+
+/* forms */
+.iu-hp { position: absolute !important; left: -9999px !important; width: 1px !important; height: 1px !important; opacity: 0 !important; }
+.iu-err { display: block; margin: 6px 2px 0; color: #ff6b5e; font: 500 13px/1.35 Onest, 'Onest Fallback', sans-serif; }
+[data-v3] [aria-invalid="true"] { border-color: #ff3b30 !important; }
+/* iOS zoom guard (fields ≥ 16px) is applied at build time by render-v3: a blanket 16px here would shrink the prototype's 18px fields */
+.iu-toast { position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom)); z-index: 9999; max-width: min(92vw, 460px); padding: 14px 18px; border-radius: 14px; background: #1c1c1e; color: #f3eeeb; font: 400 14px/1.45 Onest, 'Onest Fallback', sans-serif; box-shadow: 0 18px 50px rgba(0, 0, 0, .5); transform: translate(-50%, 160%); transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
+.iu-toast.on { transform: translate(-50%, 0); }
+.iu-toast b { display: block; margin-bottom: 2px; }
+.iu-toast a { color: #ff3b30; text-decoration: underline; }
+
+/* skip link + focus ring */
+.iu-skip { position: absolute; left: 12px; top: -60px; z-index: 10000; padding: 12px 16px; border-radius: 10px; background: #d40000; color: #fff; font: 600 14px/1 Onest, 'Onest Fallback', sans-serif; text-decoration: none; }
+.iu-skip:focus { top: 12px; }
+[data-v3] a:focus-visible, [data-v3] button:focus-visible, [data-v3] summary:focus-visible, [data-v3] input:focus-visible, [data-v3] select:focus-visible { outline: 2px solid #ff3b30; outline-offset: 3px; }
+
+/* phone: fixed UI above the home indicator, full-height sections without the iOS toolbar jump */
+@media (max-width: 819.98px) {
+  [data-v3="m"] [data-bar], [data-v3="m"] [data-fab] { margin-bottom: env(safe-area-inset-bottom); }
+  [data-v3="m"] header { padding-top: env(safe-area-inset-top); }
+  [data-v3="m"] [data-menu] { overscroll-behavior: contain; }
+}
+@supports (height: 100svh) { [data-v3="d"] #top { min-height: 100svh !important; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html.js [data-v3] [data-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
+  [data-v3] *, [data-v3] *::before, [data-v3] *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+  html { scroll-behavior: auto !important; }
+}
+
+/* touch widths (tablets, phones in landscape) show the desktop tree: every control gets a ≥ 44px hit area
+   without changing the layout (invisible centred ::after). Elements the prototype positions itself are left alone. */
+@media (max-width: 1279.98px), (pointer: coarse) {
+  [data-v3="d"] :is(a[href], button, summary):not([style*="position: absolute"]):not([style*="position: fixed"]):not([style*="position: sticky"]) { position: relative; }
+  [data-v3="d"] :is(a[href], button, summary)::after { content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: max(100%, 44px); transform: translate(-50%, -50%); }
+}
+
+/* short phones (browser chrome eats the viewport: 390×664 on iPhone 14 Safari): the mascot stage gives up height so
+   both hero CTAs stay on the first screen. 476px = the rest of the hero; at the design height (844) this stays 310px. */
+[data-v3="m"] [data-hero-stage] { min-height: clamp(180px, calc(100vh - 476px), 310px) !important; }
+@supports (height: 100svh) { [data-v3="m"] [data-hero-stage] { min-height: clamp(180px, calc(100svh - 476px), 310px) !important; } }
+
+/* same ≥ 44px hit area for the chrome of every v3 page (header / nav / footer, both trees, inner pages too).
+   :where() keeps specificity at zero: component classes and the prototype's inline styles always win. */
+@media (max-width: 1279.98px), (pointer: coarse) {
+  :where(header, footer, nav) :where(a[href], button, summary):where(:not(.v-card)) { position: relative; }
+  :where(header, footer, nav) :where(a[href], button, summary):where(:not(.v-card))::after { content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: max(100%, 44px); transform: translate(-50%, -50%); }
+}
+
+/* phone menu on short screens (landscape, SE): the list scrolls inside the dialog */
+[data-v3="m"] [data-menu] { overflow-y: auto; }

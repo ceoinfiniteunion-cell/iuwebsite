@@ -9,7 +9,7 @@
     "lint": "npm run lint:html && npm run lint:css && npm run lint:js",
     "lhci": "lhci autorun",
     "start": "npx serve . -p ${PORT:-3000} -c serve.json",
-    "build": "node scripts/render-design.mjs && node scripts/sitemap.mjs",
+    "build": "node scripts/render-design.mjs && node scripts/render-v3.mjs && node scripts/render-v3-pages.mjs && node scripts/sitemap.mjs",
     "test:e2e": "playwright test",
     "test:e2e:ui": "playwright test --ui",
     "build:sitemap": "node scripts/sitemap.mjs",
@@ -17,10 +17,11 @@
     "check": "node scripts/check.mjs --lighthouse",
     "build:site": "node scripts/build-site.mjs",
     "design:content": "node scripts/design-content.mjs",
-    "build:fast": "node scripts/render-design.mjs --no-capture && node scripts/sitemap.mjs",
+    "build:fast": "node scripts/render-design.mjs --no-capture && node scripts/render-v3.mjs --no-capture && node scripts/render-v3-pages.mjs && node scripts/sitemap.mjs",
     "build:stills": "node scripts/render-3d-stills.mjs",
     "visual": "node scripts/visual-diff.mjs",
-    "qa": "node scripts/qa.mjs"
+    "qa": "node scripts/qa.mjs",
+    "visual:v3": "node scripts/v3-diff.mjs"
   },
   "devDependencies": {
     "@html-eslint/eslint-plugin": "^0.63.0",
