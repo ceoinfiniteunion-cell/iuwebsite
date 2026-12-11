@@ -29,9 +29,10 @@ const ANALYTICS = /googletagmanager|google-analytics|doubleclick|googleadservice
 const slug = p => (p.replace(/^\/|\/$/g, '').replace(/[^a-z0-9]+/gi, '-') || 'home');
 const med = a => { const s = [...a].sort((x, y) => x - y); return s[s.length >> 1]; };
 fs.mkdirSync(path.join(OUT, 'film'), { recursive: true });
-const site = await startPerfServer(process.cwd());
-const BASE = `http://127.0.0.1:${site.port}`;
-const save = (f, d) => fs.writeFileSync(path.join(OUT, f), JSON.stringify(d, null, 1));
+// --base=https://… measures a deployed site instead of the local prod-like server
+const site = arg('base') ? null : await startPerfServer(process.cwd());
+const BASE = arg('base') ? arg('base').replace(/\/$/, '') : `http://127.0.0.1:${site.port}`;
+const save = (f, d) => fs.writeFileSync(path.join(OUT, f), JSON.stringify(d, null, 1) + '\n');
 const load = f => { try { return JSON.parse(fs.readFileSync(path.join(OUT, f), 'utf8')); } catch { return null; } };
 
 /* ------------------------------------------------------------------ Lighthouse */
@@ -272,6 +273,6 @@ try {
   if (ONLY.has('lh')) await runLighthouse();
   if (ONLY.has('film')) await runFilm();
   if (ONLY.has('inp')) await runInp();
-} finally { site.close(); }
+} finally { site?.close(); }
 fs.rmSync(path.join(OUT, 'film', '.frames'), { recursive: true, force: true });
 console.log('perf-audit →', OUT);
