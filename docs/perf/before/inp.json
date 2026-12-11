@@ -1,0 +1,218 @@
+{
+ "mobile /": {
+  "menu-open": 48,
+  "menu-close": 40,
+  "faq": 32,
+  "form-type": 0,
+  "chip": 40,
+  "cta": "n/a",
+  "lang": 0,
+  "max": 48
+ },
+ "desktop /": {
+  "faq": 104,
+  "form-type": 32,
+  "chip": "n/a",
+  "cta": 360,
+  "lang": 0,
+  "max": 360
+ },
+ "mobile /services/websites/": {
+  "menu-open": 40,
+  "menu-close": 40,
+  "faq": 48,
+  "form-type": 16,
+  "chip": "n/a",
+  "cta": 352,
+  "lang": 0,
+  "max": 352
+ },
+ "desktop /services/websites/": {
+  "faq": 56,
+  "form-type": 24,
+  "chip": "n/a",
+  "cta": 120,
+  "lang": 0,
+  "max": 120
+ },
+ "mobile /pricing/": {
+  "menu-open": 32,
+  "menu-close": 32,
+  "faq": 32,
+  "form-type": 16,
+  "chip": "n/a",
+  "cta": 32,
+  "lang": 0,
+  "max": 32
+ },
+ "desktop /pricing/": {
+  "faq": 56,
+  "form-type": 24,
+  "chip": "n/a",
+  "cta": 112,
+  "lang": 0,
+  "max": 112
+ },
+ "mobile /portfolio/": {
+  "menu-open": 32,
+  "menu-close": 40,
+  "faq": 32,
+  "form-type": 16,
+  "chip": "n/a",
+  "cta": 32,
+  "lang": 0,
+  "max": 40
+ },
+ "desktop /portfolio/": {
+  "faq": "n/a",
+  "form-type": 24,
+  "chip": "n/a",
+  "cta": 120,
+  "lang": 0,
+  "max": 120
+ },
+ "mobile /blog/": {
+  "menu-open": 32,
+  "menu-close": 32,
+  "faq": 32,
+  "form-type": 16,
+  "chip": "n/a",
+  "cta": 416,
+  "lang": 0,
+  "max": 416
+ },
+ "desktop /blog/": {
+  "faq": "n/a",
+  "form-type": 16,
+  "chip": "n/a",
+  "cta": 232,
+  "lang": 0,
+  "max": 232
+ },
+ "mobile /blog/skilky-koshtuye-sayt-2026/": {
+  "menu-open": 32,
+  "menu-close": 32,
+  "faq": 32,
+  "form-type": 16,
+  "chip": "n/a",
+  "cta": "n/a",
+  "lang": 0,
+  "max": 32
+ },
+ "desktop /blog/skilky-koshtuye-sayt-2026/": {
+  "faq": "n/a",
+  "form-type": 16,
+  "chip": "n/a",
+  "cta": "n/a",
+  "lang": 0,
+  "max": 16
+ },
+ "mobile /services/privacy/": {
+  "menu-open": 40,
+  "menu-close": 32,
+  "faq": 32,
+  "form-type": 16,
+  "chip": "n/a",
+  "cta": "n/a",
+  "lang": 0,
+  "max": 40
+ },
+ "desktop /services/privacy/": {
+  "faq": "n/a",
+  "form-type": 24,
+  "chip": "n/a",
+  "cta": "n/a",
+  "lang": 0,
+  "max": 24
+ },
+ "mobile /en/": {
+  "menu-open": 32,
+  "menu-close": 32,
+  "faq": 32,
+  "form-type": 16,
+  "chip": 32,
+  "cta": "n/a",
+  "lang": 384,
+  "max": 384
+ },
+ "desktop /en/": {
+  "faq": 40,
+  "form-type": 16,
+  "chip": "n/a",
+  "cta": 24,
+  "lang": 32,
+  "max": 40
+ },
+ "mobile /en/services/websites/": {
+  "menu-open": 40,
+  "menu-close": 32,
+  "faq": 32,
+  "form-type": 16,
+  "chip": "n/a",
+  "cta": 32,
+  "lang": 224,
+  "max": 224
+ },
+ "desktop /en/services/websites/": {
+  "faq": 40,
+  "form-type": 24,
+  "chip": "n/a",
+  "cta": 176,
+  "lang": 16,
+  "max": 176
+ },
+ "mobile /en/pricing/": {
+  "menu-open": 24,
+  "menu-close": 32,
+  "faq": 32,
+  "form-type": 16,
+  "chip": "n/a",
+  "cta": 32,
+  "lang": 40,
+  "max": 40
+ },
+ "desktop /en/pricing/": {
+  "faq": 56,
+  "form-type": 16,
+  "chip": "n/a",
+  "cta": 136,
+  "lang": 40,
+  "max": 136
+ },
+ "mobile /en/portfolio/": {
+  "menu-open": 32,
+  "menu-close": 32,
+  "faq": 32,
+  "form-type": 16,
+  "chip": "n/a",
+  "cta": 32,
+  "lang": 1656,
+  "max": 1656
+ },
+ "desktop /en/portfolio/": {
+  "faq": "n/a",
+  "form-type": 16,
+  "chip": "n/a",
+  "cta": 240,
+  "lang": 16,
+  "max": 240
+ },
+ "mobile /en/services/privacy/": {
+  "menu-open": 32,
+  "menu-close": 40,
+  "faq": 32,
+  "form-type": 16,
+  "chip": "n/a",
+  "cta": "n/a",
+  "lang": 32,
+  "max": 40
+ },
+ "desktop /en/services/privacy/": {
+  "faq": "n/a",
+  "form-type": 24,
+  "chip": "n/a",
+  "cta": "n/a",
+  "lang": 16,
+  "max": 24
+ }
+}

@@ -1,0 +1,4062 @@
+{
+ "slow4g /": {
+  "page": "/",
+  "profile": "slow4g",
+  "strip": "film/slow4g-home.jpg",
+  "firstPaint": 2100,
+  "h1Ready": 2300,
+  "stageReady": 2300,
+  "heroReady": 2300,
+  "viewReady": 2300,
+  "blankStage": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900,
+   1000,
+   1100,
+   1200,
+   1300,
+   1400,
+   1500,
+   1600,
+   1700,
+   1800,
+   1900,
+   2000
+  ],
+  "stageTag": "picture",
+  "flashes": {
+   "h1": 0,
+   "stage": 0
+  },
+  "lcp": {
+   "t": 692,
+   "size": 69440,
+   "url": "d-idle.avif",
+   "el": "IMG "
+  },
+  "cls": 0,
+  "shifts": [],
+  "longTasks": {
+   "n": 3,
+   "max": 228,
+   "afterLoad": 0
+  },
+  "fonts": 1191,
+  "dcl": 663,
+  "load": 1118,
+  "renderBlocking": [],
+  "weightLoad": {
+   "html": 17.5,
+   "total": 137.2,
+   "font": 88.5,
+   "img": 22,
+   "js": 9.1
+  },
+  "weight6s": {
+   "html": 17.5,
+   "total": 178.4,
+   "font": 88.5,
+   "img": 63.2,
+   "js": 9.1
+  },
+  "analytics": [
+   {
+    "url": "www.googletagmanager.com/gtm.js",
+    "t": 1198
+   }
+  ],
+  "waterfall": [
+   {
+    "s": 0,
+    "e": 256,
+    "kb": 17.5,
+    "prio": "VeryHigh",
+    "type": "html",
+    "url": "/"
+   },
+   {
+    "s": 230,
+    "e": 548,
+    "kb": 15.6,
+    "prio": "High",
+    "type": "font",
+    "url": "/assets/fonts/onest-cyrillic.woff2"
+   },
+   {
+    "s": 276,
+    "e": 645,
+    "kb": 22,
+    "prio": "High",
+    "type": "img",
+    "url": "/assets/img/unit/d-idle.avif"
+   },
+   {
+    "s": 297,
+    "e": 592,
+    "kb": 9.1,
+    "prio": "High",
+    "type": "js",
+    "url": "/assets/js/v3.uk.e394586ff2.js"
+   },
+   {
+    "s": 397,
+    "e": 1111,
+    "kb": 33.2,
+    "prio": "VeryHigh",
+    "type": "font",
+    "url": "/assets/fonts/onest-latin.woff2"
+   },
+   {
+    "s": 398,
+    "e": 1104,
+    "kb": 30.8,
+    "prio": "VeryHigh",
+    "type": "font",
+    "url": "/assets/fonts/jbm-latin.woff2"
+   },
+   {
+    "s": 420,
+    "e": 880,
+    "kb": 8.9,
+    "prio": "VeryHigh",
+    "type": "font",
+    "url": "/assets/fonts/jbm-cyrillic.woff2"
+   },
+   {
+    "s": 566,
+    "e": 627,
+    "kb": 0,
+    "prio": "Low",
+    "type": "img",
+    "url": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+   },
+   {
+    "s": 1420,
+    "e": 1801,
+    "kb": 22.1,
+    "prio": "Low",
+    "type": "img",
+    "url": "/assets/img/unit/d-wave.avif"
+   },
+   {
+    "s": 1420,
+    "e": 1726,
+    "kb": 9.1,
+    "prio": "Low",
+    "type": "img",
+    "url": "/assets/img/unit/l-srv1-360.avif"
+   },
+   {
+    "s": 1420,
+    "e": 1734,
+    "kb": 9.9,
+    "prio": "Low",
+    "type": "img",
+    "url": "/assets/img/unit/d-think-360.avif"
+   }
+  ],
+  "firstFrameOffset": 3,
+  "html": "js"
+ },
+ "fast3g /": {
+  "page": "/",
+  "profile": "fast3g",
+  "strip": "film/fast3g-home.jpg",
+  "firstPaint": 2900,
+  "h1Ready": 3100,
+  "stageReady": 3100,
+  "heroReady": 3100,
+  "viewReady": 3100,
+  "blankStage": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900,
+   1000,
+   1100,
+   1200,
+   1300,
+   1400,
+   1500,
+   1600,
+   1700,
+   1800,
+   1900,
+   2000,
+   2100,
+   2200,
+   2300,
+   2400,
+   2500,
+   2600,
+   2700,
+   2800
+  ],
+  "stageTag": "picture",
+  "flashes": {
+   "h1": 0,
+   "stage": 0
+  },
+  "lcp": {
+   "t": 1508,
+   "size": 69440,
+   "url": "d-idle.avif",
+   "el": "IMG "
+  },
+  "cls": 0,
+  "shifts": [],
+  "longTasks": {
+   "n": 4,
+   "max": 227,
+   "afterLoad": 0
+  },
+  "fonts": 2062,
+  "dcl": 1471,
+  "load": 1951,
+  "renderBlocking": [],
+  "weightLoad": {
+   "html": 17.5,
+   "total": 137.2,
+   "font": 88.5,
+   "img": 22,
+   "js": 9.1
+  },
+  "weight6s": {
+   "html": 17.5,
+   "total": 217.8,
+   "font": 88.5,
+   "img": 102.6,
+   "js": 9.1
+  },
+  "analytics": [
+   {
+    "url": "www.googletagmanager.com/gtm.js",
+    "t": 2068
+   }
+  ],
+  "waterfall": [
+   {
+    "s": 0,
+    "e": 660,
+    "kb": 17.5,
+    "prio": "VeryHigh",
+    "type": "html",
+    "url": "/"
+   },
+   {
+    "s": 609,
+    "e": 1361,
+    "kb": 15.6,
+    "prio": "High",
+    "type": "font",
+    "url": "/assets/fonts/onest-cyrillic.woff2"
+   },
+   {
+    "s": 651,
+    "e": 1461,
+    "kb": 22,
+    "prio": "High",
+    "type": "img",
+    "url": "/assets/img/unit/d-idle.avif"
+   },
+   {
+    "s": 670,
+    "e": 1394,
+    "kb": 9.1,
+    "prio": "High",
+    "type": "js",
+    "url": "/assets/js/v3.uk.e394586ff2.js"
+   },
+   {
+    "s": 763,
+    "e": 1945,
+    "kb": 33.2,
+    "prio": "VeryHigh",
+    "type": "font",
+    "url": "/assets/fonts/onest-latin.woff2"
+   },
+   {
+    "s": 763,
+    "e": 1936,
+    "kb": 30.8,
+    "prio": "VeryHigh",
+    "type": "font",
+    "url": "/assets/fonts/jbm-latin.woff2"
+   },
+   {
+    "s": 774,
+    "e": 1686,
+    "kb": 8.9,
+    "prio": "VeryHigh",
+    "type": "font",
+    "url": "/assets/fonts/jbm-cyrillic.woff2"
+   },
+   {
+    "s": 942,
+    "e": 951,
+    "kb": 0,
+    "prio": "Low",
+    "type": "img",
+    "url": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+   },
+   {
+    "s": 2254,
+    "e": 3243,
+    "kb": 22.1,
+    "prio": "Low",
+    "type": "img",
+    "url": "/assets/img/unit/d-wave.avif"
+   },
+   {
+    "s": 2254,
+    "e": 3136,
+    "kb": 9.1,
+    "prio": "Low",
+    "type": "img",
+    "url": "/assets/img/unit/l-srv1-360.avif"
+   },
+   {
+    "s": 2254,
+    "e": 3144,
+    "kb": 9.9,
+    "prio": "Low",
+    "type": "img",
+    "url": "/assets/img/unit/d-think-360.avif"
+   },
+   {
+    "s": 2255,
+    "e": 3152,
+    "kb": 9.8,
+    "prio": "Low",
+    "type": "img",
+    "url": "/assets/img/unit/d-present-360.avif"
+   },
+   {
+    "s": 2256,
+    "e": 3161,
+    "kb": 9.3,
+    "prio": "Low",
+    "type": "img",
+    "url": "/assets/img/unit/d-type-360.avif"
+   },
+   {
+    "s": 2256,
+    "e": 3169,
+    "kb": 10.1,
+    "prio": "Low",
+    "type": "img",
+    "url": "/assets/img/unit/d-cheer-360.avif"
+   },
+   {
+    "s": 2256,
+    "e": 3768,
+    "kb": 10.3,
+    "prio": "Low",
+    "type": "img",
+    "url": "/assets/img/unit/d-wave-360.avif"
+   }
+  ],
+  "firstFrameOffset": 5,
+  "html": "js"
+ },
+ "slow4g /services/websites/": {
+  "page": "/services/websites/",
+  "profile": "slow4g",
+  "strip": "film/slow4g-services-websites.jpg",
+  "firstPaint": 600,
+  "h1Ready": 700,
+  "stageReady": 700,
+  "heroReady": 700,
+  "viewReady": 700,
+  "blankStage": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600
+  ],
+  "stageTag": "picture",
+  "flashes": {
+   "h1": 0,
+   "stage": 0
+  },
+  "lcp": {
+   "t": 652,
+   "size": 69440,
+   "url": "d-type.avif",
+   "el": "IMG "
+  },
+  "cls": 0.0003,
+  "shifts": [
+   {
+    "t": 859,
+    "v": 0.0003,
+    "src": "LI."
+   }
+  ],
+  "longTasks": {
+   "n": 3,
+   "max": 184,
+   "afterLoad": 0
+  },
+  "fonts": 1167,
+  "dcl": 646,
+  "load": 1083,
+  "renderBlocking": [],
+  "weightLoad": {
+   "html": 16.2,
+   "total": 135.2,
+   "font": 88.5,
+   "img": 20.8,
+   "js": 9.6
+  },
+  "weight6s": {
+   "html": 16.2,
+   "total": 157.3,
+   "font": 88.5,
+   "img": 43,
+   "js": 9.6
+  },
+  "analytics": [
+   {
+    "url": "www.googletagmanager.com/gtm.js",
+    "t": 1172
+   }
+  ],
+  "waterfall": [
+   {
+    "s": 0,
+    "e": 244,
+    "kb": 16.2,
+    "prio": "VeryHigh",
+    "type": "html",
+    "url": "/services/websites/"
+   },
+   {
+    "s": 184,
+    "e": 475,
+    "kb": 15.6,
+    "prio": "High",
+    "type": "font",
+    "url": "/assets/fonts/onest-cyrillic.woff2"
+   },
+   {
+    "s": 223,
+    "e": 580,
+    "kb": 20.8,
+    "prio": "High",
+    "type": "img",
+    "url": "/assets/img/unit/d-type.avif"
+   },
+   {
+    "s": 245,
+    "e": 528,
+    "kb": 9.6,
+    "prio": "High",
+    "type": "js",
+    "url": "/assets/js/v3p.5e176e1876.js"
+   },
+   {
+    "s": 355,
+    "e": 1046,
+    "kb": 33.2,
+    "prio": "VeryHigh",
+    "type": "font",
+    "url": "/assets/fonts/onest-latin.woff2"
+   },
+   {
+    "s": 356,
+    "e": 1039,
+    "kb": 30.8,
+    "prio": "VeryHigh",
+    "type": "font",
+    "url": "/assets/fonts/jbm-latin.woff2"
+   },
+   {
+    "s": 364,
+    "e": 814,
+    "kb": 8.9,
+    "prio": "VeryHigh",
+    "type": "font",
+    "url": "/assets/fonts/jbm-cyrillic.woff2"
+   },
+   {
+    "s": 504,
+    "e": 630,
+    "kb": 0,
+    "prio": "Low",
+    "type": "img",
+    "url": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+   },
+   {
+    "s": 1385,
+    "e": 1653,
+    "kb": 22.1,
+    "prio": "Low",
+    "type": "img",
+    "url": "/assets/img/unit/d-wave.avif"
+   }
+  ],
+  "firstFrameOffset": 13,
+  "html": "js"
+ },
+ "fast3g /services/websites/": {
+  "page": "/services/websites/",
+  "profile": "fast3g",
+  "strip": "film/fast3g-services-websites.jpg",
+  "firstPaint": 1100,
+  "h1Ready": 1700,
+  "stageReady": 1800,
+  "heroReady": 1800,
+  "viewReady": 1800,
+  "blankStage": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900,
+   1000,
+   1100,
+   1200,
+   1300,
+   1400,
+   1500,
+   1600,
+   1700
+  ],
+  "stageTag": "picture",
+  "flashes": {
+   "h1": 0,
+   "stage": 0
+  },
+  "lcp": {
+   "t": 1724,
+   "size": 69440,
+   "url": "d-type.avif",
+   "el": "IMG "
+  },
+  "cls": 0.0009,
+  "shifts": [
+   {
+    "t": 1631,
+    "v": 0.0006,
+    "src": "#text."
+   },
+   {
+    "t": 2030,
+    "v": 0.0003,
+    "src": "LI."
+   }
+  ],
+  "longTasks": {
+   "n": 5,
+   "max": 299,
+   "afterLoad": 0
+  },
+  "fonts": 2418,
+  "dcl": 1674,
+  "load": 2297,
+  "renderBlocking": [],
+  "weightLoad": {
+   "html": 16.2,
+   "total": 135.2,
+   "font": 88.5,
+   "img": 20.8,
+   "js": 9.6
+  },
+  "weight6s": {
+   "html": 16.2,
+   "total": 157.3,
+   "font": 88.5,
+   "img": 43,
+   "js": 9.6
+  },
+  "analytics": [
+   {
+    "url": "www.googletagmanager.com/gtm.js",
+    "t": 2424
+   }
+  ],
+  "waterfall": [
+   {
+    "s": 0,
+    "e": 670,
+    "kb": 16.2,
+    "prio": "VeryHigh",
+    "type": "html",
+    "url": "/services/websites/"
+   },
+   {
+    "s": 614,
+    "e": 1352,
+    "kb": 15.6,
+    "prio": "High",
+    "type": "font",
+    "url": "/assets/fonts/onest-cyrillic.woff2"
+   },
+   {
+    "s": 651,
+    "e": 1451,
+    "kb": 20.8,
+    "prio": "High",
+    "type": "img",
+    "url": "/assets/img/unit/d-type.avif"
+   },
+   {
+    "s": 673,
+    "e": 1394,
+    "kb": 9.6,
+    "prio": "High",
+    "type": "js",
+    "url": "/assets/js/v3p.5e176e1876.js"
+   },
+   {
+    "s": 801,
+    "e": 2227,
+    "kb": 33.2,
+    "prio": "VeryHigh",
+    "type": "font",
+    "url": "/assets/fonts/onest-latin.woff2"
+   },
+   {
+    "s": 802,
+    "e": 2218,
+    "kb": 30.8,
+    "prio": "VeryHigh",
+    "type": "font",
+    "url": "/assets/fonts/jbm-latin.woff2"
+   },
+   {
+    "s": 813,
+    "e": 1968,
+    "kb": 8.9,
+    "prio": "VeryHigh",
+    "type": "font",
+    "url": "/assets/fonts/jbm-cyrillic.woff2"
+   },
+   {
+    "s": 1047,
+    "e": 1047,
+    "kb": 0,
+    "prio": "Low",
+    "type": "img",
+    "url": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+   },
+   {
+    "s": 2598,
+    "e": 3301,
+    "kb": 22.1,
+    "prio": "Low",
+    "type": "img",
+    "url": "/assets/img/unit/d-wave.avif"
+   }
+  ],
+  "firstFrameOffset": 13,
+  "html": "js"
+ },
+ "slow4g /pricing/": {
+  "page": "/pricing/",
+  "profile": "slow4g",
+  "strip": "film/slow4g-pricing.jpg",
+  "firstPaint": 500,
+  "h1Ready": 1100,
+  "stageReady": 700,
+  "heroReady": 1100,
+  "viewReady": 1100,
+  "blankStage": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600
+  ],
+  "stageTag": "picture",
+  "flashes": {
+   "h1": 0,
+   "stage": 0
+  },
+  "lcp": {
+   "t": 620,
+   "size": 69440,
+   "url": "d-present.avif",
+   "el": "IMG "
+  },
+  "cls": 0.0001,
+  "shifts": [
+   {
+    "t": 795,
+    "v": 0.0001,
+    "src": "LI."
+   }
+  ],
+  "longTasks": {
+   "n": 1,
+   "max": 135,
+   "afterLoad": 0
+  },
+  "fonts": 1069,
+  "dcl": 558,
+  "load": 1021,
+  "renderBlocking": [],
+  "weightLoad": {
+   "html": 15.7,
+   "total": 134.9,
+   "font": 88.5,
+   "img": 21.1,
+   "js": 9.6
+  },
+  "weight6s": {
+   "html": 15.7,
+   "total": 157.1,
+   "font": 88.5,
+   "img": 43.2,
+   "js": 9.6
+  },
+  "analytics": [
+   {
+    "url": "www.googletagmanager.com/gtm.js",
+    "t": 1080
+   }
+  ],
+  "waterfall": [
+   {
+    "s": 0,
+    "e": 239,
+    "kb": 15.7,
+    "prio": "VeryHigh",
+    "type": "html",
+    "url": "/pricing/"
+   },
+   {
+    "s": 194,
+    "e": 499,
+    "kb": 15.6,
+    "prio": "High",
+    "type": "font",
+    "url": "/assets/fonts/onest-cyrillic.woff2"
+   },
+   {
+    "s": 233,
+    "e": 596,
+    "kb": 21,
+    "prio": "High",
+    "type": "img",
+    "url": "/assets/img/unit/d-present.avif"
+   },
+   {
+    "s": 249,
+    "e": 544,
+    "kb": 9.6,
+    "prio": "High",
+    "type": "js",
+    "url": "/assets/js/v3p.5e176e1876.js"
+   },
+   {
+    "s": 363,
+    "e": 994,
+    "kb": 33.2,
+    "prio": "VeryHigh",
+    "type": "font",
+    "url": "/assets/fonts/onest-latin.woff2"
+   },
+   {
+    "s": 363,
+    "e": 986,
+    "kb": 30.8,
+    "prio": "VeryHigh",
+    "type": "font",
+    "url": "/assets/fonts/jbm-latin.woff2"
+   },
+   {
+    "s": 372,
+    "e": 761,
+    "kb": 8.9,
+    "prio": "VeryHigh",
+    "type": "font",
+    "url": "/assets/fonts/jbm-cyrillic.woff2"
+   },
+   {
+    "s": 454,
+    "e": 459,
+    "kb": 0,
+    "prio": "Low",
+    "type": "img",
+    "url": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+   },
+   {
+    "s": 1323,
+    "e": 1594,
+    "kb": 22.1,
+    "prio": "Low",
+    "type": "img",
+    "url": "/assets/img/unit/d-wave.avif"
+   }
+  ],
+  "firstFrameOffset": -8,
+  "html": "js"
+ },
+ "fast3g /pricing/": {
+  "page": "/pricing/",
+  "profile": "fast3g",
+  "strip": "film/fast3g-pricing.jpg",
+  "firstPaint": 1000,
+  "h1Ready": 2100,
+  "stageReady": 1500,
+  "heroReady": 2100,
+  "viewReady": 2100,
+  "blankStage": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900,
+   1000,
+   1100,
+   1200,
+   1300,
+   1400
+  ],
+  "stageTag": "picture",
+  "flashes": {
+   "h1": 0,
+   "stage": 0
+  },
+  "lcp": {
+   "t": 1484,
+   "size": 69440,
+   "url": "d-present.avif",
+   "el": "IMG "
+  },
+  "cls": 0.0366,
+  "shifts": [
+   {
+    "t": 1418,
+    "v": 0.0365,
+    "src": "DIV.v-hero-glow P.v-sub #text."
+   },
+   {
+    "t": 1733,
+    "v": 0.0001,
+    "src": "LI."
+   }
+  ],
+  "longTasks": {
+   "n": 3,
+   "max": 194,
+   "afterLoad": 0
+  },
+  "fonts": 2059,
+  "dcl": 1442,
+  "load": 1985,
+  "renderBlocking": [],
+  "weightLoad": {
+   "html": 15.7,
+   "total": 134.9,
+   "font": 88.5,
+   "img": 21.1,
+   "js": 9.6
+  },
+  "weight6s": {
+   "html": 15.7,
+   "total": 157.1,
+   "font": 88.5,
+   "img": 43.2,
+   "js": 9.6
+  },
+  "analytics": [
+   {
+    "url": "www.googletagmanager.com/gtm.js",
+    "t": 2065
+   }
+  ],
+  "waterfall": [
+   {
+    "s": 0,
+    "e": 659,
+    "kb": 15.7,
+    "prio": "VeryHigh",
+    "type": "html",
+    "url": "/pricing/"
+   },
+   {
+    "s": 614,
+    "e": 1352,
+    "kb": 15.6,
+    "prio": "High",
+    "type": "font",
+    "url": "/assets/fonts/onest-cyrillic.woff2"
+   },
+   {
+    "s": 652,
+    "e": 1452,
+    "kb": 21,
+    "prio": "High",
+    "type": "img",
+    "url": "/assets/img/unit/d-present.avif"
+   },
+   {
+    "s": 676,
+    "e": 1392,
+    "kb": 9.6,
+    "prio": "High",
+    "type": "js",
+    "url": "/assets/js/v3p.5e176e1876.js"
+   },
+   {
+    "s": 806,
+    "e": 1942,
+    "kb": 33.2,
+    "prio": "VeryHigh",
+    "type": "font",
+    "url": "/assets/fonts/onest-latin.woff2"
+   },
+   {
+    "s": 808,
+    "e": 1934,
+    "kb": 30.8,
+    "prio": "VeryHigh",
+    "type": "font",
+    "url": "/assets/fonts/jbm-latin.woff2"
+   },
+   {
+    "s": 823,
+    "e": 1684,
+    "kb": 8.9,
+    "prio": "VeryHigh",
+    "type": "font",
+    "url": "/assets/fonts/jbm-cyrillic.woff2"
+   },
+   {
+    "s": 941,
+    "e": 945,
+    "kb": 0,
+    "prio": "Low",
+    "type": "img",
+    "url": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+   },
+   {
+    "s": 2288,
+    "e": 2986,
+    "kb": 22.1,
+    "prio": "Low",
+    "type": "img",
+    "url": "/assets/img/unit/d-wave.avif"
+   }
+  ],
+  "firstFrameOffset": 0,
+  "html": "js"
+ },
+ "slow4g /portfolio/": {
+  "page": "/portfolio/",
+  "profile": "slow4g",
+  "strip": "film/slow4g-portfolio.jpg",
+  "firstPaint": 500,
+  "h1Ready": 1200,
+  "stageReady": 700,
+  "heroReady": 1200,
+  "viewReady": 1200,
+  "blankStage": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600
+  ],
+  "stageTag": "picture",
+  "flashes": {
+   "h1": 0,
+   "stage": 0
+  },
+  "lcp": {
+   "t": 476,
+   "size": 69629,
+   "url": "",
+   "el": "P Портфоліо веб-студії Infinite "
+  },
+  "cls": 0.0002,
+  "shifts": [
+   {
+    "t": 836,
+    "v": 0.0002,
+    "src": "LI."
+   },
+   {
+    "t": 1188,
+    "v": 0,
+    "src": "#text."
+   }
+  ],
+  "longTasks": {
+   "n": 2,
+   "max": 154,
+   "afterLoad": 0
+  },
+  "fonts": 1193,
+  "dcl": 648,
+  "load": 1145,
+  "renderBlocking": [],
+  "weightLoad": {
+   "html": 14.5,
+   "total": 156.3,
+   "font": 88.5,
+   "img": 43.6,
+   "js": 9.6
+  },
+  "weight6s": {
+   "html": 14.5,
+   "total": 178.4,
+   "font": 88.5,
+   "img": 65.8,
+   "js": 9.6
+  },
+  "analytics": [
+   {
+    "url": "www.googletagmanager.com/gtm.js",
+    "t": 1198
+   }
+  ],
+  "waterfall": [
+   {
+    "s": 0,
+    "e": 228,
+    "kb": 14.5,
+    "prio": "VeryHigh",
+    "type": "html",
+    "url": "/portfolio/"
+   },
+   {
+    "s": 186,
+    "e": 522,
+    "kb": 15.6,
+    "prio": "High",
+    "type": "font",
+    "url": "/assets/fonts/onest-cyrillic.woff2"
+   },
+   {
+    "s": 217,
+    "e": 597,
+    "kb": 22.1,
+    "prio": "High",
+    "type": "img",
+    "url": "/assets/img/unit/d-wave.avif"
+   },
+   {
+    "s": 235,
+    "e": 537,
+    "kb": 9.6,
+    "prio": "High",
+    "type": "js",
+    "url": "/assets/js/v3p.5e176e1876.js"
+   },
+   {
+    "s": 352,
+    "e": 1123,
+    "kb": 33.2,
+    "prio": "VeryHigh",
+    "type": "font",
+    "url": "/assets/fonts/onest-latin.woff2"
+   },
+   {
+    "s": 352,
+    "e": 1114,
+    "kb": 30.8,
+    "prio": "VeryHigh",
+    "type": "font",
+    "url": "/assets/fonts/jbm-latin.woff2"
+   },
+   {
+    "s": 359,
+    "e": 807,
+    "kb": 8.9,
+    "prio": "VeryHigh",
+    "type": "font",
+    "url": "/assets/fonts/jbm-cyrillic.woff2"
+   },
+   {
+    "s": 469,
+    "e": 474,
+    "kb": 0,
+    "prio": "Low",
+    "type": "img",
+    "url": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+   },
+   {
+    "s": 470,
+    "e": 1047,
+    "kb": 21.5,
+    "prio": "Low",
+    "type": "img",
+    "url": "/assets/img/portfolio/transferkharkiv-720.avif"
+   },
+   {
+    "s": 1446,
+    "e": 1722,
+    "kb": 22.1,
+    "prio": "Low",
+    "type": "img",
+    "url": "/assets/img/unit/d-wave.avif"
+   }
+  ],
+  "firstFrameOffset": 1,
+  "html": "js"
+ },
+ "fast3g /portfolio/": {
+  "page": "/portfolio/",
+  "profile": "fast3g",
+  "strip": "film/fast3g-portfolio.jpg",
+  "firstPaint": 1000,
+  "h1Ready": 2100,
+  "stageReady": 1700,
+  "heroReady": 2100,
+  "viewReady": 2100,
+  "blankStage": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900,
+   1000,
+   1100,
+   1200,
+   1300,
+   1400,
+   1500,
+   1600
+  ],
+  "stageTag": "picture",
+  "flashes": {
+   "h1": 0,
+   "stage": 0
+  },
+  "lcp": {
+   "t": 972,
+   "size": 69629,
+   "url": "",
+   "el": "P Портфоліо веб-студії Infinite "
+  },
+  "cls": 0.0005,
+  "shifts": [
+   {
+    "t": 1575,
+    "v": 0.0003,
+    "src": "#text."
+   },
+   {
+    "t": 1748,
+    "v": 0.0002,
+    "src": "LI."
+   },
+   {
+    "t": 2079,
+    "v": 0,
+    "src": "#text."
+   }
+  ],
+  "longTasks": {
+   "n": 3,
+   "max": 237,
+   "afterLoad": 0
+  },
+  "fonts": 2070,
+  "dcl": 1606,
+  "load": 2167,
+  "renderBlocking": [],
+  "weightLoad": {
+   "html": 14.5,
+   "total": 167.9,
+   "font": 88.5,
+   "img": 55.2,
+   "js": 9.6
+  },
+  "weight6s": {
+   "html": 14.5,
+   "total": 190,
+   "font": 88.5,
+   "img": 77.4,
+   "js": 9.6
+  },
+  "analytics": [
+   {
+    "url": "www.googletagmanager.com/gtm.js",
+    "t": 2177
+   }
+  ],
+  "waterfall": [
+   {
+    "s": 0,
+    "e": 644,
+    "kb": 14.5,
+    "prio": "VeryHigh",
+    "type": "html",
+    "url": "/portfolio/"
+   },
+   {
+    "s": 615,
+    "e": 1385,
+    "kb": 15.6,
+    "prio": "High",
+    "type": "font",
+    "url": "/assets/fonts/onest-cyrillic.woff2"
+   },
+   {
+    "s": 633,
+    "e": 1459,
+    "kb": 22.1,
+    "prio": "High",
+    "type": "img",
+    "url": "/assets/img/unit/d-wave.avif"
+   },
+   {
+    "s": 658,
+    "e": 1394,
+    "kb": 9.6,
+    "prio": "High",
+    "type": "js",
+    "url": "/assets/js/v3p.5e176e1876.js"
+   },
+   {
+    "s": 788,
+    "e": 1977,
+    "kb": 33.2,
+    "prio": "VeryHigh",
+    "type": "font",
+    "url": "/assets/fonts/onest-latin.woff2"
+   },
+   {
+    "s": 789,
+    "e": 1959,
+    "kb": 30.8,
+    "prio": "VeryHigh",
+    "type": "font",
+    "url": "/assets/fonts/jbm-latin.woff2"
+   },
+   {
+    "s": 801,
+    "e": 1710,
+    "kb": 8.9,
+    "prio": "VeryHigh",
+    "type": "font",
+    "url": "/assets/fonts/jbm-cyrillic.woff2"
+   },
+   {
+    "s": 965,
+    "e": 972,
+    "kb": 0,
+    "prio": "Low",
+    "type": "img",
+    "url": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+   },
+   {
+    "s": 966,
+    "e": 2160,
+    "kb": 21.5,
+    "prio": "Low",
+    "type": "img",
+    "url": "/assets/img/portfolio/transferkharkiv-720.avif"
+   },
+   {
+    "s": 966,
+    "e": 2101,
+    "kb": 11.6,
+    "prio": "Low",
+    "type": "img",
+    "url": "/assets/img/portfolio/parrotschool-720.avif"
+   },
+   {
+    "s": 2469,
+    "e": 3169,
+    "kb": 22.1,
+    "prio": "Low",
+    "type": "img",
+    "url": "/assets/img/unit/d-wave.avif"
+   }
+  ],
+  "firstFrameOffset": 0,
+  "html": "js"
+ },
+ "slow4g /blog/": {
+  "page": "/blog/",
+  "profile": "slow4g",
+  "strip": "film/slow4g-blog.jpg",
+  "firstPaint": 500,
+  "h1Ready": 1100,
+  "stageReady": 600,
+  "heroReady": 1100,
+  "viewReady": 1100,
+  "blankStage": [
+   100,
+   200,
+   300,
+   400,
+   500
+  ],
+  "stageTag": "picture",
+  "flashes": {
+   "h1": 0,
+   "stage": 0
+  },
+  "lcp": {
+   "t": 596,
+   "size": 69440,
+   "url": "d-present.avif",
+   "el": "IMG "
+  },
+  "cls": 0.001,
+  "shifts": [
+   {
+    "t": 834,
+    "v": 0.0001,
+    "src": "LI."
+   },
+   {
+    "t": 1077,
+    "v": 0.0009,
+    "src": "#text. #text."
+   }
+  ],
+  "longTasks": {
+   "n": 1,
+   "max": 169,
+   "afterLoad": 0
+  },
+  "fonts": 1081,
+  "dcl": 569,
+  "load": 1050,
+  "renderBlocking": [],
+  "weightLoad": {
+   "html": 12.6,
+   "total": 131.9,
+   "font": 88.5,
+   "img": 21.1,
+   "js": 9.6
+  },
+  "weight6s": {
+   "html": 12.6,
+   "total": 154,
+   "font": 88.5,
+   "img": 43.2,
+   "js": 9.6
+  },
+  "analytics": [
+   {
+    "url": "www.googletagmanager.com/gtm.js",
+    "t": 1087
+   }
+  ],
+  "waterfall": [
+   {
+    "s": 0,
+    "e": 220,
+    "kb": 12.6,
+    "prio": "VeryHigh",
+    "type": "html",
+    "url": "/blog/"
+   },
+   {
+    "s": 181,
+    "e": 499,
+    "kb": 15.6,
+    "prio": "High",
+    "type": "font",
+    "url": "/assets/fonts/onest-cyrillic.woff2"
+   },
+   {
+    "s": 216,
+    "e": 581,
+    "kb": 21,
+    "prio": "High",
+    "type": "img",
+    "url": "/assets/img/unit/d-present.avif"
+   },
+   {
+    "s": 230,
+    "e": 529,
+    "kb": 9.6,
+    "prio": "High",
+    "type": "js",
+    "url": "/assets/js/v3p.5e176e1876.js"
+   },
+   {
+    "s": 352,
+    "e": 1031,
+    "kb": 33.2,
+    "prio": "VeryHigh",
+    "type": "font",
+    "url": "/assets/fonts/onest-latin.woff2"
+   },
+   {
+    "s": 352,
+    "e": 1024,
+    "kb": 30.8,
+    "prio": "VeryHigh",
+    "type": "font",
+    "url": "/assets/fonts/jbm-latin.woff2"
+   },
+   {
+    "s": 359,
+    "e": 799,
+    "kb": 8.9,
+    "prio": "VeryHigh",
+    "type": "font",
+    "url": "/assets/fonts/jbm-cyrillic.woff2"
+   },
+   {
+    "s": 483,
+    "e": 491,
+    "kb": 0,
+    "prio": "Low",
+    "type": "img",
+    "url": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+   },
+   {
+    "s": 1350,
+    "e": 1624,
+    "kb": 22.1,
+    "prio": "Low",
+    "type": "img",
+    "url": "/assets/img/unit/d-wave.avif"
+   }
+  ],
+  "firstFrameOffset": 1,
+  "html": "js"
+ },
+ "fast3g /blog/": {
+  "page": "/blog/",
+  "profile": "fast3g",
+  "strip": "film/fast3g-blog.jpg",
+  "firstPaint": 1000,
+  "h1Ready": 2000,
+  "stageReady": 1500,
+  "heroReady": 2000,
+  "viewReady": 2000,
+  "blankStage": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900,
+   1000,
+   1100,
+   1200,
+   1300,
+   1400
+  ],
+  "stageTag": "picture",
+  "flashes": {
+   "h1": 0,
+   "stage": 0
+  },
+  "lcp": {
+   "t": 1476,
+   "size": 69440,
+   "url": "d-present.avif",
+   "el": "IMG "
+  },
+  "cls": 0.001,
+  "shifts": [
+   {
+    "t": 1702,
+    "v": 0.0001,
+    "src": "LI."
+   },
+   {
+    "t": 1987,
+    "v": 0.0009,
+    "src": "#text. #text."
+   }
+  ],
+  "longTasks": {
+   "n": 2,
+   "max": 186,
+   "afterLoad": 0
+  },
+  "fonts": 1993,
+  "dcl": 1454,
+  "load": 1945,
+  "renderBlocking": [],
+  "weightLoad": {
+   "html": 12.6,
+   "total": 131.9,
+   "font": 88.5,
+   "img": 21.1,
+   "js": 9.6
+  },
+  "weight6s": {
+   "html": 12.6,
+   "total": 154,
+   "font": 88.5,
+   "img": 43.2,
+   "js": 9.6
+  },
+  "analytics": [
+   {
+    "url": "www.googletagmanager.com/gtm.js",
+    "t": 1999
+   }
+  ],
+  "waterfall": [
+   {
+    "s": 0,
+    "e": 635,
+    "kb": 12.6,
+    "prio": "VeryHigh",
+    "type": "html",
+    "url": "/blog/"
+   },
+   {
+    "s": 606,
+    "e": 1370,
+    "kb": 15.6,
+    "prio": "High",
+    "type": "font",
+    "url": "/assets/fonts/onest-cyrillic.woff2"
+   },
+   {
+    "s": 633,
+    "e": 1443,
+    "kb": 21,
+    "prio": "High",
+    "type": "img",
+    "url": "/assets/img/unit/d-present.avif"
+   },
+   {
+    "s": 646,
+    "e": 1377,
+    "kb": 9.6,
+    "prio": "High",
+    "type": "js",
+    "url": "/assets/js/v3p.5e176e1876.js"
+   },
+   {
+    "s": 778,
+    "e": 1919,
+    "kb": 33.2,
+    "prio": "VeryHigh",
+    "type": "font",
+    "url": "/assets/fonts/onest-latin.woff2"
+   },
+   {
+    "s": 778,
+    "e": 1911,
+    "kb": 30.8,
+    "prio": "VeryHigh",
+    "type": "font",
+    "url": "/assets/fonts/jbm-latin.woff2"
+   },
+   {
+    "s": 787,
+    "e": 1661,
+    "kb": 8.9,
+    "prio": "VeryHigh",
+    "type": "font",
+    "url": "/assets/fonts/jbm-cyrillic.woff2"
+   },
+   {
+    "s": 917,
+    "e": 921,
+    "kb": 0,
+    "prio": "Low",
+    "type": "img",
+    "url": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+   },
+   {
+    "s": 2247,
+    "e": 2943,
+    "kb": 22.1,
+    "prio": "Low",
+    "type": "img",
+    "url": "/assets/img/unit/d-wave.avif"
+   }
+  ],
+  "firstFrameOffset": 10,
+  "html": "js"
+ },
+ "slow4g /blog/skilky-koshtuye-sayt-2026/": {
+  "page": "/blog/skilky-koshtuye-sayt-2026/",
+  "profile": "slow4g",
+  "strip": "film/slow4g-blog-skilky-koshtuye-sayt-2026.jpg",
+  "firstPaint": 500,
+  "h1Ready": 1200,
+  "stageReady": null,
+  "heroReady": 1200,
+  "viewReady": 1200,
+  "blankStage": [],
+  "stageTag": null,
+  "flashes": {
+   "h1": 0,
+   "stage": 0
+  },
+  "lcp": {
+   "t": 484,
+   "size": 75864,
+   "url": "",
+   "el": "P Одне з найпоширеніших питань в"
+  },
+  "cls": 0.0038,
+  "shifts": [
+   {
+    "t": 821,
+    "v": 0.0001,
+    "src": "LI. ::after."
+   },
+   {
+    "t": 1110,
+    "v": 0.0037,
+    "src": "#text."
+   }
+  ],
+  "longTasks": {
+   "n": 3,
+   "max": 162,
+   "afterLoad": 0
+  },
+  "fonts": 1117,
+  "dcl": 622,
+  "load": 1051,
+  "renderBlocking": [],
+  "weightLoad": {
+   "html": 15.9,
+   "total": 114.1,
+   "font": 88.5,
+   "js": 9.6,
+   "img": 0
+  },
+  "weight6s": {
+   "html": 15.9,
+   "total": 136.2,
+   "font": 88.5,
+   "js": 9.6,
+   "img": 22.2
+  },
+  "analytics": [
+   {
+    "url": "www.googletagmanager.com/gtm.js",
+    "t": 1123
+   }
+  ],
+  "waterfall": [
+   {
+    "s": 0,
+    "e": 237,
+    "kb": 15.9,
+    "prio": "VeryHigh",
+    "type": "html",
+    "url": "/blog/skilky-koshtuye-sayt-2026/"
+   },
+   {
+    "s": 189,
+    "e": 447,
+    "kb": 15.6,
+    "prio": "High",
+    "type": "font",
+    "url": "/assets/fonts/onest-cyrillic.woff2"
+   },
+   {
+    "s": 245,
+    "e": 477,
+    "kb": 9.6,
+    "prio": "High",
+    "type": "js",
+    "url": "/assets/js/v3p.5e176e1876.js"
+   },
+   {
+    "s": 352,
+    "e": 1017,
+    "kb": 33.2,
+    "prio": "VeryHigh",
+    "type": "font",
+    "url": "/assets/fonts/onest-latin.woff2"
+   },
+   {
+    "s": 353,
+    "e": 1009,
+    "kb": 30.8,
+    "prio": "VeryHigh",
+    "type": "font",
+    "url": "/assets/fonts/jbm-latin.woff2"
+   },
+   {
+    "s": 361,
+    "e": 783,
+    "kb": 8.9,
+    "prio": "VeryHigh",
+    "type": "font",
+    "url": "/assets/fonts/jbm-cyrillic.woff2"
+   },
+   {
+    "s": 476,
+    "e": 481,
+    "kb": 0,
+    "prio": "Low",
+    "type": "img",
+    "url": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+   },
+   {
+    "s": 1352,
+    "e": 1623,
+    "kb": 22.1,
+    "prio": "Low",
+    "type": "img",
+    "url": "/assets/img/unit/d-wave.avif"
+   }
+  ],
+  "firstFrameOffset": 15,
+  "html": "js"
+ },
+ "fast3g /blog/skilky-koshtuye-sayt-2026/": {
+  "page": "/blog/skilky-koshtuye-sayt-2026/",
+  "profile": "fast3g",
+  "strip": "film/fast3g-blog-skilky-koshtuye-sayt-2026.jpg",
+  "firstPaint": 1000,
+  "h1Ready": 2200,
+  "stageReady": null,
+  "heroReady": 2200,
+  "viewReady": 2200,
+  "blankStage": [],
+  "stageTag": null,
+  "flashes": {
+   "h1": 0,
+   "stage": 0
+  },
+  "lcp": {
+   "t": 980,
+   "size": 75864,
+   "url": "",
+   "el": "P Одне з найпоширеніших питань в"
+  },
+  "cls": 0.0099,
+  "shifts": [
+   {
+    "t": 1487,
+    "v": 0.0061,
+    "src": "#text. #text."
+   },
+   {
+    "t": 1763,
+    "v": 0.0001,
+    "src": "LI. ::after."
+   },
+   {
+    "t": 2125,
+    "v": 0.0037,
+    "src": "#text."
+   }
+  ],
+  "longTasks": {
+   "n": 4,
+   "max": 238,
+   "afterLoad": 0
+  },
+  "fonts": 2133,
+  "dcl": 1508,
+  "load": 2034,
+  "renderBlocking": [],
+  "weightLoad": {
+   "html": 15.9,
+   "total": 114.1,
+   "font": 88.5,
+   "js": 9.6,
+   "img": 0
+  },
+  "weight6s": {
+   "html": 15.9,
+   "total": 136.2,
+   "font": 88.5,
+   "js": 9.6,
+   "img": 22.2
+  },
+  "analytics": [
+   {
+    "url": "www.googletagmanager.com/gtm.js",
+    "t": 2139
+   }
+  ],
+  "waterfall": [
+   {
+    "s": 0,
+    "e": 654,
+    "kb": 15.9,
+    "prio": "VeryHigh",
+    "type": "html",
+    "url": "/blog/skilky-koshtuye-sayt-2026/"
+   },
+   {
+    "s": 612,
+    "e": 1303,
+    "kb": 15.6,
+    "prio": "High",
+    "type": "font",
+    "url": "/assets/fonts/onest-cyrillic.woff2"
+   },
+   {
+    "s": 665,
+    "e": 1328,
+    "kb": 9.6,
+    "prio": "High",
+    "type": "js",
+    "url": "/assets/js/v3p.5e176e1876.js"
+   },
+   {
+    "s": 781,
+    "e": 1970,
+    "kb": 33.2,
+    "prio": "VeryHigh",
+    "type": "font",
+    "url": "/assets/fonts/onest-latin.woff2"
+   },
+   {
+    "s": 781,
+    "e": 1962,
+    "kb": 30.8,
+    "prio": "VeryHigh",
+    "type": "font",
+    "url": "/assets/fonts/jbm-latin.woff2"
+   },
+   {
+    "s": 792,
+    "e": 1712,
+    "kb": 8.9,
+    "prio": "VeryHigh",
+    "type": "font",
+    "url": "/assets/fonts/jbm-cyrillic.woff2"
+   },
+   {
+    "s": 972,
+    "e": 975,
+    "kb": 0,
+    "prio": "Low",
+    "type": "img",
+    "url": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+   },
+   {
+    "s": 2338,
+    "e": 3037,
+    "kb": 22.1,
+    "prio": "Low",
+    "type": "img",
+    "url": "/assets/img/unit/d-wave.avif"
+   }
+  ],
+  "firstFrameOffset": 5,
+  "html": "js"
+ },
+ "slow4g /services/privacy/": {
+  "page": "/services/privacy/",
+  "profile": "slow4g",
+  "strip": "film/slow4g-services-privacy.jpg",
+  "firstPaint": 500,
+  "h1Ready": 600,
+  "stageReady": null,
+  "heroReady": 600,
+  "viewReady": 800,
+  "blankStage": [],
+  "stageTag": null,
+  "flashes": {
+   "h1": 0,
+   "stage": 0
+  },
+  "lcp": {
+   "t": 432,
+   "size": 37065,
+   "url": "",
+   "el": "H1 Політика конфіденційності"
+  },
+  "cls": 0,
+  "shifts": [],
+  "longTasks": {
+   "n": 1,
+   "max": 106,
+   "afterLoad": 0
+  },
+  "fonts": 1049,
+  "dcl": 509,
+  "load": 1002,
+  "renderBlocking": [],
+  "weightLoad": {
+   "html": 16.2,
+   "total": 114.3,
+   "font": 88.5,
+   "js": 9.6,
+   "img": 0
+  },
+  "weight6s": {
+   "html": 16.2,
+   "total": 136.5,
+   "font": 88.5,
+   "js": 9.6,
+   "img": 22.2
+  },
+  "analytics": [
+   {
+    "url": "www.googletagmanager.com/gtm.js",
+    "t": 1055
+   }
+  ],
+  "waterfall": [
+   {
+    "s": 0,
+    "e": 244,
+    "kb": 16.2,
+    "prio": "VeryHigh",
+    "type": "html",
+    "url": "/services/privacy/"
+   },
+   {
+    "s": 190,
+    "e": 447,
+    "kb": 15.6,
+    "prio": "High",
+    "type": "font",
+    "url": "/assets/fonts/onest-cyrillic.woff2"
+   },
+   {
+    "s": 247,
+    "e": 476,
+    "kb": 9.6,
+    "prio": "High",
+    "type": "js",
+    "url": "/assets/js/v3p.5e176e1876.js"
+   },
+   {
+    "s": 352,
+    "e": 965,
+    "kb": 33.2,
+    "prio": "VeryHigh",
+    "type": "font",
+    "url": "/assets/fonts/onest-latin.woff2"
+   },
+   {
+    "s": 353,
+    "e": 957,
+    "kb": 30.8,
+    "prio": "VeryHigh",
+    "type": "font",
+    "url": "/assets/fonts/jbm-latin.woff2"
+   },
+   {
+    "s": 361,
+    "e": 732,
+    "kb": 8.9,
+    "prio": "VeryHigh",
+    "type": "font",
+    "url": "/assets/fonts/jbm-cyrillic.woff2"
+   },
+   {
+    "s": 422,
+    "e": 423,
+    "kb": 0,
+    "prio": "Low",
+    "type": "img",
+    "url": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+   },
+   {
+    "s": 1305,
+    "e": 1579,
+    "kb": 22.1,
+    "prio": "Low",
+    "type": "img",
+    "url": "/assets/img/unit/d-wave.avif"
+   }
+  ],
+  "firstFrameOffset": 10,
+  "html": "js"
+ },
+ "fast3g /services/privacy/": {
+  "page": "/services/privacy/",
+  "profile": "fast3g",
+  "strip": "film/fast3g-services-privacy.jpg",
+  "firstPaint": 1000,
+  "h1Ready": 1400,
+  "stageReady": null,
+  "heroReady": 1400,
+  "viewReady": 1800,
+  "blankStage": [],
+  "stageTag": null,
+  "flashes": {
+   "h1": 0,
+   "stage": 0
+  },
+  "lcp": {
+   "t": 948,
+   "size": 37065,
+   "url": "",
+   "el": "H1 Політика конфіденційності"
+  },
+  "cls": 0,
+  "shifts": [],
+  "longTasks": {
+   "n": 3,
+   "max": 199,
+   "afterLoad": 0
+  },
+  "fonts": 2058,
+  "dcl": 1340,
+  "load": 1986,
+  "renderBlocking": [],
+  "weightLoad": {
+   "html": 16.2,
+   "total": 114.3,
+   "font": 88.5,
+   "js": 9.6,
+   "img": 0
+  },
+  "weight6s": {
+   "html": 16.2,
+   "total": 136.5,
+   "font": 88.5,
+   "js": 9.6,
+   "img": 22.2
+  },
+  "analytics": [
+   {
+    "url": "www.googletagmanager.com/gtm.js",
+    "t": 2066
+   }
+  ],
+  "waterfall": [
+   {
+    "s": 0,
+    "e": 660,
+    "kb": 16.2,
+    "prio": "VeryHigh",
+    "type": "html",
+    "url": "/services/privacy/"
+   },
+   {
+    "s": 603,
+    "e": 1258,
+    "kb": 15.6,
+    "prio": "High",
+    "type": "font",
+    "url": "/assets/fonts/onest-cyrillic.woff2"
+   },
+   {
+    "s": 693,
+    "e": 1326,
+    "kb": 9.6,
+    "prio": "High",
+    "type": "js",
+    "url": "/assets/js/v3p.5e176e1876.js"
+   },
+   {
+    "s": 819,
+    "e": 1935,
+    "kb": 33.2,
+    "prio": "VeryHigh",
+    "type": "font",
+    "url": "/assets/fonts/onest-latin.woff2"
+   },
+   {
+    "s": 820,
+    "e": 1927,
+    "kb": 30.8,
+    "prio": "VeryHigh",
+    "type": "font",
+    "url": "/assets/fonts/jbm-latin.woff2"
+   },
+   {
+    "s": 835,
+    "e": 1677,
+    "kb": 8.9,
+    "prio": "VeryHigh",
+    "type": "font",
+    "url": "/assets/fonts/jbm-cyrillic.woff2"
+   },
+   {
+    "s": 938,
+    "e": 941,
+    "kb": 0,
+    "prio": "Low",
+    "type": "img",
+    "url": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+   },
+   {
+    "s": 2288,
+    "e": 2985,
+    "kb": 22.1,
+    "prio": "Low",
+    "type": "img",
+    "url": "/assets/img/unit/d-wave.avif"
+   }
+  ],
+  "firstFrameOffset": 1,
+  "html": "js"
+ },
+ "slow4g /404.html": {
+  "page": "/404.html",
+  "profile": "slow4g",
+  "strip": "film/slow4g-404-html.jpg",
+  "firstPaint": 500,
+  "h1Ready": 600,
+  "stageReady": 700,
+  "heroReady": 700,
+  "viewReady": 700,
+  "blankStage": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600
+  ],
+  "stageTag": "picture",
+  "flashes": {
+   "h1": 0,
+   "stage": 0
+  },
+  "lcp": {
+   "t": 656,
+   "size": 69440,
+   "url": "d-think.avif",
+   "el": "IMG "
+  },
+  "cls": 0,
+  "shifts": [],
+  "longTasks": {
+   "n": 1,
+   "max": 101,
+   "afterLoad": 0
+  },
+  "fonts": 1027,
+  "dcl": 570,
+  "load": 1002,
+  "renderBlocking": [],
+  "weightLoad": {
+   "html": 11.7,
+   "total": 131.5,
+   "font": 88.5,
+   "img": 21.7,
+   "js": 9.6
+  },
+  "weight6s": {
+   "html": 11.7,
+   "total": 153.7,
+   "font": 88.5,
+   "img": 43.9,
+   "js": 9.6
+  },
+  "analytics": [
+   {
+    "url": "www.googletagmanager.com/gtm.js",
+    "t": 1038
+   }
+  ],
+  "waterfall": [
+   {
+    "s": 0,
+    "e": 214,
+    "kb": 11.7,
+    "prio": "VeryHigh",
+    "type": "html",
+    "url": "/404.html"
+   },
+   {
+    "s": 197,
+    "e": 521,
+    "kb": 15.6,
+    "prio": "High",
+    "type": "font",
+    "url": "/assets/fonts/onest-cyrillic.woff2"
+   },
+   {
+    "s": 226,
+    "e": 619,
+    "kb": 21.7,
+    "prio": "High",
+    "type": "img",
+    "url": "/assets/img/unit/d-think.avif"
+   },
+   {
+    "s": 226,
+    "e": 536,
+    "kb": 9.6,
+    "prio": "High",
+    "type": "js",
+    "url": "/assets/js/v3p.5e176e1876.js"
+   },
+   {
+    "s": 326,
+    "e": 987,
+    "kb": 33.2,
+    "prio": "VeryHigh",
+    "type": "font",
+    "url": "/assets/fonts/onest-latin.woff2"
+   },
+   {
+    "s": 327,
+    "e": 979,
+    "kb": 30.8,
+    "prio": "VeryHigh",
+    "type": "font",
+    "url": "/assets/fonts/jbm-latin.woff2"
+   },
+   {
+    "s": 359,
+    "e": 754,
+    "kb": 8.9,
+    "prio": "VeryHigh",
+    "type": "font",
+    "url": "/assets/fonts/jbm-cyrillic.woff2"
+   },
+   {
+    "s": 419,
+    "e": 424,
+    "kb": 0,
+    "prio": "Low",
+    "type": "img",
+    "url": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+   },
+   {
+    "s": 1305,
+    "e": 1579,
+    "kb": 22.1,
+    "prio": "Low",
+    "type": "img",
+    "url": "/assets/img/unit/d-wave.avif"
+   }
+  ],
+  "firstFrameOffset": -1,
+  "html": "js"
+ },
+ "fast3g /404.html": {
+  "page": "/404.html",
+  "profile": "fast3g",
+  "strip": "film/fast3g-404-html.jpg",
+  "firstPaint": 900,
+  "h1Ready": 1400,
+  "stageReady": 1600,
+  "heroReady": 1600,
+  "viewReady": 1600,
+  "blankStage": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900,
+   1000,
+   1100,
+   1200,
+   1300,
+   1400,
+   1500
+  ],
+  "stageTag": "picture",
+  "flashes": {
+   "h1": 0,
+   "stage": 0
+  },
+  "lcp": {
+   "t": 1516,
+   "size": 69440,
+   "url": "d-think.avif",
+   "el": "IMG "
+  },
+  "cls": 0,
+  "shifts": [],
+  "longTasks": {
+   "n": 1,
+   "max": 128,
+   "afterLoad": 0
+  },
+  "fonts": 1931,
+  "dcl": 1402,
+  "load": 1903,
+  "renderBlocking": [],
+  "weightLoad": {
+   "html": 11.7,
+   "total": 131.5,
+   "font": 88.5,
+   "img": 21.7,
+   "js": 9.6
+  },
+  "weight6s": {
+   "html": 11.7,
+   "total": 153.7,
+   "font": 88.5,
+   "img": 43.9,
+   "js": 9.6
+  },
+  "analytics": [
+   {
+    "url": "www.googletagmanager.com/gtm.js",
+    "t": 1938
+   }
+  ],
+  "waterfall": [
+   {
+    "s": 0,
+    "e": 626,
+    "kb": 11.7,
+    "prio": "VeryHigh",
+    "type": "html",
+    "url": "/404.html"
+   },
+   {
+    "s": 606,
+    "e": 1353,
+    "kb": 15.6,
+    "prio": "High",
+    "type": "font",
+    "url": "/assets/fonts/onest-cyrillic.woff2"
+   },
+   {
+    "s": 643,
+    "e": 1494,
+    "kb": 21.7,
+    "prio": "High",
+    "type": "img",
+    "url": "/assets/img/unit/d-think.avif"
+   },
+   {
+    "s": 648,
+    "e": 1377,
+    "kb": 9.6,
+    "prio": "High",
+    "type": "js",
+    "url": "/assets/js/v3p.5e176e1876.js"
+   },
+   {
+    "s": 745,
+    "e": 1877,
+    "kb": 33.2,
+    "prio": "VeryHigh",
+    "type": "font",
+    "url": "/assets/fonts/onest-latin.woff2"
+   },
+   {
+    "s": 745,
+    "e": 1868,
+    "kb": 30.8,
+    "prio": "VeryHigh",
+    "type": "font",
+    "url": "/assets/fonts/jbm-latin.woff2"
+   },
+   {
+    "s": 792,
+    "e": 1618,
+    "kb": 8.9,
+    "prio": "VeryHigh",
+    "type": "font",
+    "url": "/assets/fonts/jbm-cyrillic.woff2"
+   },
+   {
+    "s": 859,
+    "e": 862,
+    "kb": 0,
+    "prio": "Low",
+    "type": "img",
+    "url": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+   },
+   {
+    "s": 2207,
+    "e": 2902,
+    "kb": 22.1,
+    "prio": "Low",
+    "type": "img",
+    "url": "/assets/img/unit/d-wave.avif"
+   }
+  ],
+  "firstFrameOffset": 2,
+  "html": "js"
+ },
+ "slow4g /en/": {
+  "page": "/en/",
+  "profile": "slow4g",
+  "strip": "film/slow4g-en.jpg",
+  "firstPaint": 1900,
+  "h1Ready": 2200,
+  "stageReady": 2100,
+  "heroReady": 2200,
+  "viewReady": 2200,
+  "blankStage": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900,
+   1000,
+   1100,
+   1200,
+   1300,
+   1400,
+   1500,
+   1600,
+   1700,
+   1800,
+   1900
+  ],
+  "stageTag": "picture",
+  "flashes": {
+   "h1": 0,
+   "stage": 0
+  },
+  "lcp": {
+   "t": 704,
+   "size": 87000,
+   "url": "d-idle.avif",
+   "el": "IMG "
+  },
+  "cls": 0.0007,
+  "shifts": [
+   {
+    "t": 777,
+    "v": 0.0007,
+    "src": "#text."
+   }
+  ],
+  "longTasks": {
+   "n": 2,
+   "max": 148,
+   "afterLoad": 0
+  },
+  "fonts": 939,
+  "dcl": 545,
+  "load": 847,
+  "renderBlocking": [],
+  "weightLoad": {
+   "html": 16.3,
+   "total": 111.1,
+   "font": 64,
+   "img": 22,
+   "js": 8.7
+  },
+  "weight6s": {
+   "html": 16.3,
+   "total": 152.2,
+   "font": 64,
+   "img": 63.2,
+   "js": 8.7
+  },
+  "analytics": [
+   {
+    "url": "www.googletagmanager.com/gtm.js",
+    "t": 943
+   }
+  ],
+  "waterfall": [
+   {
+    "s": 0,
+    "e": 243,
+    "kb": 16.3,
+    "prio": "VeryHigh",
+    "type": "html",
+    "url": "/en/"
+   },
+   {
+    "s": 190,
+    "e": 723,
+    "kb": 33.2,
+    "prio": "High",
+    "type": "font",
+    "url": "/assets/fonts/onest-latin.woff2"
+   },
+   {
+    "s": 226,
+    "e": 678,
+    "kb": 22,
+    "prio": "High",
+    "type": "img",
+    "url": "/assets/img/unit/d-idle.avif"
+   },
+   {
+    "s": 246,
+    "e": 528,
+    "kb": 8.7,
+    "prio": "High",
+    "type": "js",
+    "url": "/assets/js/v3.en.15d30ffa04.js"
+   },
+   {
+    "s": 331,
+    "e": 843,
+    "kb": 30.8,
+    "prio": "VeryHigh",
+    "type": "font",
+    "url": "/assets/fonts/jbm-latin.woff2"
+   },
+   {
+    "s": 444,
+    "e": 452,
+    "kb": 0,
+    "prio": "Low",
+    "type": "img",
+    "url": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+   },
+   {
+    "s": 1158,
+    "e": 1532,
+    "kb": 22.1,
+    "prio": "Low",
+    "type": "img",
+    "url": "/assets/img/unit/d-wave.avif"
+   },
+   {
+    "s": 1158,
+    "e": 1457,
+    "kb": 9.1,
+    "prio": "Low",
+    "type": "img",
+    "url": "/assets/img/unit/l-srv1-360.avif"
+   },
+   {
+    "s": 1159,
+    "e": 1464,
+    "kb": 9.9,
+    "prio": "Low",
+    "type": "img",
+    "url": "/assets/img/unit/d-think-360.avif"
+   }
+  ],
+  "firstFrameOffset": 5,
+  "html": "js"
+ },
+ "fast3g /en/": {
+  "page": "/en/",
+  "profile": "fast3g",
+  "strip": "film/fast3g-en.jpg",
+  "firstPaint": 2900,
+  "h1Ready": 3100,
+  "stageReady": 3100,
+  "heroReady": 3100,
+  "viewReady": 3100,
+  "blankStage": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900,
+   1000,
+   1100,
+   1200,
+   1300,
+   1400,
+   1500,
+   1600,
+   1700,
+   1800,
+   1900,
+   2000,
+   2100,
+   2200,
+   2300,
+   2400,
+   2500,
+   2600,
+   2700,
+   2800
+  ],
+  "stageTag": "picture",
+  "flashes": {
+   "h1": 0,
+   "stage": 0
+  },
+  "lcp": {
+   "t": 1620,
+   "size": 87000,
+   "url": "d-idle.avif",
+   "el": "IMG "
+  },
+  "cls": 0.0007,
+  "shifts": [
+   {
+    "t": 1721,
+    "v": 0.0007,
+    "src": "#text."
+   }
+  ],
+  "longTasks": {
+   "n": 4,
+   "max": 371,
+   "afterLoad": 0
+  },
+  "fonts": 2168,
+  "dcl": 1497,
+  "load": 1895,
+  "renderBlocking": [],
+  "weightLoad": {
+   "html": 16.3,
+   "total": 111.1,
+   "font": 64,
+   "img": 22,
+   "js": 8.7
+  },
+  "weight6s": {
+   "html": 16.3,
+   "total": 191.6,
+   "font": 64,
+   "img": 102.6,
+   "js": 8.7
+  },
+  "analytics": [
+   {
+    "url": "www.googletagmanager.com/gtm.js",
+    "t": 2177
+   }
+  ],
+  "waterfall": [
+   {
+    "s": 0,
+    "e": 667,
+    "kb": 16.3,
+    "prio": "VeryHigh",
+    "type": "html",
+    "url": "/en/"
+   },
+   {
+    "s": 642,
+    "e": 1586,
+    "kb": 33.2,
+    "prio": "High",
+    "type": "font",
+    "url": "/assets/fonts/onest-latin.woff2"
+   },
+   {
+    "s": 690,
+    "e": 1569,
+    "kb": 22,
+    "prio": "High",
+    "type": "img",
+    "url": "/assets/img/unit/d-idle.avif"
+   },
+   {
+    "s": 721,
+    "e": 1436,
+    "kb": 8.7,
+    "prio": "High",
+    "type": "js",
+    "url": "/assets/js/v3.en.15d30ffa04.js"
+   },
+   {
+    "s": 842,
+    "e": 1885,
+    "kb": 30.8,
+    "prio": "VeryHigh",
+    "type": "font",
+    "url": "/assets/fonts/jbm-latin.woff2"
+   },
+   {
+    "s": 1120,
+    "e": 1125,
+    "kb": 0,
+    "prio": "Low",
+    "type": "img",
+    "url": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+   },
+   {
+    "s": 2198,
+    "e": 3202,
+    "kb": 22.1,
+    "prio": "Low",
+    "type": "img",
+    "url": "/assets/img/unit/d-wave.avif"
+   },
+   {
+    "s": 2199,
+    "e": 3102,
+    "kb": 9.1,
+    "prio": "Low",
+    "type": "img",
+    "url": "/assets/img/unit/l-srv1-360.avif"
+   },
+   {
+    "s": 2199,
+    "e": 3109,
+    "kb": 9.9,
+    "prio": "Low",
+    "type": "img",
+    "url": "/assets/img/unit/d-think-360.avif"
+   },
+   {
+    "s": 2200,
+    "e": 3118,
+    "kb": 9.8,
+    "prio": "Low",
+    "type": "img",
+    "url": "/assets/img/unit/d-present-360.avif"
+   },
+   {
+    "s": 2200,
+    "e": 3126,
+    "kb": 9.3,
+    "prio": "Low",
+    "type": "img",
+    "url": "/assets/img/unit/d-type-360.avif"
+   },
+   {
+    "s": 2200,
+    "e": 3134,
+    "kb": 10.1,
+    "prio": "Low",
+    "type": "img",
+    "url": "/assets/img/unit/d-cheer-360.avif"
+   },
+   {
+    "s": 2202,
+    "e": 3735,
+    "kb": 10.3,
+    "prio": "Low",
+    "type": "img",
+    "url": "/assets/img/unit/d-wave-360.avif"
+   }
+  ],
+  "firstFrameOffset": -1,
+  "html": "js"
+ },
+ "slow4g /en/services/websites/": {
+  "page": "/en/services/websites/",
+  "profile": "slow4g",
+  "strip": "film/slow4g-en-services-websites.jpg",
+  "firstPaint": 600,
+  "h1Ready": 900,
+  "stageReady": 700,
+  "heroReady": 900,
+  "viewReady": 900,
+  "blankStage": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600
+  ],
+  "stageTag": "picture",
+  "flashes": {
+   "h1": 0,
+   "stage": 0
+  },
+  "lcp": {
+   "t": 676,
+   "size": 69440,
+   "url": "d-type.avif",
+   "el": "IMG "
+  },
+  "cls": 0,
+  "shifts": [],
+  "longTasks": {
+   "n": 2,
+   "max": 236,
+   "afterLoad": 0
+  },
+  "fonts": 1005,
+  "dcl": 603,
+  "load": 968,
+  "renderBlocking": [],
+  "weightLoad": {
+   "html": 14.1,
+   "total": 124.2,
+   "font": 79.6,
+   "img": 20.8,
+   "js": 9.6
+  },
+  "weight6s": {
+   "html": 14.1,
+   "total": 146.4,
+   "font": 79.6,
+   "img": 43,
+   "js": 9.6
+  },
+  "analytics": [
+   {
+    "url": "www.googletagmanager.com/gtm.js",
+    "t": 1011
+   }
+  ],
+  "waterfall": [
+   {
+    "s": 0,
+    "e": 226,
+    "kb": 14.1,
+    "prio": "VeryHigh",
+    "type": "html",
+    "url": "/en/services/websites/"
+   },
+   {
+    "s": 190,
+    "e": 678,
+    "kb": 33.2,
+    "prio": "High",
+    "type": "font",
+    "url": "/assets/fonts/onest-latin.woff2"
+   },
+   {
+    "s": 222,
+    "e": 647,
+    "kb": 20.8,
+    "prio": "High",
+    "type": "img",
+    "url": "/assets/img/unit/d-type.avif"
+   },
+   {
+    "s": 233,
+    "e": 534,
+    "kb": 9.6,
+    "prio": "High",
+    "type": "js",
+    "url": "/assets/js/v3p.5e176e1876.js"
+   },
+   {
+    "s": 377,
+    "e": 962,
+    "kb": 30.8,
+    "prio": "VeryHigh",
+    "type": "font",
+    "url": "/assets/fonts/jbm-latin.woff2"
+   },
+   {
+    "s": 504,
+    "e": 880,
+    "kb": 15.6,
+    "prio": "VeryHigh",
+    "type": "font",
+    "url": "/assets/fonts/onest-cyrillic.woff2"
+   },
+   {
+    "s": 557,
+    "e": 574,
+    "kb": 0,
+    "prio": "Low",
+    "type": "img",
+    "url": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+   },
+   {
+    "s": 1272,
+    "e": 1548,
+    "kb": 22.1,
+    "prio": "Low",
+    "type": "img",
+    "url": "/assets/img/unit/d-wave.avif"
+   }
+  ],
+  "firstFrameOffset": 5,
+  "html": "js"
+ },
+ "fast3g /en/services/websites/": {
+  "page": "/en/services/websites/",
+  "profile": "fast3g",
+  "strip": "film/fast3g-en-services-websites.jpg",
+  "firstPaint": 1100,
+  "h1Ready": 1900,
+  "stageReady": 1600,
+  "heroReady": 1900,
+  "viewReady": 1900,
+  "blankStage": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900,
+   1000,
+   1100,
+   1200,
+   1300,
+   1400,
+   1500
+  ],
+  "stageTag": "picture",
+  "flashes": {
+   "h1": 0,
+   "stage": 0
+  },
+  "lcp": {
+   "t": 1560,
+   "size": 69440,
+   "url": "d-type.avif",
+   "el": "IMG "
+  },
+  "cls": 0,
+  "shifts": [],
+  "longTasks": {
+   "n": 3,
+   "max": 318,
+   "afterLoad": 0
+  },
+  "fonts": 1953,
+  "dcl": 1415,
+  "load": 1908,
+  "renderBlocking": [],
+  "weightLoad": {
+   "html": 14.1,
+   "total": 124.2,
+   "font": 79.6,
+   "img": 20.8,
+   "js": 9.6
+  },
+  "weight6s": {
+   "html": 14.1,
+   "total": 146.4,
+   "font": 79.6,
+   "img": 43,
+   "js": 9.6
+  },
+  "analytics": [
+   {
+    "url": "www.googletagmanager.com/gtm.js",
+    "t": 1960
+   }
+  ],
+  "waterfall": [
+   {
+    "s": 0,
+    "e": 651,
+    "kb": 14.1,
+    "prio": "VeryHigh",
+    "type": "html",
+    "url": "/en/services/websites/"
+   },
+   {
+    "s": 620,
+    "e": 1561,
+    "kb": 33.2,
+    "prio": "High",
+    "type": "font",
+    "url": "/assets/fonts/onest-latin.woff2"
+   },
+   {
+    "s": 660,
+    "e": 1527,
+    "kb": 20.8,
+    "prio": "High",
+    "type": "img",
+    "url": "/assets/img/unit/d-type.avif"
+   },
+   {
+    "s": 667,
+    "e": 1401,
+    "kb": 9.6,
+    "prio": "High",
+    "type": "js",
+    "url": "/assets/js/v3p.5e176e1876.js"
+   },
+   {
+    "s": 833,
+    "e": 1901,
+    "kb": 30.8,
+    "prio": "VeryHigh",
+    "type": "font",
+    "url": "/assets/fonts/jbm-latin.woff2"
+   },
+   {
+    "s": 1021,
+    "e": 1810,
+    "kb": 15.6,
+    "prio": "VeryHigh",
+    "type": "font",
+    "url": "/assets/fonts/onest-cyrillic.woff2"
+   },
+   {
+    "s": 1066,
+    "e": 1070,
+    "kb": 0,
+    "prio": "Low",
+    "type": "img",
+    "url": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+   },
+   {
+    "s": 2211,
+    "e": 2911,
+    "kb": 22.1,
+    "prio": "Low",
+    "type": "img",
+    "url": "/assets/img/unit/d-wave.avif"
+   }
+  ],
+  "firstFrameOffset": 9,
+  "html": "js"
+ },
+ "slow4g /en/pricing/": {
+  "page": "/en/pricing/",
+  "profile": "slow4g",
+  "strip": "film/slow4g-en-pricing.jpg",
+  "firstPaint": 500,
+  "h1Ready": 900,
+  "stageReady": 800,
+  "heroReady": 900,
+  "viewReady": 900,
+  "blankStage": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700
+  ],
+  "stageTag": "picture",
+  "flashes": {
+   "h1": 0,
+   "stage": 0
+  },
+  "lcp": {
+   "t": 712,
+   "size": 69440,
+   "url": "d-present.avif",
+   "el": "IMG "
+  },
+  "cls": 0.0337,
+  "shifts": [
+   {
+    "t": 878,
+    "v": 0.0337,
+    "src": "DIV.v-hero-glow P.v-sub DIV.v-btns"
+   }
+  ],
+  "longTasks": {
+   "n": 2,
+   "max": 126,
+   "afterLoad": 0
+  },
+  "fonts": 968,
+  "dcl": 562,
+  "load": 944,
+  "renderBlocking": [],
+  "weightLoad": {
+   "html": 14.3,
+   "total": 124.7,
+   "font": 79.6,
+   "img": 21.1,
+   "js": 9.6
+  },
+  "weight6s": {
+   "html": 14.3,
+   "total": 146.9,
+   "font": 79.6,
+   "img": 43.2,
+   "js": 9.6
+  },
+  "analytics": [
+   {
+    "url": "www.googletagmanager.com/gtm.js",
+    "t": 975
+   }
+  ],
+  "waterfall": [
+   {
+    "s": 0,
+    "e": 233,
+    "kb": 14.3,
+    "prio": "VeryHigh",
+    "type": "html",
+    "url": "/en/pricing/"
+   },
+   {
+    "s": 197,
+    "e": 811,
+    "kb": 33.2,
+    "prio": "High",
+    "type": "font",
+    "url": "/assets/fonts/onest-latin.woff2"
+   },
+   {
+    "s": 221,
+    "e": 676,
+    "kb": 21,
+    "prio": "High",
+    "type": "img",
+    "url": "/assets/img/unit/d-present.avif"
+   },
+   {
+    "s": 239,
+    "e": 548,
+    "kb": 9.6,
+    "prio": "High",
+    "type": "js",
+    "url": "/assets/js/v3p.5e176e1876.js"
+   },
+   {
+    "s": 368,
+    "e": 938,
+    "kb": 30.8,
+    "prio": "VeryHigh",
+    "type": "font",
+    "url": "/assets/fonts/jbm-latin.woff2"
+   },
+   {
+    "s": 426,
+    "e": 855,
+    "kb": 15.6,
+    "prio": "VeryHigh",
+    "type": "font",
+    "url": "/assets/fonts/onest-cyrillic.woff2"
+   },
+   {
+    "s": 447,
+    "e": 452,
+    "kb": 0,
+    "prio": "Low",
+    "type": "img",
+    "url": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+   },
+   {
+    "s": 1246,
+    "e": 1515,
+    "kb": 22.1,
+    "prio": "Low",
+    "type": "img",
+    "url": "/assets/img/unit/d-wave.avif"
+   }
+  ],
+  "firstFrameOffset": -6,
+  "html": "js"
+ },
+ "fast3g /en/pricing/": {
+  "page": "/en/pricing/",
+  "profile": "fast3g",
+  "strip": "film/fast3g-en-pricing.jpg",
+  "firstPaint": 1100,
+  "h1Ready": 2000,
+  "stageReady": 1700,
+  "heroReady": 2000,
+  "viewReady": 2000,
+  "blankStage": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900,
+   1000,
+   1100,
+   1200,
+   1300,
+   1400,
+   1500,
+   1600
+  ],
+  "stageTag": "picture",
+  "flashes": {
+   "h1": 0,
+   "stage": 0
+  },
+  "lcp": {
+   "t": 1608,
+   "size": 69440,
+   "url": "d-present.avif",
+   "el": "IMG "
+  },
+  "cls": 0.0337,
+  "shifts": [
+   {
+    "t": 1906,
+    "v": 0.0337,
+    "src": "DIV.v-hero-glow P.v-sub DIV.v-btns"
+   }
+  ],
+  "longTasks": {
+   "n": 3,
+   "max": 268,
+   "afterLoad": 0
+  },
+  "fonts": 2043,
+  "dcl": 1474,
+  "load": 1984,
+  "renderBlocking": [],
+  "weightLoad": {
+   "html": 14.3,
+   "total": 124.7,
+   "font": 79.6,
+   "img": 21.1,
+   "js": 9.6
+  },
+  "weight6s": {
+   "html": 14.3,
+   "total": 146.9,
+   "font": 79.6,
+   "img": 43.2,
+   "js": 9.6
+  },
+  "analytics": [
+   {
+    "url": "www.googletagmanager.com/gtm.js",
+    "t": 2051
+   }
+  ],
+  "waterfall": [
+   {
+    "s": 0,
+    "e": 651,
+    "kb": 14.3,
+    "prio": "VeryHigh",
+    "type": "html",
+    "url": "/en/pricing/"
+   },
+   {
+    "s": 621,
+    "e": 1756,
+    "kb": 33.2,
+    "prio": "High",
+    "type": "font",
+    "url": "/assets/fonts/onest-latin.woff2"
+   },
+   {
+    "s": 646,
+    "e": 1572,
+    "kb": 21,
+    "prio": "High",
+    "type": "img",
+    "url": "/assets/img/unit/d-present.avif"
+   },
+   {
+    "s": 659,
+    "e": 1448,
+    "kb": 9.6,
+    "prio": "High",
+    "type": "js",
+    "url": "/assets/js/v3p.5e176e1876.js"
+   },
+   {
+    "s": 827,
+    "e": 1916,
+    "kb": 30.8,
+    "prio": "VeryHigh",
+    "type": "font",
+    "url": "/assets/fonts/jbm-latin.woff2"
+   },
+   {
+    "s": 954,
+    "e": 1823,
+    "kb": 15.6,
+    "prio": "VeryHigh",
+    "type": "font",
+    "url": "/assets/fonts/onest-cyrillic.woff2"
+   },
+   {
+    "s": 1014,
+    "e": 1019,
+    "kb": 0,
+    "prio": "Low",
+    "type": "img",
+    "url": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+   },
+   {
+    "s": 2286,
+    "e": 3056,
+    "kb": 22.1,
+    "prio": "Low",
+    "type": "img",
+    "url": "/assets/img/unit/d-wave.avif"
+   }
+  ],
+  "firstFrameOffset": 6,
+  "html": "js"
+ },
+ "slow4g /en/portfolio/": {
+  "page": "/en/portfolio/",
+  "profile": "slow4g",
+  "strip": "film/slow4g-en-portfolio.jpg",
+  "firstPaint": 600,
+  "h1Ready": 1000,
+  "stageReady": 800,
+  "heroReady": 1000,
+  "viewReady": 1000,
+  "blankStage": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700
+  ],
+  "stageTag": "picture",
+  "flashes": {
+   "h1": 0,
+   "stage": 0
+  },
+  "lcp": {
+   "t": 596,
+   "size": 73803,
+   "url": "",
+   "el": "P Real projects by Infinite Unio"
+  },
+  "cls": 0.0416,
+  "shifts": [
+   {
+    "t": 922,
+    "v": 0.0416,
+    "src": "#text. #text."
+   }
+  ],
+  "longTasks": {
+   "n": 3,
+   "max": 224,
+   "afterLoad": 0
+  },
+  "fonts": 1049,
+  "dcl": 599,
+  "load": 1006,
+  "renderBlocking": [],
+  "weightLoad": {
+   "html": 13.3,
+   "total": 124.7,
+   "font": 79.6,
+   "img": 22.2,
+   "js": 9.6
+  },
+  "weight6s": {
+   "html": 13.3,
+   "total": 146.9,
+   "font": 79.6,
+   "img": 44.3,
+   "js": 9.6
+  },
+  "analytics": [
+   {
+    "url": "www.googletagmanager.com/gtm.js",
+    "t": 1055
+   }
+  ],
+  "waterfall": [
+   {
+    "s": 0,
+    "e": 232,
+    "kb": 13.3,
+    "prio": "VeryHigh",
+    "type": "html",
+    "url": "/en/portfolio/"
+   },
+   {
+    "s": 209,
+    "e": 713,
+    "kb": 33.2,
+    "prio": "High",
+    "type": "font",
+    "url": "/assets/fonts/onest-latin.woff2"
+   },
+   {
+    "s": 225,
+    "e": 668,
+    "kb": 22.1,
+    "prio": "High",
+    "type": "img",
+    "url": "/assets/img/unit/d-wave.avif"
+   },
+   {
+    "s": 238,
+    "e": 543,
+    "kb": 9.6,
+    "prio": "High",
+    "type": "js",
+    "url": "/assets/js/v3p.5e176e1876.js"
+   },
+   {
+    "s": 364,
+    "e": 960,
+    "kb": 30.8,
+    "prio": "VeryHigh",
+    "type": "font",
+    "url": "/assets/fonts/jbm-latin.woff2"
+   },
+   {
+    "s": 537,
+    "e": 888,
+    "kb": 15.6,
+    "prio": "VeryHigh",
+    "type": "font",
+    "url": "/assets/fonts/onest-cyrillic.woff2"
+   },
+   {
+    "s": 550,
+    "e": 555,
+    "kb": 0,
+    "prio": "Low",
+    "type": "img",
+    "url": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+   },
+   {
+    "s": 1305,
+    "e": 1585,
+    "kb": 22.1,
+    "prio": "Low",
+    "type": "img",
+    "url": "/assets/img/unit/d-wave.avif"
+   }
+  ],
+  "firstFrameOffset": 7,
+  "html": "js"
+ },
+ "fast3g /en/portfolio/": {
+  "page": "/en/portfolio/",
+  "profile": "fast3g",
+  "strip": "film/fast3g-en-portfolio.jpg",
+  "firstPaint": 1200,
+  "h1Ready": 1800,
+  "stageReady": 1600,
+  "heroReady": 1800,
+  "viewReady": 1800,
+  "blankStage": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900,
+   1000,
+   1100,
+   1200,
+   1300,
+   1400,
+   1500
+  ],
+  "stageTag": "picture",
+  "flashes": {
+   "h1": 0,
+   "stage": 0
+  },
+  "lcp": {
+   "t": 1116,
+   "size": 73803,
+   "url": "",
+   "el": "P Real projects by Infinite Unio"
+  },
+  "cls": 0.0416,
+  "shifts": [
+   {
+    "t": 1756,
+    "v": 0.0416,
+    "src": "#text. #text."
+   }
+  ],
+  "longTasks": {
+   "n": 2,
+   "max": 361,
+   "afterLoad": 0
+  },
+  "fonts": 2074,
+  "dcl": 1406,
+  "load": 2041,
+  "renderBlocking": [],
+  "weightLoad": {
+   "html": 13.3,
+   "total": 138.6,
+   "font": 79.6,
+   "img": 36.1,
+   "js": 9.6
+  },
+  "weight6s": {
+   "html": 13.3,
+   "total": 160.8,
+   "font": 79.6,
+   "img": 58.2,
+   "js": 9.6
+  },
+  "analytics": [
+   {
+    "url": "www.googletagmanager.com/gtm.js",
+    "t": 2081
+   }
+  ],
+  "waterfall": [
+   {
+    "s": 0,
+    "e": 643,
+    "kb": 13.3,
+    "prio": "VeryHigh",
+    "type": "html",
+    "url": "/en/portfolio/"
+   },
+   {
+    "s": 609,
+    "e": 1561,
+    "kb": 33.2,
+    "prio": "High",
+    "type": "font",
+    "url": "/assets/fonts/onest-latin.woff2"
+   },
+   {
+    "s": 637,
+    "e": 1519,
+    "kb": 22.1,
+    "prio": "High",
+    "type": "img",
+    "url": "/assets/img/unit/d-wave.avif"
+   },
+   {
+    "s": 652,
+    "e": 1386,
+    "kb": 9.6,
+    "prio": "High",
+    "type": "js",
+    "url": "/assets/js/v3p.5e176e1876.js"
+   },
+   {
+    "s": 788,
+    "e": 2035,
+    "kb": 30.8,
+    "prio": "VeryHigh",
+    "type": "font",
+    "url": "/assets/fonts/jbm-latin.woff2"
+   },
+   {
+    "s": 1021,
+    "e": 1944,
+    "kb": 15.6,
+    "prio": "VeryHigh",
+    "type": "font",
+    "url": "/assets/fonts/onest-cyrillic.woff2"
+   },
+   {
+    "s": 1092,
+    "e": 1098,
+    "kb": 0,
+    "prio": "Low",
+    "type": "img",
+    "url": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+   },
+   {
+    "s": 1093,
+    "e": 1926,
+    "kb": 13.9,
+    "prio": "Low",
+    "type": "img",
+    "url": "/assets/img/portfolio/respectcar-720.avif"
+   },
+   {
+    "s": 2343,
+    "e": 3044,
+    "kb": 22.1,
+    "prio": "Low",
+    "type": "img",
+    "url": "/assets/img/unit/d-wave.avif"
+   }
+  ],
+  "firstFrameOffset": 7,
+  "html": "js"
+ },
+ "slow4g /en/services/privacy/": {
+  "page": "/en/services/privacy/",
+  "profile": "slow4g",
+  "strip": "film/slow4g-en-services-privacy.jpg",
+  "firstPaint": 500,
+  "h1Ready": 700,
+  "stageReady": null,
+  "heroReady": 700,
+  "viewReady": 700,
+  "blankStage": [],
+  "stageTag": null,
+  "flashes": {
+   "h1": 0,
+   "stage": 0
+  },
+  "lcp": {
+   "t": 452,
+   "size": 23940,
+   "url": "",
+   "el": "P Infinite Union privacy policy:"
+  },
+  "cls": 0,
+  "shifts": [],
+  "longTasks": {
+   "n": 2,
+   "max": 124,
+   "afterLoad": 0
+  },
+  "fonts": 895,
+  "dcl": 507,
+  "load": 855,
+  "renderBlocking": [],
+  "weightLoad": {
+   "html": 14.2,
+   "total": 103.5,
+   "font": 79.6,
+   "js": 9.6,
+   "img": 0
+  },
+  "weight6s": {
+   "html": 14.2,
+   "total": 125.7,
+   "font": 79.6,
+   "js": 9.6,
+   "img": 22.2
+  },
+  "analytics": [
+   {
+    "url": "www.googletagmanager.com/gtm.js",
+    "t": 911
+   }
+  ],
+  "waterfall": [
+   {
+    "s": 0,
+    "e": 233,
+    "kb": 14.2,
+    "prio": "VeryHigh",
+    "type": "html",
+    "url": "/en/services/privacy/"
+   },
+   {
+    "s": 194,
+    "e": 570,
+    "kb": 33.2,
+    "prio": "High",
+    "type": "font",
+    "url": "/assets/fonts/onest-latin.woff2"
+   },
+   {
+    "s": 242,
+    "e": 494,
+    "kb": 9.6,
+    "prio": "High",
+    "type": "js",
+    "url": "/assets/js/v3p.5e176e1876.js"
+   },
+   {
+    "s": 359,
+    "e": 848,
+    "kb": 30.8,
+    "prio": "VeryHigh",
+    "type": "font",
+    "url": "/assets/fonts/jbm-latin.woff2"
+   },
+   {
+    "s": 413,
+    "e": 765,
+    "kb": 15.6,
+    "prio": "VeryHigh",
+    "type": "font",
+    "url": "/assets/fonts/onest-cyrillic.woff2"
+   },
+   {
+    "s": 442,
+    "e": 445,
+    "kb": 0,
+    "prio": "Low",
+    "type": "img",
+    "url": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+   },
+   {
+    "s": 1158,
+    "e": 1433,
+    "kb": 22.1,
+    "prio": "Low",
+    "type": "img",
+    "url": "/assets/img/unit/d-wave.avif"
+   }
+  ],
+  "firstFrameOffset": 1,
+  "html": "js"
+ },
+ "fast3g /en/services/privacy/": {
+  "page": "/en/services/privacy/",
+  "profile": "fast3g",
+  "strip": "film/fast3g-en-services-privacy.jpg",
+  "firstPaint": 1100,
+  "h1Ready": 1700,
+  "stageReady": null,
+  "heroReady": 1700,
+  "viewReady": 1700,
+  "blankStage": [],
+  "stageTag": null,
+  "flashes": {
+   "h1": 0,
+   "stage": 0
+  },
+  "lcp": {
+   "t": 1008,
+   "size": 23940,
+   "url": "",
+   "el": "P Infinite Union privacy policy:"
+  },
+  "cls": 0.0008,
+  "shifts": [
+   {
+    "t": 1637,
+    "v": 0.0008,
+    "src": "#text."
+   }
+  ],
+  "longTasks": {
+   "n": 4,
+   "max": 178,
+   "afterLoad": 0
+  },
+  "fonts": 1899,
+  "dcl": 1454,
+  "load": 1850,
+  "renderBlocking": [],
+  "weightLoad": {
+   "html": 14.2,
+   "total": 103.5,
+   "font": 79.6,
+   "js": 9.6,
+   "img": 0
+  },
+  "weight6s": {
+   "html": 14.2,
+   "total": 125.7,
+   "font": 79.6,
+   "js": 9.6,
+   "img": 22.2
+  },
+  "analytics": [
+   {
+    "url": "www.googletagmanager.com/gtm.js",
+    "t": 1922
+   }
+  ],
+  "waterfall": [
+   {
+    "s": 0,
+    "e": 664,
+    "kb": 14.2,
+    "prio": "VeryHigh",
+    "type": "html",
+    "url": "/en/services/privacy/"
+   },
+   {
+    "s": 676,
+    "e": 1513,
+    "kb": 33.2,
+    "prio": "High",
+    "type": "font",
+    "url": "/assets/fonts/onest-latin.woff2"
+   },
+   {
+    "s": 742,
+    "e": 1430,
+    "kb": 9.6,
+    "prio": "High",
+    "type": "js",
+    "url": "/assets/js/v3p.5e176e1876.js"
+   },
+   {
+    "s": 886,
+    "e": 1837,
+    "kb": 30.8,
+    "prio": "VeryHigh",
+    "type": "font",
+    "url": "/assets/fonts/jbm-latin.woff2"
+   },
+   {
+    "s": 939,
+    "e": 1755,
+    "kb": 15.6,
+    "prio": "VeryHigh",
+    "type": "font",
+    "url": "/assets/fonts/onest-cyrillic.woff2"
+   },
+   {
+    "s": 981,
+    "e": 982,
+    "kb": 0,
+    "prio": "Low",
+    "type": "img",
+    "url": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+   },
+   {
+    "s": 2152,
+    "e": 2855,
+    "kb": 22.1,
+    "prio": "Low",
+    "type": "img",
+    "url": "/assets/img/unit/d-wave.avif"
+   }
+  ],
+  "firstFrameOffset": -11,
+  "html": "js"
+ },
+ "slow4g-desktop /": {
+  "page": "/",
+  "profile": "slow4g-desktop",
+  "strip": "film/slow4g-desktop-home.jpg",
+  "firstPaint": 2000,
+  "h1Ready": 2300,
+  "stageReady": 500,
+  "heroReady": 2300,
+  "viewReady": 2300,
+  "blankStage": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900,
+   1000,
+   1100,
+   1200,
+   1300,
+   1400,
+   1500,
+   1600,
+   1700,
+   1800,
+   1900,
+   2000
+  ],
+  "stageTag": "iu-mascot",
+  "flashes": {
+   "h1": 0,
+   "stage": 0
+  },
+  "lcp": {
+   "t": 416,
+   "size": 204960,
+   "url": "",
+   "el": "DIV Сайти, боти й реклама, які при"
+  },
+  "cls": 0.1016,
+  "shifts": [
+   {
+    "t": 508,
+    "v": 0.1015,
+    "src": "DIV. #text. DIV. DIV. DIV."
+   },
+   {
+    "t": 771,
+    "v": 0.0001,
+    "src": "#text. DIV."
+   }
+  ],
+  "longTasks": {
+   "n": 2,
+   "max": 110,
+   "afterLoad": 0
+  },
+  "fonts": 1074,
+  "dcl": 541,
+  "load": 987,
+  "renderBlocking": [],
+  "weightLoad": {
+   "html": 17.5,
+   "total": 137.2,
+   "font": 88.5,
+   "img": 22,
+   "js": 9.1
+  },
+  "weight6s": {
+   "html": 17.5,
+   "total": 137.2,
+   "font": 88.5,
+   "img": 22,
+   "js": 9.1
+  },
+  "analytics": [
+   {
+    "url": "www.googletagmanager.com/gtm.js",
+    "t": 1079
+   }
+  ],
+  "waterfall": [
+   {
+    "s": 0,
+    "e": 244,
+    "kb": 17.5,
+    "prio": "VeryHigh",
+    "type": "html",
+    "url": "/"
+   },
+   {
+    "s": 185,
+    "e": 461,
+    "kb": 15.6,
+    "prio": "High",
+    "type": "font",
+    "url": "/assets/fonts/onest-cyrillic.woff2"
+   },
+   {
+    "s": 233,
+    "e": 679,
+    "kb": 22,
+    "prio": "High",
+    "type": "img",
+    "url": "/assets/img/unit/d-idle.avif"
+   },
+   {
+    "s": 251,
+    "e": 529,
+    "kb": 9.1,
+    "prio": "High",
+    "type": "js",
+    "url": "/assets/js/v3.uk.e394586ff2.js"
+   },
+   {
+    "s": 324,
+    "e": 979,
+    "kb": 33.2,
+    "prio": "VeryHigh",
+    "type": "font",
+    "url": "/assets/fonts/onest-latin.woff2"
+   },
+   {
+    "s": 324,
+    "e": 971,
+    "kb": 30.8,
+    "prio": "VeryHigh",
+    "type": "font",
+    "url": "/assets/fonts/jbm-latin.woff2"
+   },
+   {
+    "s": 332,
+    "e": 746,
+    "kb": 8.9,
+    "prio": "VeryHigh",
+    "type": "font",
+    "url": "/assets/fonts/jbm-cyrillic.woff2"
+   }
+  ],
+  "firstFrameOffset": 17,
+  "html": "js"
+ },
+ "slow4g-desktop /en/": {
+  "page": "/en/",
+  "profile": "slow4g-desktop",
+  "strip": "film/slow4g-desktop-en.jpg",
+  "firstPaint": 2100,
+  "h1Ready": 2400,
+  "stageReady": 400,
+  "heroReady": 2400,
+  "viewReady": 2400,
+  "blankStage": [
+   100,
+   200,
+   300
+  ],
+  "stageTag": "iu-mascot",
+  "flashes": {
+   "h1": 0,
+   "stage": 0
+  },
+  "lcp": {
+   "t": 392,
+   "size": 195510,
+   "url": "",
+   "el": "DIV Websites, bots and ads that br"
+  },
+  "cls": 0.0027,
+  "shifts": [
+   {
+    "t": 807,
+    "v": 0.0027,
+    "src": "#text. DIV. DIV."
+   }
+  ],
+  "longTasks": {
+   "n": 2,
+   "max": 86,
+   "afterLoad": 0
+  },
+  "fonts": 879,
+  "dcl": 547,
+  "load": 846,
+  "renderBlocking": [],
+  "weightLoad": {
+   "html": 16.3,
+   "total": 111,
+   "font": 64,
+   "img": 22,
+   "js": 8.7
+  },
+  "weight6s": {
+   "html": 16.3,
+   "total": 111,
+   "font": 64,
+   "img": 22,
+   "js": 8.7
+  },
+  "analytics": [
+   {
+    "url": "www.googletagmanager.com/gtm.js",
+    "t": 915
+   }
+  ],
+  "waterfall": [
+   {
+    "s": 0,
+    "e": 243,
+    "kb": 16.3,
+    "prio": "VeryHigh",
+    "type": "html",
+    "url": "/en/"
+   },
+   {
+    "s": 183,
+    "e": 739,
+    "kb": 33.2,
+    "prio": "High",
+    "type": "font",
+    "url": "/assets/fonts/onest-latin.woff2"
+   },
+   {
+    "s": 225,
+    "e": 715,
+    "kb": 22,
+    "prio": "High",
+    "type": "img",
+    "url": "/assets/img/unit/d-idle.avif"
+   },
+   {
+    "s": 246,
+    "e": 529,
+    "kb": 8.7,
+    "prio": "High",
+    "type": "js",
+    "url": "/assets/js/v3.en.15d30ffa04.js"
+   },
+   {
+    "s": 314,
+    "e": 836,
+    "kb": 30.8,
+    "prio": "VeryHigh",
+    "type": "font",
+    "url": "/assets/fonts/jbm-latin.woff2"
+   }
+  ],
+  "firstFrameOffset": 13,
+  "html": "js"
+ }
+}

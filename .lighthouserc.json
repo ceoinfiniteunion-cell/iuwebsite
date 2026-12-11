@@ -7,9 +7,14 @@
         "http://localhost/services/websites/index.html",
         "http://localhost/pricing/index.html",
         "http://localhost/portfolio/index.html",
+        "http://localhost/blog/index.html",
         "http://localhost/blog/skilky-koshtuye-sayt-2026/index.html",
+        "http://localhost/services/privacy/index.html",
+        "http://localhost/404.html",
         "http://localhost/en/index.html",
-        "http://localhost/404.html"
+        "http://localhost/en/services/websites/index.html",
+        "http://localhost/en/pricing/index.html",
+        "http://localhost/en/portfolio/index.html"
       ],
       "numberOfRuns": 3,
       "settings": {
@@ -40,14 +45,14 @@
         "categories:performance": [
           "error",
           {
-            "minScore": 0.9,
+            "minScore": 0.95,
             "aggregationMethod": "median-run"
           }
         ],
         "categories:accessibility": [
           "error",
           {
-            "minScore": 0.95,
+            "minScore": 0.98,
             "aggregationMethod": "median-run"
           }
         ],
@@ -68,21 +73,21 @@
         "largest-contentful-paint": [
           "error",
           {
-            "maxNumericValue": 2000,
+            "maxNumericValue": 1800,
             "aggregationMethod": "median-run"
           }
         ],
         "cumulative-layout-shift": [
           "error",
           {
-            "maxNumericValue": 0.05,
+            "maxNumericValue": 0.02,
             "aggregationMethod": "median-run"
           }
         ],
         "total-blocking-time": [
           "error",
           {
-            "maxNumericValue": 200,
+            "maxNumericValue": 150,
             "aggregationMethod": "median-run"
           }
         ]

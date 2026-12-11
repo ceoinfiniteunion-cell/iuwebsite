@@ -7,7 +7,7 @@
     "lint:css": "stylelint \"src/css/**/*.css\"",
     "lint:js": "eslint index.html \"services/*/index.html\" src/js scripts",
     "lint": "npm run lint:html && npm run lint:css && npm run lint:js",
-    "lhci": "lhci autorun",
+    "lhci": "lhci autorun && lhci autorun --config=.lighthouserc.desktop.json",
     "start": "npx serve . -p ${PORT:-3000} -c serve.json",
     "build": "node scripts/render-design.mjs && node scripts/render-v3.mjs && node scripts/render-v3-pages.mjs && node scripts/sitemap.mjs",
     "test:e2e": "playwright test",
@@ -21,7 +21,10 @@
     "build:stills": "node scripts/render-3d-stills.mjs",
     "visual": "node scripts/visual-diff.mjs",
     "qa": "node scripts/qa.mjs",
-    "visual:v3": "node scripts/v3-diff.mjs"
+    "visual:v3": "node scripts/v3-diff.mjs",
+    "perf:audit": "node scripts/perf-audit.mjs",
+    "build:fonts": "node scripts/v3-fonts.mjs",
+    "build:3d": "node scripts/v3-3d.mjs"
   },
   "devDependencies": {
     "@html-eslint/eslint-plugin": "^0.63.0",

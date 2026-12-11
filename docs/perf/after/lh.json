@@ -1,0 +1,470 @@
+{
+ "mobile /": {
+  "perf": 100,
+  "a11y": 100,
+  "bp": 100,
+  "seo": 100,
+  "lcp": 1652,
+  "fcp": 1052,
+  "si": 1052,
+  "tbt": 0,
+  "cls": 0,
+  "kb": 104,
+  "jsKb": 10,
+  "lcpRuns": [
+   1504,
+   1653,
+   1652
+  ]
+ },
+ "mobile /services/websites/": {
+  "perf": 100,
+  "a11y": 100,
+  "bp": 100,
+  "seo": 100,
+  "lcp": 1652,
+  "fcp": 1052,
+  "si": 1052,
+  "tbt": 0,
+  "cls": 0,
+  "kb": 102,
+  "jsKb": 10,
+  "lcpRuns": [
+   1653,
+   1651,
+   1652
+  ]
+ },
+ "mobile /pricing/": {
+  "perf": 100,
+  "a11y": 100,
+  "bp": 100,
+  "seo": 100,
+  "lcp": 1501,
+  "fcp": 1051,
+  "si": 1051,
+  "tbt": 0,
+  "cls": 0,
+  "kb": 102,
+  "jsKb": 10,
+  "lcpRuns": [
+   1652,
+   1501,
+   1501
+  ]
+ },
+ "mobile /portfolio/": {
+  "perf": 100,
+  "a11y": 100,
+  "bp": 100,
+  "seo": 100,
+  "lcp": 1652,
+  "fcp": 1052,
+  "si": 1052,
+  "tbt": 0,
+  "cls": 0,
+  "kb": 152,
+  "jsKb": 10,
+  "lcpRuns": [
+   1653,
+   1652,
+   1651
+  ]
+ },
+ "mobile /blog/": {
+  "perf": 100,
+  "a11y": 100,
+  "bp": 100,
+  "seo": 100,
+  "lcp": 1426,
+  "fcp": 901,
+  "si": 901,
+  "tbt": 0,
+  "cls": 0,
+  "kb": 99,
+  "jsKb": 10,
+  "lcpRuns": [
+   1427,
+   1426,
+   1351
+  ]
+ },
+ "mobile /blog/skilky-koshtuye-sayt-2026/": {
+  "perf": 100,
+  "a11y": 100,
+  "bp": 100,
+  "seo": 100,
+  "lcp": 1501,
+  "fcp": 1051,
+  "si": 1051,
+  "tbt": 0,
+  "cls": 0,
+  "kb": 80,
+  "jsKb": 10,
+  "lcpRuns": [
+   1501,
+   1351,
+   1501
+  ]
+ },
+ "mobile /services/privacy/": {
+  "perf": 100,
+  "a11y": 100,
+  "bp": 100,
+  "seo": 66,
+  "lcp": 1351,
+  "fcp": 1051,
+  "si": 1051,
+  "tbt": 0,
+  "cls": 0,
+  "kb": 80,
+  "jsKb": 10,
+  "lcpRuns": [
+   1351,
+   1501,
+   1351
+  ]
+ },
+ "mobile /404.html": {
+  "perf": 100,
+  "a11y": 100,
+  "bp": 100,
+  "seo": 100,
+  "lcp": 1501,
+  "fcp": 901,
+  "si": 901,
+  "tbt": 0,
+  "cls": 0,
+  "kb": 98,
+  "jsKb": 10,
+  "lcpRuns": [
+   1501,
+   1501,
+   1351
+  ]
+ },
+ "mobile /en/": {
+  "perf": 100,
+  "a11y": 100,
+  "bp": 100,
+  "seo": 100,
+  "lcp": 1506,
+  "fcp": 1056,
+  "si": 1056,
+  "tbt": 0,
+  "cls": 0,
+  "kb": 102,
+  "jsKb": 9,
+  "lcpRuns": [
+   1506,
+   1503,
+   1651
+  ]
+ },
+ "mobile /en/services/websites/": {
+  "perf": 100,
+  "a11y": 100,
+  "bp": 100,
+  "seo": 100,
+  "lcp": 1651,
+  "fcp": 1051,
+  "si": 1051,
+  "tbt": 0,
+  "cls": 0,
+  "kb": 100,
+  "jsKb": 10,
+  "lcpRuns": [
+   1651,
+   1576,
+   1652
+  ]
+ },
+ "mobile /en/pricing/": {
+  "perf": 100,
+  "a11y": 100,
+  "bp": 100,
+  "seo": 100,
+  "lcp": 1652,
+  "fcp": 1052,
+  "si": 1052,
+  "tbt": 0,
+  "cls": 0,
+  "kb": 100,
+  "jsKb": 10,
+  "lcpRuns": [
+   1652,
+   1653,
+   1651
+  ]
+ },
+ "mobile /en/portfolio/": {
+  "perf": 100,
+  "a11y": 100,
+  "bp": 100,
+  "seo": 100,
+  "lcp": 1576,
+  "fcp": 1051,
+  "si": 1051,
+  "tbt": 0,
+  "cls": 0,
+  "kb": 126,
+  "jsKb": 10,
+  "lcpRuns": [
+   1727,
+   1576,
+   1576
+  ]
+ },
+ "mobile /en/services/privacy/": {
+  "perf": 100,
+  "a11y": 100,
+  "bp": 100,
+  "seo": 66,
+  "lcp": 1501,
+  "fcp": 1051,
+  "si": 1051,
+  "tbt": 0,
+  "cls": 0,
+  "kb": 78,
+  "jsKb": 10,
+  "lcpRuns": [
+   1501,
+   1501,
+   1351
+  ]
+ },
+ "desktop /": {
+  "perf": 100,
+  "a11y": 96,
+  "bp": 100,
+  "seo": 100,
+  "lcp": 362,
+  "fcp": 287,
+  "si": 287,
+  "tbt": 0,
+  "cls": 0,
+  "kb": 114,
+  "jsKb": 10,
+  "lcpRuns": [
+   362,
+   361,
+   402
+  ]
+ },
+ "desktop /services/websites/": {
+  "perf": 100,
+  "a11y": 100,
+  "bp": 100,
+  "seo": 100,
+  "lcp": 361,
+  "fcp": 284,
+  "si": 284,
+  "tbt": 0,
+  "cls": 0,
+  "kb": 102,
+  "jsKb": 10,
+  "lcpRuns": [
+   363,
+   343,
+   361
+  ]
+ },
+ "desktop /pricing/": {
+  "perf": 100,
+  "a11y": 100,
+  "bp": 100,
+  "seo": 100,
+  "lcp": 363,
+  "fcp": 284,
+  "si": 284,
+  "tbt": 0,
+  "cls": 0,
+  "kb": 102,
+  "jsKb": 10,
+  "lcpRuns": [
+   363,
+   363,
+   361
+  ]
+ },
+ "desktop /portfolio/": {
+  "perf": 100,
+  "a11y": 100,
+  "bp": 100,
+  "seo": 100,
+  "lcp": 383,
+  "fcp": 286,
+  "si": 286,
+  "tbt": 0,
+  "cls": 0,
+  "kb": 213,
+  "jsKb": 10,
+  "lcpRuns": [
+   382,
+   383,
+   383
+  ]
+ },
+ "desktop /blog/": {
+  "perf": 100,
+  "a11y": 100,
+  "bp": 100,
+  "seo": 100,
+  "lcp": 323,
+  "fcp": 244,
+  "si": 244,
+  "tbt": 0,
+  "cls": 0,
+  "kb": 99,
+  "jsKb": 10,
+  "lcpRuns": [
+   323,
+   323,
+   322
+  ]
+ },
+ "desktop /blog/skilky-koshtuye-sayt-2026/": {
+  "perf": 100,
+  "a11y": 100,
+  "bp": 100,
+  "seo": 100,
+  "lcp": 321,
+  "fcp": 284,
+  "si": 284,
+  "tbt": 0,
+  "cls": 0,
+  "kb": 80,
+  "jsKb": 10,
+  "lcpRuns": [
+   321,
+   321,
+   321
+  ]
+ },
+ "desktop /services/privacy/": {
+  "perf": 100,
+  "a11y": 100,
+  "bp": 100,
+  "seo": 66,
+  "lcp": 361,
+  "fcp": 284,
+  "si": 284,
+  "tbt": 0,
+  "cls": 0,
+  "kb": 80,
+  "jsKb": 10,
+  "lcpRuns": [
+   361,
+   323,
+   362
+  ]
+ },
+ "desktop /404.html": {
+  "perf": 100,
+  "a11y": 100,
+  "bp": 100,
+  "seo": 100,
+  "lcp": 323,
+  "fcp": 244,
+  "si": 244,
+  "tbt": 0,
+  "cls": 0,
+  "kb": 98,
+  "jsKb": 10,
+  "lcpRuns": [
+   323,
+   323,
+   323
+  ]
+ },
+ "desktop /en/": {
+  "perf": 100,
+  "a11y": 96,
+  "bp": 100,
+  "seo": 100,
+  "lcp": 402,
+  "fcp": 287,
+  "si": 287,
+  "tbt": 0,
+  "cls": 0,
+  "kb": 113,
+  "jsKb": 9,
+  "lcpRuns": [
+   402,
+   402,
+   401
+  ]
+ },
+ "desktop /en/services/websites/": {
+  "perf": 100,
+  "a11y": 100,
+  "bp": 100,
+  "seo": 100,
+  "lcp": 363,
+  "fcp": 284,
+  "si": 284,
+  "tbt": 0,
+  "cls": 0,
+  "kb": 100,
+  "jsKb": 10,
+  "lcpRuns": [
+   364,
+   362,
+   363
+  ]
+ },
+ "desktop /en/pricing/": {
+  "perf": 100,
+  "a11y": 100,
+  "bp": 100,
+  "seo": 100,
+  "lcp": 362,
+  "fcp": 285,
+  "si": 285,
+  "tbt": 0,
+  "cls": 0,
+  "kb": 100,
+  "jsKb": 10,
+  "lcpRuns": [
+   362,
+   362,
+   362
+  ]
+ },
+ "desktop /en/portfolio/": {
+  "perf": 100,
+  "a11y": 100,
+  "bp": 100,
+  "seo": 100,
+  "lcp": 382,
+  "fcp": 284,
+  "si": 284,
+  "tbt": 0,
+  "cls": 0,
+  "kb": 147,
+  "jsKb": 10,
+  "lcpRuns": [
+   382,
+   382,
+   381
+  ]
+ },
+ "desktop /en/services/privacy/": {
+  "perf": 100,
+  "a11y": 100,
+  "bp": 100,
+  "seo": 66,
+  "lcp": 361,
+  "fcp": 283,
+  "si": 283,
+  "tbt": 0,
+  "cls": 0,
+  "kb": 78,
+  "jsKb": 10,
+  "lcpRuns": [
+   361,
+   321,
+   361
+  ]
+ }
+}

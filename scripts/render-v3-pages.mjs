@@ -8,9 +8,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { minify } from 'terser';
-import { cfg, byPath, seoHead, GTM, GTAG, BOOT, csp, sha256, CONTACTS } from './lib/seo.mjs';
+import { cfg, byPath, seoHead, GTM, GTAG, BOOT, SPEC, csp, sha256, CONTACTS } from './lib/seo.mjs';
 import { CASES } from './lib/cases-v3.mjs';
-import { read, hash, esc, minCss, still, shot, siteJs, heroPreload } from './lib/v3-common.mjs';
+const CORE_FONT = '/assets/fonts/' + fs.readdirSync('assets/fonts').find(f => /^onest-core\.[0-9a-f]+\.woff2$/.test(f));
+import { read, hash, esc, minCss, still, shot, siteJs, heroPreload, fontStacks } from './lib/v3-common.mjs';
 
 const args = process.argv.slice(2);
 const only = (args.find(a => a.startsWith('--only=')) || '').slice(7).split(',').filter(Boolean);
@@ -365,7 +366,7 @@ function stage(pathname, alt) {
   const [, expr, pose] = FAM.find(([re]) => re.test(pathname)) || [null, 'happy', 'idle'];
   const poster = 'd-' + pose;
   return `<div class="v-hero-stage" data-hero-stage aria-hidden="true">${still(poster, { w: 460, eager: true, alt: '', attrs: 'data-hero-static' })}`
-    + `<iu-mascot theme="dark" expression="${expr}" pose="${pose}" yaw="-0.35" poster="${poster}" follow aria-hidden="true"></iu-mascot></div>`;
+    + `<iu-mascot theme="dark" expression="${expr}" pose="${pose}" yaw="-0.35" poster="${poster}" follow aria-hidden="true">${still(poster, { w: 460 })}</iu-mascot></div>`; // inner poster: adopted by iu-mascot.js, wakes after load (the static still above is the first paint)
   void alt;
 }
 function crumbs(ctx) {
@@ -655,9 +656,9 @@ for (const f of files) {
   const mainHtml = renderMain(blocks, ctx);
   const faq = blocks.filter(v => v._faq).flatMap(v => v._faq);
   const items = (blocks.find(v => v._items) || {})._items || [];
-  const scripts = [GTM, GTAG, BOOT];
+  const scripts = [GTM, GTAG, BOOT, SPEC];
   const L = ctx.L;
-  const preFonts = L === 'en' ? ['/assets/fonts/onest-latin.woff2'] : ['/assets/fonts/onest-cyrillic.woff2'] /* latin (digits, punctuation) loads on demand: fewer bytes ahead of first paint */;
+  const preFonts = [CORE_FONT]; // the Onest core subset (scripts/v3-fonts.mjs) renders the whole first screen, UK and EN
   const og = `/assets/img/og/${L === 'en' ? 'en' : (OG[p.type] || 'service')}.jpg`;
   const out = `<!DOCTYPE html>
 <html lang="${L}">
@@ -672,6 +673,7 @@ ${preFonts.map(x => `<link rel="preload" href="${x}" as="font" type="font/woff2"
 <style>${critical}</style>
 <script>${GTM}</script>
 <script>${GTAG}</script>
+<script type="speculationrules">${SPEC}</script>
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WXZW3NHF" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
@@ -692,7 +694,7 @@ ${bar(ctx)}
 `;
   const file = d.template === '404' ? '404.html' : d.path.slice(1) + 'index.html';
   fs.mkdirSync(path.dirname(file) || '.', { recursive: true });
-  fs.writeFileSync(file, out.replace(/[ \t]+$/gm, ''));
+  fs.writeFileSync(file, fontStacks(out).replace(/[ \t]+$/gm, ''));
   console.log(`wrote ${file} (${(Buffer.byteLength(out) / 1024).toFixed(0)} KB, faq ${faq.length}${items.length ? ', items ' + items.length : ''})`);
 }
 for (const r of report) console.warn('warn', r);

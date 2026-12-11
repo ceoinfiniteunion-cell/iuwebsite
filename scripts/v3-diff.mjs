@@ -1,6 +1,7 @@
 // Redesign v3 gate: section-by-section visual diff, prototype (design/v3/*.dc.html) vs the built page.
 // Both sides are static: the prototype's behaviour scripts are stubbed, the site's bundle is blocked (no reveals,
-// counters, typing). Regions whose content is different on purpose (3D mascot vs still, screenshot slots vs real
+// counters, typing). Regions whose content is different on purpose (3D mascot vs still, its CSS glow — on from the first
+// frame on the site, script-lit in the prototype —, screenshot slots vs real
 // screenshots) are masked on both sides; so are fixed bars. What is left — layout, type, colour — must match.
 // Usage: node scripts/v3-diff.mjs [--site http://localhost:3100] [--out .cache/v3/diff] [--widths 390,768,1440]
 import fs from 'node:fs';
@@ -20,7 +21,7 @@ fs.mkdirSync(OUT, { recursive: true });
 const STUBS = /\/(iu-site|iu-mobile|iu-mascot|image-slot)\.js$/;
 const FONTS = fs.readFileSync('src/v3/fonts.css', 'utf8');
 // the same masking and freezing on both sides
-const MASK = `iu-mascot,image-slot,[data-still],picture,.iu-noshot,iframe,img[src*="europe-dots"]{visibility:hidden!important}
+const MASK = `iu-mascot,[data-hero-glow],image-slot,[data-still],picture,.iu-noshot,iframe,img[src*="europe-dots"]{visibility:hidden!important}
 *,*::before,*::after{animation:none!important;transition:none!important;caret-color:transparent!important}
 [data-reveal]{opacity:1!important;transform:none!important}`;
 
@@ -62,6 +63,9 @@ function compare(a, b, diff) {
 }
 
 const srv = await startServer(V3, { transform });
+// --site self: serve the built site from this process (qa.mjs runs us synchronously, its own server can't answer)
+const own = SITE === 'self' ? await startServer(process.cwd()) : null;
+const SITE_URL = own ? `http://127.0.0.1:${own.port}` : SITE;
 const browser = await chromium.launch();
 const report = [];
 try {
@@ -81,7 +85,7 @@ try {
       if (side === 'mock') {
         await page.goto(`http://127.0.0.1:${srv.port}/${encodeURIComponent(pg.mock(W))}`);
         await page.waitForSelector('.sc-host section', { state: 'attached', timeout: 30000 });
-      } else await page.goto(SITE + pg.path, { waitUntil: 'load' });
+      } else await page.goto(SITE_URL + pg.path, { waitUntil: 'load' });
       const els = await sections(page, side === 'mock' ? '.sc-host' : (W < 820 ? '[data-v3=m]' : '[data-v3=d]'));
       shots[side] = [];
       for (const [i, e] of els.entries()) {
@@ -101,6 +105,17 @@ try {
       report.push({ page: pg.name, W, i, id: s.id.replace(/^m-/, ''), ...r });
     }
   }
-} finally { await browser.close(); srv.close(); }
+} finally { await browser.close(); srv.close(); own?.close(); }
 fs.writeFileSync(path.join(OUT, 'report.json'), JSON.stringify(report, null, 1));
 for (const r of report) console.log(`${r.page} ${String(r.W).padStart(4)} #${String(r.i).padStart(2)} ${r.id.padEnd(14)} ${String(r.pct).padStart(6)}%  ${r.dh ? 'Δh ' + r.dh + 'px' : ''}${r.note || ''}`);
+
+// Gate (--gate): every section ≤ 0.5 %, except the deliberate deviations listed in REDESIGN_REPORT.md
+// («Отступления от макета»): consent line under the form, extra footer links, real cases / facts. Their ceiling is
+// the value accepted at the v3 merge + a small margin, so a new regression inside them still fails.
+if (process.argv.includes('--gate')) {
+  const ALLOW = { contact: 5.5, footer: 21, cases: 3, section: 11 };
+  const bad = report.filter(r => r.pct > (r.W >= 820 || r.id === 'contact' || r.id === 'footer' ? ALLOW[r.id] ?? 0.5 : 0.5));
+  for (const r of bad) console.log(`FAIL ${r.page} ${r.W} #${r.i} ${r.id}: ${r.pct}% > allowed`);
+  console.log(bad.length ? `v3 visual gate: ${bad.length} section(s) over the limit` : 'v3 visual gate: OK');
+  if (bad.length) process.exitCode = 1;
+}
