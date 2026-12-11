@@ -154,7 +154,15 @@ export function seoHead(p, opts = {}) {
 }
 
 // GTM is injected after `load` (+ idle, ≤ 2 s): dataLayer / gtag calls made earlier are queued and replayed by GTM.
-export const GTM = "addEventListener('load',function(){(window.requestIdleCallback||setTimeout)(function(){(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-WXZW3NHF')},{timeout:2000})});";
+// GTM (+ Ads, GA) off the critical path: after load + 1.5 s + idle, never while the page is only prerendered
+// (Speculation Rules) — it starts when the visitor actually opens the page.
+export const GTM = "(function(w,d){function go(){(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(w,d,'script','dataLayer','GTM-WXZW3NHF')}function later(){setTimeout(function(){(w.requestIdleCallback||setTimeout)(go,{timeout:3000})},1500)}function arm(){if(d.readyState==='complete')later();else w.addEventListener('load',later,{once:true})}if(d.prerendering)d.addEventListener('prerenderingchange',arm,{once:true});else arm()})(window,document);";
+// Instant navigation: same-site pages are prerendered when a link is hovered / pressed ("moderate"; Chrome skips it on
+// Save-Data, battery saver and low memory), prefetched on pointer-down otherwise. Not for anchors, query URLs, assets.
+// The URL is matched in object form (search: ''): the string pattern '/*\\?*' matched every URL, so not() excluded all links.
+export const SPEC = JSON.stringify({
+  prerender: [{ where: { and: [{ href_matches: { pathname: '/*', search: '' } }, { not: { href_matches: '/assets/*' } }, { not: { selector_matches: '[rel~=nofollow],[download],[target=_blank]' } }] }, eagerness: 'moderate' }],
+}).replace(/([{}])(?=[{}])/g, '$1 '); // no '}}' / '{{' (check:static flags template braces); still valid JSON
 export const GTAG = "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','AW-18360841103');";
 // First-paint flags: ?static=1 (tests), returning visitor (no preloader), arriving through the page-transition veil.
 export const BOOT = "(function(d){var h=d.documentElement,c=h.classList;c.add('js');if(innerHeight>0)h.style.setProperty('--vh0',innerHeight/100+'px');try{if(/[?&]static=1/.test(location.search)){c.add('static','no-loader');return}var s=sessionStorage;if(s.getItem('iu_seen')||matchMedia('(prefers-reduced-motion: reduce)').matches)c.add('no-loader');if(s.getItem('iu_veil')){s.removeItem('iu_veil');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)c.add('veil-in')}}catch(e){}})(document);";

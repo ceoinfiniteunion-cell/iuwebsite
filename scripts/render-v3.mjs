@@ -10,9 +10,10 @@ import crypto from 'node:crypto';
 import { parse } from 'node-html-parser';
 import { minify } from 'terser';
 import { captureV3, V3 } from './lib/capture-v3.mjs';
-import { byPath, seoHead, GTM, GTAG, BOOT, csp, sha256, CONTACTS } from './lib/seo.mjs';
+import { byPath, seoHead, GTM, GTAG, BOOT, SPEC, csp, sha256, CONTACTS } from './lib/seo.mjs';
 import { CASES, FACTS, SRV } from './lib/cases-v3.mjs';
-import { heroPreload } from './lib/v3-common.mjs';
+const CORE_FONT = '/assets/fonts/' + fs.readdirSync('assets/fonts').find(f => /^onest-core\.[0-9a-f]+\.woff2$/.test(f));
+import { heroPreload, fontStacks, assets3d, lqipStyle } from './lib/v3-common.mjs';
 
 const CACHE = path.resolve('.cache/v3');
 const read = f => fs.readFileSync(f, 'utf8');
@@ -50,6 +51,15 @@ for (const [i, c] of CASES.entries()) for (const [il, l] of [['ua', 'uk'], ['en'
 const STILL = '/assets/img/unit/';
 const POSTER = { idle: 'd-idle', wave: 'd-wave', point: 'd-point', pointR: 'd-point', think: 'd-think', cheer: 'd-cheer', present: 'd-present', type: 'd-type', hold: 'd-present', reach: 'd-point' };
 
+// <picture> for a live <iu-mascot>: same structure iu-mascot.js builds (source + img), but rendered at build time.
+// Hero box: 1440 desktop ≈ 330 px wide, phone ≈ 210 px (measured): 360w covers DPR 1, 720w DPR 2.
+function posterPic(name, hero, tree) {
+  const sizes = hero ? (tree === 'd' ? '(min-width: 820px) 330px, 210px' : '210px') : 'auto, 240px';
+  const lz = !hero;
+  return `<picture data-still="${name}"${lz ? ' data-lz' : ''}>`
+    + `<source type="image/avif" ${lz ? '' : `srcset="${STILL}${name}-360.avif 360w, ${STILL}${name}.avif 720w" `}sizes="${sizes}">`
+    + `<img src="${lz ? BLANK : `${STILL}${name}.webp`}"${lz ? '' : ` srcset="${STILL}${name}-360.webp 360w, ${STILL}${name}.webp 720w"`} sizes="${sizes}" width="720" height="1000" alt="" decoding="async" ${hero ? `fetchpriority="high" data-lqip style="${lqipStyle(name)}"` : 'loading="lazy"'}></picture>`;
+}
 const BLANK = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
 function picture(name, { w, crop, eager, alt, style, attrs = '' }) {
   const sizes = `${Math.max(60, Math.min(720, +w || 240))}px`;
@@ -59,7 +69,7 @@ function picture(name, { w, crop, eager, alt, style, attrs = '' }) {
   const lz = !eager;
   return `<picture ${attrs} data-still="${name}"${lz ? ' data-lz' : ''} style="${esc(style || '')};display:block">`
     + `<source type="image/avif" ${lz ? '' : `srcset="${STILL}${name}-360.avif 360w, ${STILL}${name}.avif 720w" `}sizes="${sizes}">`
-    + `<img src="${lz ? BLANK : `${STILL}${name}.webp`}"${lz ? '' : ` srcset="${STILL}${name}-360.webp 360w, ${STILL}${name}.webp 720w"`} sizes="${sizes}" width="720" height="1000" alt="${esc(alt || '')}" decoding="async" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} style="display:block;width:100%;height:100%;${fit}"></picture>`;
+    + `<img src="${lz ? BLANK : `${STILL}${name}.webp`}"${lz ? '' : ` srcset="${STILL}${name}-360.webp 360w, ${STILL}${name}.webp 720w"`} sizes="${sizes}" width="720" height="1000" alt="${esc(alt || '')}" decoding="async" ${eager ? 'fetchpriority="high" data-lqip' : 'loading="lazy"'} style="display:block;width:100%;height:100%;${fit}${eager ? ';' + lqipStyle(name) : ''}"></picture>`;
 }
 
 function shot(c, { phone, w, fill }) {
@@ -116,6 +126,18 @@ function rewrite(htmlStr, { tree, page, alt }) {
     b.replaceWith(parse(`<a href="${href}" hreflang="${l === 'ua' ? 'uk' : 'en'}" lang="${l === 'ua' ? 'uk' : 'en'}"${on ? ' aria-current="true"' : ''} style="${esc(st)};${on ? onSt : offSt};display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;box-sizing:border-box;text-decoration:none">${l === 'ua' ? 'UA' : 'EN'}</a>`));
   }
 
+  // No preloader (deviation from the v3 prototype): it covered a first screen that was already painted for ~1.8 s.
+  // The hero (text + mascot still) is the first frame now.
+  for (const p of $$('[data-preloader]')) p.remove();
+  // the hero glow is pure CSS (radial-gradient): on from the first frame, so the still → live cross-fade changes nothing
+  for (const g of $$('[data-hero-glow]')) g.setAttribute('style', (g.getAttribute('style') || '').replace(/opacity:\s*0\s*;/, 'opacity: 1;'));
+  // case labels «Задача / Що зробили / Результат» (11 px on white): the prototype's #8a8380 is 3.7:1, below WCAG AA —
+  // the same warm grey, darkened to 5.0:1
+  for (const s of $$('span[style*="width: 104px"]')) {
+    const st = s.getAttribute('style') || '';
+    if (/color:\s*rgb\(138, 131, 128\)/.test(st)) s.setAttribute('style', st.replace(/rgb\(138, 131, 128\)/, 'rgb(117, 112, 109)'));
+  }
+
   // stills / live mascot
   for (const m of $$('iu-mascot')) {
     const st = m.getAttribute('static'), style = m.getAttribute('style') || '', w = m.getAttribute('data-w');
@@ -126,8 +148,12 @@ function rewrite(htmlStr, { tree, page, alt }) {
       const pose = m.getAttribute('pose') || 'idle', theme = m.getAttribute('theme') || 'dark';
       m.setAttribute('poster', (theme === 'light' ? 'l' : 'd') + '-' + (POSTER[pose] || 'd-idle').slice(2));
       m.setAttribute('aria-hidden', 'true');
-      if (m.closest('#top')) m.setAttribute('eager', ''); // hero still = LCP: eager + high priority (preloaded in <head>)
+      const hero = !!m.closest('#top');
+      if (hero) m.setAttribute('eager', ''); // hero still = LCP: eager + high priority
       m.removeAttribute('data-w');
+      // The poster is in the HTML (iu-mascot.js adopts it): the still shows from the first frame, before any script.
+      // Hero: eager, fetchpriority=high, sized for its box; the rest wake after load (data-lz, see site.js).
+      m.set_content(posterPic(m.getAttribute('poster'), hero, tree));
     }
   }
 
@@ -268,13 +294,12 @@ const v3Css = read('src/v3/v3.css');
 // never strip the space BEFORE ':' — in a selector it is the descendant combinator (`[data-v3] :is(a)` ≠ `[data-v3]:is(a)`)
 const minCss = s => s.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ').replace(/\s*([{};,>])\s*/g, '$1').replace(/:\s+/g, ':').replace(/;}/g, '}').trim();
 
-const dir3d = fs.readdirSync('assets/3d').find(f => /^[0-9a-f]{10}$/.test(f) && fs.existsSync(path.join('assets/3d', f, 'iu-mascot.js')));
-const glbUnit = (fs.readdirSync('assets/3d').find(f => /^unit-v8-[0-9a-f]{8}\.glb$/.test(f)) || '');
+const A3D = assets3d(); // scripts/v3-3d.mjs: esbuild bundle + meshopt GLBs (desktop / phone)
 function siteJs(lang) {
   const il = lang === 'en' ? 'en' : 'ua';
   const say = { desk: DICT.IU_SAY[il] || {}, mob: Object.assign({}, DICT.IU_SAY_M.ua, DICT.IU_SAY_M[il] || {}) };
   if (il === 'ua') say.mob = DICT.IU_SAY_M.ua;
-  return read('src/v3/site.js').replace('__SAY__', JSON.stringify(say)).replace('__3D_BASE__', dir3d ? `/assets/3d/${dir3d}/` : '/assets/3d/none/').replace('__GLB_UNIT__', glbUnit ? `/assets/3d/${glbUnit}` : '');
+  return read('src/v3/site.js').replace('__SAY__', JSON.stringify(say)).replace('__3D_BASE__', A3D.base).replace('__GLB_UNIT__', A3D.glb).replace('__GLB_UNIT_M__', A3D.glbM);
 }
 
 // ---------------------------------------------------------------- phase 2: write pages
@@ -301,14 +326,14 @@ for (const page of PAGES) {
   const faq = [...parse(dHtml).querySelectorAll('details'), ...parse(mHtml).querySelectorAll('details')].filter(dt => !dt.closest('footer')).map(dt => ({ q: dt.querySelector('summary')?.text.replace(/\s+/g, ' ').replace(/\s*[+×]\s*$/, '').trim(), a: dt.childNodes.filter(n => n.rawTagName !== 'summary').map(n => n.text).join(' ').replace(/\s+/g, ' ').trim() })).filter(f => f.q && f.a && !seenQ.has(f.q) && seenQ.add(f.q));
 
   const critical = minCss(fontsCss) + minCss(base) + minCss(v3Css) + hovCss;
-  const scripts = [GTM, GTAG, BOOT];
+  const scripts = [GTM, GTAG, BOOT, SPEC];
   // LCP = the hero still: desktop (poster of the live mascot, built by iu-mascot.js) and phone (<picture> in the markup)
   const dPoster = (dHtml.match(/<iu-mascot[^>]*\beager\b[^>]*>/) || [''])[0].match(/poster="([^"]+)"/);
   const heroLinks = [
     dPoster ? `<link rel="preload" as="image" type="image/avif" imagesrcset="/assets/img/unit/${dPoster[1]}-360.avif 360w, /assets/img/unit/${dPoster[1]}.avif 720w" imagesizes="560px" media="(min-width: 820px)" fetchpriority="high">` : '',
     mHtml.includes('data-hero-static') ? heroPreload(mHtml.slice(mHtml.indexOf('data-hero-static')), { media: '(max-width: 819.98px)' }) : '',
   ].filter(Boolean).join('\n');
-  const preFonts = page.lang === 'en' ? ['/assets/fonts/onest-latin.woff2'] : ['/assets/fonts/onest-cyrillic.woff2'] /* latin (digits, punctuation) loads on demand: fewer bytes ahead of first paint */;
+  const preFonts = [CORE_FONT]; // the Onest core subset (scripts/v3-fonts.mjs) renders the whole first screen, UK and EN
   const out = `<!DOCTYPE html>
 <html lang="${page.lang}">
 <head>
@@ -322,6 +347,7 @@ ${preFonts.map(f => `<link rel="preload" href="${f}" as="font" type="font/woff2"
 <style>${critical}</style>
 <script>${GTM}</script>
 <script>${GTAG}</script>
+<script type="speculationrules">${SPEC}</script>
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WXZW3NHF" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
@@ -335,6 +361,6 @@ ${preFonts.map(f => `<link rel="preload" href="${f}" as="font" type="font/woff2"
 </html>
 `;
   const file = page.path === '/' ? 'index.html' : page.path.slice(1) + 'index.html';
-  fs.writeFileSync(file, out.replace(/[ \t]+$/gm, ''));
+  fs.writeFileSync(file, fontStacks(out).replace(/[ \t]+$/gm, ''));
   console.log(`wrote ${file} (${(Buffer.byteLength(out) / 1024).toFixed(0)} KB, faq ${faq.length}, hover ${Object.keys(hov).length}, ${jsName})`);
 }

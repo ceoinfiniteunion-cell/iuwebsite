@@ -3,9 +3,9 @@
 // (one context, one PMREM per theme) blitted into per-instance canvases, at most MAX_LIVE animated at a time.
 import * as THREE from './vendor/three.module.min.js';
 import { GLTFLoader } from './vendor/GLTFLoader.js';
-import { DRACOLoader } from './vendor/DRACOLoader.js';
+import { MeshoptDecoder } from './vendor/meshopt_decoder.module.js';
 
-const MAX_LIVE = 2, FPS_MIN = 40, FPS_WINDOW = 2000, LOWFPS_KEY = 'iu-mascot-lowfps';
+const MAX_LIVE = 2, FPS_MIN = 45, FPS_WINDOW = 2000, LOWFPS_KEY = 'iu-mascot-lowfps';
 const JN = ['pelvis', 'neck', 'head', 'shoulder_L', 'shoulder_R', 'elbow_L', 'elbow_R'];
 // pose = joint -> [x,y,z] euler offset (parent space) on top of the built stance
 const POSES = {
@@ -24,6 +24,7 @@ const ICONS = ['code', 'telegram', 'crm', 'chart', 'seo', 'content', 'redesign']
 const POSE_STILLS = new Set(['idle', 'wave', 'point', 'think', 'cheer', 'present', 'type']);
 
 const mq = (q) => matchMedia(q).matches;
+const yieldMain = () => new Promise((r) => (globalThis.scheduler && scheduler.yield ? scheduler.yield().then(r) : setTimeout(r, 0)));
 const isNarrow = () => innerWidth < 820 || mq('(pointer: coarse)');
 const lowFps = () => { try { return sessionStorage.getItem(LOWFPS_KEY) === '1'; } catch { return false; } };
 /** Device/user gates that keep WebGL off entirely (the still is shown instead). */
@@ -31,7 +32,9 @@ function liveAllowed() {
   if (mq('(prefers-reduced-motion: reduce)')) return false;
   const c = navigator.connection;
   if (c && c.saveData) return false;
+  if (c && /(^|-)(2g|3g)$/.test(c.effectiveType || '')) return false;
   if (navigator.deviceMemory && navigator.deviceMemory <= 4) return false;
+  if (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) return false;
   return !lowFps();
 }
 const pageIdle = new Promise((res) => {
@@ -126,10 +129,8 @@ function getEngine() {
     catch { return null; }
     renderer.setPixelRatio(1); renderer.setClearColor(0x000000, 0); renderer.toneMapping = THREE.NeutralToneMapping;
     canvas.addEventListener('webglcontextlost', () => degrade(false));
-    const draco = new DRACOLoader(); draco.setDecoderPath(new URL('./vendor/draco/', import.meta.url).href); draco.setWorkerLimit(1);
-    const loader = new GLTFLoader(); loader.setDRACOLoader(draco);
+    const loader = new GLTFLoader(); loader.setMeshoptDecoder(MeshoptDecoder); // meshopt GLB (scripts/v3-3d.mjs)
     const gltf = await loader.loadAsync(cfg.glb);
-    draco.dispose();
     const hcv = document.createElement('canvas'); hcv.width = hcv.height = 64;
     const hx = hcv.getContext('2d'), hg = hx.createRadialGradient(32, 32, 0, 32, 32, 32);
     hg.addColorStop(0, 'rgba(255,40,20,1)'); hg.addColorStop(0.35, 'rgba(255,24,8,0.35)'); hg.addColorStop(1, 'rgba(255,0,0,0)');
@@ -150,6 +151,11 @@ function frame(now) {
   raf = 0;
   if (dead || document.visibilityState !== 'visible') { fps.last = 0; return; }
   let n = 0;
+  if (!drawNow(now)) { // skipped (calm): still a display frame for the fps probe
+    if (![...live].some((m) => m._inView)) { fps.last = 0; return; }
+    if (!fps.done && fps.last && now - fps.last <= 250) fps.n++;
+    fps.last = now; raf = requestAnimationFrame(frame); return;
+  }
   for (const m of live) if (m._inView && m._draw(now)) n++;
   if (!n) { fps.last = 0; return; } // nothing to draw: stop the loop entirely, kick() restarts it
   if (!fps.done) {
@@ -159,6 +165,19 @@ function frame(now) {
   }
   raf = requestAnimationFrame(frame);
 }
+// Calm (no pointer / scroll / touch for 3 s): the idle sway is slow, every other display frame is enough — half the GPU
+// and battery. Input brings full rate back at once. The fps probe above counts display frames, not drawn ones.
+let calmFrom = 0, skip = false;
+const stir = () => { calmFrom = performance.now() + 3000; };
+['pointermove', 'pointerdown', 'scroll', 'touchstart', 'keydown'].forEach((e) => addEventListener(e, stir, { passive: true, capture: true }));
+stir();
+const drawNow = (now) => { if (now < calmFrom) return true; skip = !skip; return skip; };
+// bfcache-friendly: no unload handler. Leaving pauses the loop; a real unload (not persisted) frees the GPU objects.
+addEventListener('pagehide', (e) => {
+  if (raf) cancelAnimationFrame(raf); raf = 0; fps.last = 0;
+  if (!e.persisted && engine && !dead) { dead = true; engine.renderer.dispose(); }
+});
+addEventListener('pageshow', (e) => { if (e.persisted) { fps.last = 0; kick(); } });
 /** Too slow / context lost: drop WebGL for the rest of the page (and the session if slow). */
 function degrade(slow) {
   if (dead) return; dead = true;
@@ -202,8 +221,10 @@ class IUMascot extends HTMLElement {
   connectedCallback() {
     if (this._init) return; this._init = true;
     const st = this.getAttribute('static');
-    this._pic = this._mkPic(st || defaultStill(this), this.hasAttribute('eager'));
-    this.prepend(this._pic);
+    // the build renders the poster into the HTML (visible before any script): adopt it instead of making a second one
+    const pre = this.querySelector(':scope > picture');
+    if (pre && pre.querySelector('source') && pre.querySelector('img')) { this._pic = pre; if (st) this._setSrc(st); }
+    else { this._pic = this._mkPic(st || defaultStill(this), this.hasAttribute('eager')); this.prepend(this._pic); }
     if (st) return; // static: never any WebGL
     this._onMove = (e) => { const r = this.getBoundingClientRect(); this._mx = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (innerWidth * 0.5))); this._my = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height * 0.3)) / (innerHeight * 0.5))); };
     if (this.hasAttribute('follow')) addEventListener('pointermove', this._onMove, { passive: true });
@@ -233,7 +254,8 @@ class IUMascot extends HTMLElement {
 
   /* ---- still ---- */
   _setSrc(name) {
-    const b = cfg.renders, [src, img] = this._pic.children;
+    const b = cfg.renders, src = this._pic.querySelector('source'), img = this._pic.querySelector('img');
+    this._pic.setAttribute('data-still', name); this._pic.removeAttribute('data-lz');
     src.srcset = `${b}${name}-360.avif 360w, ${b}${name}.avif 720w`;
     img.srcset = `${b}${name}-360.webp 360w, ${b}${name}.webp 720w`;
     img.src = `${b}${name}.webp`;
@@ -279,9 +301,12 @@ class IUMascot extends HTMLElement {
     const E = await getEngine();
     if (!E) { degrade(false); return; }
     if (!this._init || dead) return;
+    await yieldMain(); // each step below is its own task: no single long task, input stays responsive
     const dark = this.getAttribute('theme') !== 'light';
-    const scene = new THREE.Scene(); scene.environment = envFor(dark); scene.environmentIntensity = dark ? 0.9 : 1.0; lights(scene, dark);
+    const scene = new THREE.Scene(); scene.environment = envFor(dark);
+    await yieldMain(); if (!this._init || dead) return; scene.environmentIntensity = dark ? 0.9 : 1.0; lights(scene, dark);
     const root = E.proto.clone(true);
+    await yieldMain(); if (!this._init || dead) return;
     const face = makeFace(isNarrow() ? 1 : 2, E.aniso); face.set(this.getAttribute('expression'));
     root.traverse((o) => { if (o.isMesh && o.material && o.material.name === 'face_screen') { o.material = this._faceMat = o.material.clone(); o.material.emissiveMap = face.tex; } });
     const glowAt = root.getObjectByName('status_led_glow'); if (glowAt) glowAt.add(new THREE.Sprite(E.halo));
@@ -299,7 +324,9 @@ class IUMascot extends HTMLElement {
     this._fit(); (this._ro = new ResizeObserver(() => this._fit())).observe(this);
     if (this._talkMs) face.talk(this._talkMs);
     face.tick(0);
+    await yieldMain(); if (!this._init || dead) return;
     if (E.renderer.compileAsync) await E.renderer.compileAsync(scene, camera);
+    await yieldMain();
     if (!this._init || dead) return;
     this._scene = scene; this._q = new THREE.Quaternion(); this._e = new THREE.Euler();
     if (live.has(this)) kick();
@@ -308,7 +335,9 @@ class IUMascot extends HTMLElement {
     const w = this.clientWidth || 1, h = this.clientHeight || 1, cam = this._camera;
     this._W = Math.max(1, Math.round(w * this._pr)); this._H = Math.max(1, Math.round(h * this._pr));
     cam.aspect = w / h;
-    cam.position.set(0, this._cy + 0.02, this._rad / Math.sin((22 * Math.PI) / 360) / Math.min(1, cam.aspect * 1.3));
+    // framing = the stills' (rendered at 720×1000, aspect 0.72): in a wider box the live mascot is exactly as big as the
+    // contained still, so the cross-fade has no size jump
+    cam.position.set(0, this._cy + 0.02, this._rad / Math.sin((22 * Math.PI) / 360) / Math.min(1, Math.min(cam.aspect, 0.72) * 1.3));
     cam.lookAt(0, this._cy, 0); cam.updateProjectionMatrix();
   }
   _draw(now) {

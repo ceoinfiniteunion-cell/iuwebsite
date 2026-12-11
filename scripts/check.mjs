@@ -278,6 +278,13 @@ if (fs.existsSync('scripts/cloudflare-csp.applied.txt')) {
   if (applied !== `${meta.replace(/;\s*$/, '')}; frame-ancestors 'none'`) warns.push('CSP <meta> differs from the Cloudflare CSP header — run `node scripts/cloudflare-apply.mjs --apply --only=csp` right after deploying');
 }
 
+// core font subsets (scripts/v3-fonts.mjs) must cover every character the pages render — new text → rebuild them
+{
+  const { siteChars, ranges } = await import('./v3-fonts.mjs');
+  const core = JSON.parse(fs.readFileSync('scripts/data/font-core.json', 'utf8')).range;
+  if (ranges(siteChars('.')) !== core) warns.push('the site renders characters outside the core font subsets — run `node scripts/v3-fonts.mjs` (they still render, from the full font files)');
+}
+
 for (const w of warns) console.warn('warn ', w);
 if (errors.length) {
   for (const e of errors) console.error('ERROR', e);

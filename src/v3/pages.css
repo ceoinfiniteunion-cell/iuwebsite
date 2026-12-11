@@ -1,3 +1,9 @@
+/* metric-matched font fallbacks (see v3.css) */
+@font-face { font-family: 'Onest Fallback'; font-weight: 100 549; src: local('Arial'), local('ArialMT'), local('Helvetica'); size-adjust: 104%; ascent-override: 93.3%; descent-override: 29.3%; line-gap-override: 0%; }
+@font-face { font-family: 'Onest Fallback'; font-weight: 550 1000; src: local('Arial Bold'), local('Arial-BoldMT'), local('Helvetica Bold'), local('Helvetica-Bold'); size-adjust: 101.6%; ascent-override: 95.5%; descent-override: 30%; line-gap-override: 0%; }
+@font-face { font-family: 'Onest Fallback R'; font-weight: 100 549; src: local('Roboto'), local('Roboto-Regular'); size-adjust: 105.9%; ascent-override: 91.6%; descent-override: 28.8%; line-gap-override: 0%; }
+@font-face { font-family: 'Onest Fallback R'; font-weight: 550 1000; src: local('Roboto Bold'), local('Roboto-Bold'); size-adjust: 102%; ascent-override: 95%; descent-override: 29.9%; line-gap-override: 0%; }
+@font-face { font-family: 'JBM Fallback'; src: local('Courier New'), local('CourierNewPSMT'), local('Droid Sans Mono'), local('DroidSansMono'); size-adjust: 100%; ascent-override: 102%; descent-override: 30%; line-gap-override: 0%; }
 /* Redesign v3 — inner pages (scripts/render-v3-pages.mjs). One DOM per page; values copied 1:1 from the inline styles of
    design/v3/«Service - Websites.dc.html» (desktop + its clamp()s) and «Home Final Mobile.dc.html» (phone, < 820px).
    Rules of design/v3/README: #111111 / #d40000 / #f01208 / #ff3b30 / #f5f3f0 / #86868c, Onest + JetBrains Mono,
@@ -5,14 +11,14 @@
 
 /* ---------------------------------------------------------------- base (prototype helmet) */
 html { scroll-behavior: smooth; scroll-padding-top: 72px; }
-body { margin: 0; background: #111111; color: #f3eeeb; font-family: "Onest", "Onest Fallback", Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+body { margin: 0; background: #111111; color: #f3eeeb; font-family: "Onest", "Onest Fallback", "Onest Fallback R", sans-serif; -webkit-font-smoothing: antialiased; }
 a { color: inherit; text-decoration: none; }
 a:hover { color: #ff3b30; }
 summary { list-style: none; cursor: pointer; }
 summary::-webkit-details-marker { display: none; }
 img { max-width: 100%; }
 .v-root { overflow-x: clip; }
-.v-mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+.v-mono { font-family: "JetBrains Mono", "JBM Fallback", monospace; }
 .v-wrap { max-width: 1240px; margin: 0 auto; }
 .v-sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
@@ -478,3 +484,9 @@ select.v-in { padding: 0 14px; appearance: none; -webkit-appearance: none; backg
 
 /* light sections use the light-background red (README: #d40000 on light, #ff3b30 on dark): 5.9:1 on white */
 #faq .v-eb, .v-faq-in .v-eb { color: #d40000; }
+
+/* <iu-mascot> poster rendered at build time: laid out before iu-mascot.js defines the element (same rules it injects) */
+:where(iu-mascot) { display: block; position: relative; }
+iu-mascot > picture { display: block; height: 100%; transition: opacity .4s .1s; }
+iu-mascot > picture > img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center bottom; }
+iu-mascot[crop] > picture > img { object-fit: cover; object-position: top; }

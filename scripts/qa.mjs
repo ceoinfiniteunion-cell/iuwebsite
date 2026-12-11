@@ -1,7 +1,7 @@
 // npm run qa — pre-deploy QA (TZ §10). Every step must pass; failures are fixed, never switched off.
 //  1. crawler: every URL from sitemap + all internal links/anchors → 200, anchors exist
 //  2. per-page SEO: one H1, title ≤ 60, description ≤ 160, canonical, hreflang, JSON-LD parses, no {{ }}, text in raw HTML
-//  3. visual diff vs design baseline            (scripts/visual-diff.mjs)
+//  3. visual diff vs the v3 prototype, per section (scripts/v3-diff.mjs --gate)
 //  4. responsive: 13 widths + 3 phone-landscape sizes × all pages (+ iOS/Android device profiles) — no horizontal scroll, no console errors / 404s, touch targets ≥ 44 px,
 //     numbers on one line, tables scroll inside their frame
 //  5. lead form e2e with mocked API             (playwright test)
@@ -167,9 +167,14 @@ if (run('responsive')) {
   await Promise.all(Array.from({ length: 6 }, worker));
   await browser.close();
   // Real engines with device profiles: WebKit = iOS Safari (iPhone SE / 14), Chromium = Chrome Android (Pixel 7, Galaxy S9+)
-  const wk = await webkit.launch(), cr = await chromium.launch();
-  const DEV = [[wk, 'iPhone 14'], [wk, 'iPhone SE'], [cr, 'Pixel 7'], [cr, 'Galaxy S9+']];
-  for (const p of list) for (const [eng, dev] of DEV) {
+  // WebKit leaks a WebContent process per closed context here; after ~60 contexts every load times out, so the engine
+  // is relaunched every 15 pages (main showed the same stall at context 64 — a harness limit, not a page problem)
+  let wk = await webkit.launch();
+  const cr = await chromium.launch();
+  const DEV = [['wk', 'iPhone 14'], ['wk', 'iPhone SE'], [cr, 'Pixel 7'], [cr, 'Galaxy S9+']];
+  for (const [i, p] of list.entries()) for (const [e, dev] of DEV) {
+    if (e === 'wk' && dev === 'iPhone 14' && i && i % 15 === 0) { await wk.close(); wk = await webkit.launch(); }
+    const eng = e === 'wk' ? wk : e;
     const ctx = await eng.newContext({ ...devices[dev] });
     await ctx.route(/googletagmanager|google-analytics|doubleclick|res\.cloudinary|sentry/, r => r.abort());
     const page = await ctx.newPage();
@@ -192,7 +197,8 @@ if (run('responsive')) {
 site.close();
 
 const sh = (step, cmd, args) => { try { execFileSync(cmd, args, { stdio: 'inherit' }); } catch { fail(step, `${cmd} ${args.join(' ')} failed`); } };
-if (run('visual')) sh('visual', 'node', ['scripts/visual-diff.mjs']);
+// v3 design gate (the v2 baseline of scripts/visual-diff.mjs is obsolete since the v3 merge): prototype vs page, per section
+if (run('visual')) sh('visual', 'node', ['scripts/v3-diff.mjs', '--site', 'self', '--gate']);
 if (run('e2e')) sh('e2e', 'npx', ['playwright', 'test', '--reporter=line']);
 if (run('lh')) sh('lighthouse', 'node', ['scripts/lh.mjs']);
 if (run('lint')) { sh('lint', 'npm', ['run', 'lint']); sh('check', 'npm', ['run', 'check:static']); }

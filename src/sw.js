@@ -11,6 +11,8 @@ self.addEventListener('activate', e => {
     const keys = await caches.keys();
     const stale = keys.filter(k => k !== CACHE);
     await Promise.all(stale.map(k => caches.delete(k)));
+    // navigation preload: the HTML request starts while the worker boots (no SW start-up delay on repeat visits)
+    if (self.registration.navigationPreload) await self.registration.navigationPreload.enable().catch(() => {});
     await self.clients.claim();
     // a visitor who still has a page of the previous design open gets it reloaded once
     if (stale.some(k => !k.startsWith('iu-r2026'))) {
@@ -26,7 +28,7 @@ self.addEventListener('fetch', e => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
   if (req.mode === 'navigate') {
-    e.respondWith(fetch(req).then(res => {
+    e.respondWith(Promise.resolve(e.preloadResponse).then(pre => pre || fetch(req)).then(res => {
       if (res && res.status === 200) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
       return res;
     }).catch(async () => (await caches.match(req)) || (await caches.match('/404.html')) || Response.error()));

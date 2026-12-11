@@ -4,7 +4,7 @@
 // all layout reads before style writes, IntersectionObserver for reveals, no timers while hidden.
 const d = document, w = window, html = d.documentElement;
 const LANG = html.lang === 'en' ? 'en' : 'uk';
-const BASE_3D = '__3D_BASE__', GLB = '__GLB_UNIT__', STILLS = '/assets/img/unit/';
+const BASE_3D = '__3D_BASE__', GLB = '__GLB_UNIT__', GLB_M = '__GLB_UNIT_M__', STILLS = '/assets/img/unit/';
 const SAY = __SAY__; // { desk: {...}, mob: {...} } for this page's language (filled at build time)
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const WIDE = matchMedia('(min-width: 820px)');
@@ -21,6 +21,14 @@ function setStill(el, name, force) {
   if (img) { img.srcset = `${STILLS}${name}-360.webp 360w, ${STILLS}${name}.webp 720w`; img.src = `${STILLS}${name}.webp`; }
 }
 
+// Hero stills carry an inline 24 px blurred copy as background (data-lqip): the mascot's place is never empty. The stills
+// have alpha, so the copy goes once the real image has loaded (decode first: no frame without either).
+$$('img[data-lqip]').forEach(img => {
+  const done = () => { img.style.backgroundImage = 'none'; };
+  if (img.complete && img.naturalWidth) done();
+  else img.addEventListener('load', () => (img.decode ? img.decode().catch(() => {}) : Promise.resolve()).then(done), { once: true });
+});
+
 // Decorative stills ship without src (data-lz): wake them once the page has loaded, so the hero still and the fonts
 // own the network until the first paint is done. They stay loading="lazy", so only the ones near the viewport fetch.
 const wakeStills = () => $$('picture[data-lz]').forEach(p => setStill(p, p.getAttribute('data-still'), true));
@@ -31,7 +39,7 @@ if (d.readyState === 'complete') wakeLater(); else w.addEventListener('load', wa
 let mascotP = null;
 function loadMascot() {
   if (mascotP || !$('iu-mascot')) return mascotP;
-  mascotP = import(BASE_3D + 'iu-mascot.js').then(m => m.defineMascot({ glb: GLB, renders: STILLS })).catch(e => console.warn('mascot', e));
+  mascotP = import(BASE_3D + 'iu-mascot.js').then(m => m.defineMascot({ glb: (innerWidth < 820 || matchMedia('(pointer: coarse)').matches) && GLB_M ? GLB_M : GLB, renders: STILLS }) /* phones: lighter mesh */).catch(e => console.warn('mascot', e));
   return mascotP;
 }
 const act = (m, fn, ...a) => { if (m && typeof m[fn] === 'function') m[fn](...a); };
@@ -352,14 +360,6 @@ function phone(root) {
   fx();
 }
 
-/* ------------------------------------------------------------------ preloader (short; skipped for returning visitors) */
-function preloader() {
-  const pres = $$('[data-preloader]');
-  const hide = () => pres.forEach(p => { p.style.opacity = 0; p.style.pointerEvents = 'none'; setTimeout(() => { p.style.display = 'none'; }, 500); });
-  if (html.classList.contains('no-loader')) { pres.forEach(p => { p.style.display = 'none'; }); return; }
-  try { sessionStorage.setItem('iu_seen', '1'); } catch (_) { /* ignore */ }
-  setTimeout(hide, 1300);
-}
 
 /* ------------------------------------------------------------------ in-page anchors: phone tree uses m- ids */
 function anchors() {
@@ -386,6 +386,12 @@ function anchors() {
 /* ------------------------------------------------------------------ lead forms → api.infiniteunion.com.ua/lead */
 function forms() {
   const API = 'https://api.infiniteunion.com.ua/lead';
+  // warm the API connection (DNS + TLS) as soon as someone starts filling a form, not on every page view
+  d.addEventListener('focusin', function warm(e) {
+    if (!e.target.closest || !e.target.closest('form')) return;
+    d.removeEventListener('focusin', warm);
+    const l = d.createElement('link'); l.rel = 'preconnect'; l.href = 'https://api.infiniteunion.com.ua'; l.crossOrigin = ''; d.head.appendChild(l);
+  });
   const TX = {
     uk: { req: 'Заповніть це поле', contact: 'Вкажіть @username у Telegram або номер телефону', sending: 'Надсилаємо…', wait: 'Зачекайте 30 секунд перед повторною відправкою.', err: 'Не вдалося надіслати заявку', errTxt: 'Перевірте з’єднання або напишіть нам у', timeout: 'Сервер не відповів вчасно', tg: 'Telegram' },
     en: { req: 'Please fill in this field', contact: 'Enter your Telegram @username or phone number', sending: 'Sending…', wait: 'Please wait 30 seconds before sending again.', err: 'Could not send the request', errTxt: 'Check your connection or message us on', timeout: 'The server did not respond in time', tg: 'Telegram' },
@@ -458,28 +464,56 @@ function forms() {
 }
 
 /* ------------------------------------------------------------------ boot */
-preloader();
 anchors();
 forms();
 $$('[data-v3]').forEach(initReveal);
 const dk = $('[data-v3="d"]'), mb = $('[data-v3="m"]');
 if (dk) desktop(dk);
 if (mb) phone(mb);
-// live 3D only after the first screen is done and the main thread is idle; never on reduced motion / save-data
-// The still in the poster is a render of the same model, so the first screen looks the same without WebGL. The live
-// mascot (three.js + Draco ≈ 0.5 s of script on a mid phone) starts after the visitor's first interaction — scroll,
-// touch, pointer move, key — and only once they pause (1.2 s without scrolling / touching, tab visible), so its parse and
-// decode never land inside a scroll or a tap. ?static=1 (tests, screenshots): stills only.
-if ($('iu-mascot') && !html.classList.contains('static')) {
-  addEventListener('load', () => {
-    const EV = ['pointermove', 'pointerdown', 'touchstart', 'scroll', 'wheel', 'keydown'];
-    const BUSY = ['scroll', 'wheel', 'touchmove', 'pointerdown'];
-    let t = 0;
-    const ready = () => { if (d.hidden) { t = setTimeout(ready, 1200); return; } BUSY.forEach(e => removeEventListener(e, quiet, true)); idle(loadMascot, 1500); };
-    const quiet = () => { clearTimeout(t); t = setTimeout(ready, 1200); };
-    const first = () => { EV.forEach(e => removeEventListener(e, first, true)); BUSY.forEach(e => addEventListener(e, quiet, { capture: true, passive: true })); quiet(); };
-    EV.forEach(e => addEventListener(e, first, { capture: true, passive: true }));
-  }, { once: true });
+// Live 3D. The poster in the HTML is a render of the same model (same camera, light, pose), so the first screen is
+// complete without WebGL; the live mascot cross-fades over it. It is fetched after load + idle, and only where it pays:
+// never on reduced motion, Save-Data, 2g/3g, ≤ 4 GB RAM, ≤ 4 cores, a GPU-less (software) WebGL, or after this session
+// already measured < 45 fps (iu-mascot.js). Nothing of three.js is downloaded on those devices. A scroll or a touch in
+// progress postpones the start (it waits for 0.8 s of calm), so the parse never lands inside a gesture.
+// ?static=1 (tests, screenshots): stills only.
+function canLive() {
+  if (RM || html.classList.contains('static')) return false;
+  const c = navigator.connection || {};
+  if (c.saveData || /(^|-)(2g|3g)$/.test(c.effectiveType || '')) return false;
+  if ((navigator.deviceMemory || 8) <= 4 || (navigator.hardwareConcurrency || 8) <= 4) return false;
+  try { if (sessionStorage.getItem('iu-mascot-lowfps') === '1') return false; } catch (_) { /* private mode */ }
+  try { // a software rasterizer (no GPU, blocklisted driver) reports a "major performance caveat"
+    const gl = d.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true });
+    if (!gl) return false;
+    const dbg = gl.getExtension('WEBGL_debug_renderer_info');
+    const gpu = String(dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER));
+    const lose = gl.getExtension('WEBGL_lose_context'); if (lose) lose.loseContext();
+    if (/swiftshader|llvmpipe|softpipe|software|basic render|microsoft basic/i.test(gpu)) return false; // CPU-rendered WebGL
+  } catch (_) { return false; }
+  return true;
+}
+if ($('iu-mascot')) {
+  let busyAt = 0;
+  const busy = () => { busyAt = performance.now(); };
+  ['scroll', 'wheel', 'touchmove', 'pointerdown'].forEach(e => addEventListener(e, busy, { capture: true, passive: true }));
+  const start = () => {
+    if (d.prerendering) { d.addEventListener('prerenderingchange', start, { once: true }); return; } // speculative: wait for a real visit
+    if (d.hidden || performance.now() - busyAt < 800) { setTimeout(start, 800); return; }
+    if (RM || html.classList.contains('static')) return;
+    // CPU speed (before the WebGL probe, so slow devices never create a GL context): up to 3 samples of a fixed ~3 ms (fast laptop) loop, one per task; a device ≥ ~2.7× slower (budget
+    // Android, Lighthouse's 4× mobile profile) keeps the still — its 3D build would be ~0.4 s long tasks there
+    let n = 0, best = 1e9;
+    const probe = () => {
+      const t = performance.now(); let x = 0;
+      for (let i = 0; i < 1e5; i++) x += Math.sqrt(i + (x % 7));
+      best = Math.min(best, performance.now() - t + (x < 0 ? 1 : 0));
+      if (best <= 9) { if (canLive()) idle(loadMascot, 2000); }
+      else if (++n < 3) setTimeout(probe, 50);
+    };
+    probe();
+  };
+  const afterLoad = () => setTimeout(() => idle(start, 2500), 400);
+  if (d.readyState === 'complete') afterLoad(); else addEventListener('load', afterLoad, { once: true });
 }
 
 /* ------------------------------------------------------------------ service worker + Sentry (as motion.js: off the critical path) */

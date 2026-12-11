@@ -27,7 +27,7 @@ for (const p of PATHS) {
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: CPU });
   await page.goto(`http://127.0.0.1:${site.port}${p}`, { waitUntil: 'load' });
   await page.waitForTimeout(7000); // 3D chunk + GLB (home) start after load/idle
-  const live3d = await page.evaluate(() => !!document.querySelector('.iu-live-on'));
+  const live3d = await page.evaluate(() => !!document.querySelector('iu-mascot.iu-live, .iu-live-on'));
   await page.evaluate(() => { window.__lt = []; window.__ls = 0; });
   const res = await page.evaluate(async () => {
     const frames = []; let last = performance.now(), run = true;
